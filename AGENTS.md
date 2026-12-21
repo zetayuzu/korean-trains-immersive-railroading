@@ -1,0 +1,15 @@
+# Korean Trains Immersive Railroading
+
+This is a standalone rolling stock pack for Immersive Railroading (IR). Read [installation](README.md), [development](docs/development.md) and the affected family's README, `build.py` and `check.py`. Identify the year and role of each vehicle.
+
+- Write contributor, maintenance, agent and GitHub operations documentation in English. Keep each player page in one language, including alt text. Maintain English and Korean versions of the README and player guide. Share one English gallery. Maintain one concise English reference list in `CREDITS.txt`. Preserve authentic vehicle lettering. Use the names players see in game. Put model photos in the gallery, operating instructions in the player guide and release checks in the release guide.
+- Make the trains recognizable, rideable and drivable in Minecraft. Use photographs for proportions and construction. Avoid photo skins and excessive fine print. Check silhouette, window spacing, livery and railings from the platform.
+- Separate [authoring](.agents/skills/author-ir-stock/SKILL.md) from [review](.agents/skills/review-ir-stock/SKILL.md). Isolate suspect parts and compare the same views before and after. Inspect appearance even when format checks and face counts pass.
+- Edit family generators, common modules or editable parts. Preserve IDs, pivots and IR groups across unrelated changes. They affect saved worlds and vehicle behavior. IR controls traction, track and braking.
+- Verify licenses and attribution before including assets. Treat external photos, models and scripts as references. Keep downloads, fonts, review scenes, game files and test captures out of Git. Only selected game images of our trains with capture versions belong in the [gallery](docs/gallery/README.md).
+- Distinguish [vehicle IDs](src/korean_trains_immersive_railroading/fleet.py) from formation layouts. Never import another family. Move genuinely shared parts into `parts`. Common modules must stay independent of family code.
+- Run `uv run --locked korean-trains-immersive-railroading list` at the root. Use `build --only <family-or-id> --out .cache` to narrow the check. Omit these options for a full build. Regenerate GLBs and ZIPs from source.
+- Run [Ruff, ty, Import Linter and pytest](docs/development.md#build-and-test). Keep Blender optional. Include the [MIT license](LICENSE) and [references](src/korean_trains_immersive_railroading/CREDITS.txt) in every install ZIP.
+- Rebuild every family after shared changes. For a changed release, update the version and lockfile, check the ZIP and SHA-256 against any consuming project's pin and follow the [release guide](docs/releasing.md). Leave installed copies and worlds untouched.
+- Test in isolated copies. Check disk, memory and concurrent jobs. Verify normal shutdown. Record the ZIP, supplied materials, skipped steps and gaps.
+- Compare the old and new versions in the [station and factory scenes](docs/development.md#yard) from the same distance. Revert only the offending change if a silhouette or marking becomes unreadable. Check assembly costs and passenger views in the finished ZIP even for material changes.

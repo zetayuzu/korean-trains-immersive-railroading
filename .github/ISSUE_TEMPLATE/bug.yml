@@ -1,0 +1,39 @@
+name: Bug report
+description: Report a problem installing the pack, using a vehicle or loading a world.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report is public. Omit personal details, server addresses, full logs and world saves.
+  - type: input
+    id: vehicle
+    attributes:
+      label: Vehicle or feature
+      placeholder: ITX-Cheongchun, set 06, car 4, upper deck
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Versions and setup
+      placeholder: |
+        Korean Trains Immersive Railroading ZIP, Minecraft, NeoForge
+        Immersive Railroading, Track API, Universal Mod Core
+        Single-player or dedicated server
+        Other relevant mods, such as Immersive Engineering
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the train order, track layout or a world reload if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual results
+      description: If the game reported an error, include only the relevant lines.
+    validations:
+      required: true

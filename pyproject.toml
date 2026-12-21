@@ -1,0 +1,51 @@
+[build-system]
+requires = ["uv_build>=0.13,<0.14"]
+build-backend = "uv_build"
+
+[project]
+name = "korean-trains-immersive-railroading"
+version = "0.1.0"
+description = "Korean rolling stock for Immersive Railroading"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = ["pillow==12.3.0"]
+
+[project.optional-dependencies]
+studio = ["trimesh==5.2.5", "numpy"]
+
+[project.scripts]
+korean-trains-immersive-railroading = "korean_trains_immersive_railroading.cli:main"
+
+[dependency-groups]
+dev = [
+    "import-linter>=2.18",
+    "pytest>=9.2.0",
+    "ruff>=0.17,<0.18",
+    "ty>=1.5.0",
+]
+
+[tool.importlinter]
+root_package = "korean_trains_immersive_railroading"
+
+[[tool.importlinter.contracts]]
+name = "Each vehicle family stands alone"
+type = "independence"
+modules = ["korean_trains_immersive_railroading.vehicles.*"]
+
+[[tool.importlinter.contracts]]
+name = "Tools and shared components never depend on a vehicle"
+type = "layers"
+layers = [
+    "korean_trains_immersive_railroading.fleet",
+    "korean_trains_immersive_railroading.vehicles",
+    "korean_trains_immersive_railroading.parts | korean_trains_immersive_railroading.ir",
+    "korean_trains_immersive_railroading.geometry",
+]
+
+# These modules run in Blender's Python interpreter.
+[tool.ty.analysis]
+allowed-unresolved-imports = ["bpy", "mathutils"]
+
+[tool.ruff.lint]
+extend-select = ["I"]

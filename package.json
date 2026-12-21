@@ -1,0 +1,12 @@
+{
+  "name": "korean-trains-immersive-railroading",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "inspect": "node inspect.mjs",
+    "studio": "node inspect.mjs --studio"
+  },
+  "devDependencies": {
+    "gltf-validator": "2.0.0-dev.3.10"
+  }
+}

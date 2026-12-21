@@ -1,0 +1,8 @@
+References
+Korea Voxel Train Pack (leesoonshin) — https://www.curseforge.com/minecraft/texture-packs/korea-voxel-train-pack
+Voxel Trains IR (SebastianD334 and contributors) — https://www.curseforge.com/minecraft/texture-packs/voxel-trains-ir
+  NS VIRMm (Foxy Floofy, SebastianD334), Eaos-x 051 (Karma), BNSF gondola (Bossk), Falns 121 (CaptainSkipper)
+Immersive Railroading (Team Open Industry) — https://github.com/TeamOpenIndustry/ImmersiveRailroading
+OpenBVE DL7315 (해산강제작소, B701) — https://haesangang-0317.tistory.com/153
+  Early prototype and cab layout. Cab textures by 5879, B701 and 고독한 미식가.
+DL7315 photograph (24 January 2008) — https://hnlee6.tistory.com/116
