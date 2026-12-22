@@ -4,7 +4,7 @@
 
 ## Prototype and simulation
 
-Rebuilt from [7315 photos](https://hnlee6.tistory.com/116) and [earlier cab references](https://haesangang-0317.tistory.com/153). See [credits](../../CREDITS.txt). No external stock pack is required.
+The [cab texture credits](../../CREDITS.txt) refer to the [OpenBVE DL7315](https://haesangang-0317.tistory.com/153) used in the early prototype and as a reference for the cab layout. The Python builder creates the voxel body and cab using [photos of 7315](https://hnlee6.tistory.com/116) as a reference. No external stock pack is required.
 
 - [Table 4.3](https://www.codil.or.kr/filebank/original/RK/OTMCRK500436/OTMCRK500436.pdf#page=59) gives 20.787 m over couplers, 12.497 m pivot spacing, 3.708 m rigid wheelbase per three-axle bogie and 1.016 m wheels. Separate rotating wheels from bogies. Rails, couplers, axle boxes and lever travel are adapted.
 - [Figure 4.10 and table 4.5](https://www.codil.or.kr/filebank/original/RK/OTMCRK500436/OTMCRK500436.pdf#page=61) instead list 132 t and 1,800 hp. We use 3,000 hp and 150 km/h from the comparison table and [7300–7500 series study](https://www.codil.or.kr/filebank/original/RK/OTKCRK180652/OTKCRK180652.pdf#page=95). IR adds fuel to the 124 t base mass. It rounds 9,800 L up to 10,000 mB in buckets, yielding about 132.8 t full.

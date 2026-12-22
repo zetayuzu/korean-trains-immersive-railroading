@@ -31,6 +31,10 @@
   <a href="docs/gallery/README.md">Gallery</a> · <a href="docs/trains.md">Formations and controls</a>
 </p>
 
+I chose the trains and checked the models against photos of the real vehicles. AI wrote the documentation and the Python code that generates the train models and textures.
+
+All screenshots were taken in Minecraft. The pack runs without AI.
+
 ## Installation
 
 Install [NeoForge 21.1.268](https://neoforged.net/) for Minecraft Java 1.21.1, then add these three mods.
@@ -50,3 +54,5 @@ Install [NeoForge 21.1.268](https://neoforged.net/) for Minecraft Java 1.21.1, t
 ## License
 
 The [MIT License](LICENSE) covers the code and models. Third-party names and logos belong to their respective owners. [References](src/korean_trains_immersive_railroading/CREDITS.txt)
+
+Unofficial Minecraft add-on. Neither Mojang nor Microsoft endorses or is affiliated with this project.

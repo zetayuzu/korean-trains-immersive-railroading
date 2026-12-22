@@ -98,4 +98,8 @@ jobs:
             --verify-tag --draft --title "Korean Trains Immersive Railroading $GITHUB_REF_NAME" \
             --notes "Install \`$file\` in \`config/immersiverailroading/\` without extracting it.
 
-          [English]($docs/README.md) · [한국어]($docs/README.ko.md)"
+          [English]($docs/README.md) · [한국어]($docs/README.ko.md)
+
+          AI wrote the documentation and the Python code that generates the train models and textures.
+
+          Unofficial Minecraft add-on. Neither Mojang nor Microsoft endorses or is affiliated with this project."

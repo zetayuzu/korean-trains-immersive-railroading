@@ -30,6 +30,10 @@
   <a href="docs/gallery/README.md">차량 사진 (영어)</a> · <a href="docs/trains.ko.md">편성과 운전</a>
 </p>
 
+차종은 제가 고르고, 실차 사진과 모델을 비교하며 수정할 부분을 짚었습니다. 차량 모델과 텍스처를 만드는 Python 코드와 문서는 AI가 작성했습니다.
+
+스크린샷은 모두 마인크래프트에서 촬영했습니다. 플레이할 때는 AI가 필요하지 않습니다.
+
 ## 설치
 
 Minecraft Java 1.21.1에 [NeoForge 21.1.268](https://neoforged.net/)와 다음 세 모드를 먼저 설치하세요.
@@ -49,3 +53,5 @@ Minecraft Java 1.21.1에 [NeoForge 21.1.268](https://neoforged.net/)와 다음 �
 ## 라이선스
 
 코드와 차량 모델은 [MIT](LICENSE)로 배포합니다. 제3자의 명칭과 로고는 각 권리자에게 귀속됩니다. [참고 자료](src/korean_trains_immersive_railroading/CREDITS.txt)
+
+마인크래프트 비공식 차량팩입니다. Mojang·Microsoft의 승인이나 제휴 없이 제작했습니다.
