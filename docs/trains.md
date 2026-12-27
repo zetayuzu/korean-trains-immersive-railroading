@@ -153,7 +153,7 @@ For the standard-gauge vehicles in the table, start with one frame, four wheelse
 | KTX-Eum 1, 6 | 19 | 2 |
 | KTX-Eum 2, 5 | 16 | 0 |
 | KTX-Eum 3, 4 | 15 | 0 |
-| ITX-Maum 1, 4 | 17 | 1 |
+| ITX-Maum 1, 4 | 18 | 1 |
 | ITX-Maum 2, 3 | 15 | 0 |
 | ITX-Saemaeul 1, 6 | 17 | 1 |
 | ITX-Saemaeul 2–5 | 14 | 0 |
