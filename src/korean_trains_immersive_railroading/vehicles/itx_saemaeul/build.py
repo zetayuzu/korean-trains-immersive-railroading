@@ -5,7 +5,7 @@ from pathlib import Path
 from korean_trains_immersive_railroading.geometry.mesh import Mesh
 from korean_trains_immersive_railroading.ir.archive import BuiltVehicle
 from korean_trains_immersive_railroading.ir.itx import definition
-from korean_trains_immersive_railroading.parts.itx import driving_desk
+from korean_trains_immersive_railroading.parts.itx import desk_wings, driving_desk
 
 from .body import body
 from .equipment import running_gear
@@ -20,6 +20,8 @@ def build(font: Path, c: Car) -> BuiltVehicle:
     v = m.translated((-h, 0, 0))
     running_gear(v, c)
     body(v, c)
+    if c.cab:
+        desk_wings(v)
     widgets = driving_desk(v) if c.cab else None
     return (
         m,

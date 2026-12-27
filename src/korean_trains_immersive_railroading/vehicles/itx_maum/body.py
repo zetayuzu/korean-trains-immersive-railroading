@@ -3,12 +3,18 @@
 from korean_trains_immersive_railroading.geometry.mesh import SIDES
 from korean_trains_immersive_railroading.parts.coach import sign
 from korean_trains_immersive_railroading.parts.itx import end
-from korean_trains_immersive_railroading.parts.itx_interior import saloon
+from korean_trains_immersive_railroading.parts.itx_interior import fittings, saloon
+from korean_trains_immersive_railroading.parts.itx_shell import (
+    EAVES,
+    WIDTH,
+    panel,
+    roof,
+    window,
+)
 from korean_trains_immersive_railroading.parts.markings import relief
 
 from .finish import badge
 from .nose import JOIN, nose
-from .surfaces import EAVES, WIDTH, panel, roof, window
 
 
 def sides(m, c, a, b):
@@ -128,23 +134,7 @@ def body(m, c):
                 (sign_x, 3.093, -0.295 * d),
                 (sign_x, 3.093, 0.295 * d),
             )
-    for s in SIDES:
-        m.box("slate", (a + b) / 2, 1.137, s * 1.48, b - a, 0.122, 0.186)
-        m.box("sand", (a + b) / 2, 3.266, s * 1.478, b - a, 0.145, 0.161)
-        m.box("steel", c.door + 0.446, 2.118, s * 1.452, 0.039, 1.432, 0.047)
-        m.box("steel", c.door - 0.395, 2.182, s * 1.494, 0.126, 0.244, 0.064)
-        for j, col in enumerate(("green", "red")):
-            m.box(
-                col, c.door - 0.395, 2.236 - j * 0.106, s * 1.451, 0.067, 0.062, 0.029
-            )
-    # Pockets and seat placards below the folding tables.
-    d = -1 if c.number == 4 else 1
-    for row, letter, kind in c.places():
-        if kind == "chair":
-            x = c.seat_x(row)
-            z = d * (-1.132, -0.604, 0.604, 1.132)["ABCD".index(letter)]
-            m.box("seat", x + 0.253 * d, 1.742, z, 0.036, 0.169, 0.362, d * 0.022)
-            m.box("slate", x + 0.331 * d, 2.191, z, 0.022, 0.056, 0.208, d * 0.009)
+    fittings(m, c, a, b, reverse=c.number == 4)
     if c.number == 3:
         for x in (c.start - 0.937, c.start + 0.98 * (c.rows - 1) + 0.943):
             for y in (1.285, 1.926, 2.563):

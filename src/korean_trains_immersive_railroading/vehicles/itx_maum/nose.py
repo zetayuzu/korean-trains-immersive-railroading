@@ -5,8 +5,13 @@ from itertools import pairwise
 from korean_trains_immersive_railroading.geometry.mesh import SIDES
 from korean_trains_immersive_railroading.parts.coach import sign
 from korean_trains_immersive_railroading.parts.itx import glass
-
-from .surfaces import DEPTH, ROOF, WIDTH, panel, window
+from korean_trains_immersive_railroading.parts.itx_shell import (
+    DEPTH,
+    ROOF,
+    WIDTH,
+    panel,
+    window,
+)
 
 JOIN = 5.25
 CREW = 3.875
@@ -319,39 +324,3 @@ def nose(m):
         for h in (0.61, 0.81):
             m.box("steel", CREW, h, 1.505 * s, 0.411, 0.041, 0.117)
         sign(m, "set", 3.013, 2.326, 1.582 * s, 0.304, 0.189)
-
-
-def desk_wings(m):
-    # Angle the side consoles toward the seat. Keep IR's moving levers clear.
-    m.group = "CAB_INTERIOR_1"
-    for s in SIDES:
-        m.box("slate", 3.674, 1.869, 1.237 * s, 0.542, 0.083, 0.422)
-        m.box("rimlight", 3.46, 2.076, 1.216 * s, 0.16, 0.382, 0.443)
-
-        def screen(col, a, b, lo, hi, offset, s=s):
-            m.face(
-                col,
-                *[
-                    (3.54 + 0.635 * (z - 0.94) + offset, y, z * s)
-                    for z, y in ((a, lo), (b, lo), (b, hi), (a, hi))
-                ],
-                reverse=s > 0,
-            )
-
-        screen("mask", 0.94, 1.45, 1.901, 2.269, 0)
-        screen("screen", 0.985, 1.404, 1.958, 2.218, 0.009)
-        for n, col in enumerate(("green", "yellow", "ruby", "aqua")):
-            a = 1.003 + 0.095 * n
-            screen(col, a, a + 0.067, 1.92, 1.945, 0.012)
-            screen(
-                "iron",
-                1.02,
-                1.36 - 0.039 * n,
-                2.01 + n * 0.044,
-                2.027 + n * 0.044,
-                0.02,
-            )
-        for j, col in enumerate(("red", "nickel", "yellow")):
-            m.cylinder(
-                col, 3.829, 1.939, s * (1.09 + j * 0.104), 0.035, 0.065, True, 10
-            )

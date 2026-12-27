@@ -3,14 +3,14 @@
 from collections import defaultdict
 
 from korean_trains_immersive_railroading.geometry.mesh import Mesh
-from korean_trains_immersive_railroading.vehicles.itx_maum.layout import CARS
-from korean_trains_immersive_railroading.vehicles.itx_maum.nose import JOIN, shell
-from korean_trains_immersive_railroading.vehicles.itx_maum.surfaces import (
+from korean_trains_immersive_railroading.parts.itx_shell import (
     EAVES,
     WIDTH,
     panel,
     roof,
 )
+from korean_trains_immersive_railroading.vehicles.itx_maum.layout import CARS
+from korean_trains_immersive_railroading.vehicles.itx_maum.nose import JOIN, shell
 
 
 def test_seat_map():

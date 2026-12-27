@@ -5,13 +5,12 @@ from pathlib import Path
 from korean_trains_immersive_railroading.geometry.mesh import Mesh
 from korean_trains_immersive_railroading.ir.archive import BuiltVehicle
 from korean_trains_immersive_railroading.ir.itx import definition
-from korean_trains_immersive_railroading.parts.itx import driving_desk
+from korean_trains_immersive_railroading.parts.itx import desk_wings, driving_desk
 
 from .body import body
 from .equipment import running_gear
 from .finish import atlas
 from .layout import Car
-from .nose import desk_wings
 
 
 def build(font: Path, c: Car) -> BuiltVehicle:

@@ -1,4 +1,13 @@
-from korean_trains_immersive_railroading.parts.itx_finish import COLORS, painted_atlas
+from korean_trains_immersive_railroading.parts.itx_finish import COLORS as BASE
+from korean_trains_immersive_railroading.parts.itx_finish import painted_atlas
+
+COLORS = {
+    **BASE,
+    "crown": "ae343b",
+    "spring": "88919b",
+    "rib": "787d85",
+    "stripe": "9da2aa",
+}
 
 
 def atlas(font, c):

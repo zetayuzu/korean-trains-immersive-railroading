@@ -1,14 +1,12 @@
 import unittest
-from unittest.mock import Mock, patch
+from collections import defaultdict
+from unittest.mock import patch
 
 from korean_trains_immersive_railroading.geometry.mesh import Mesh
-from korean_trains_immersive_railroading.geometry.voxel import Grid
-from korean_trains_immersive_railroading.vehicles.itx_saemaeul.body import (
-    flank,
-    opening,
-)
+from korean_trains_immersive_railroading.parts.itx_shell import DEPTH, ROOF, WIDTH
+from korean_trains_immersive_railroading.vehicles.itx_saemaeul.body import side
 from korean_trains_immersive_railroading.vehicles.itx_saemaeul.layout import CARS
-from korean_trains_immersive_railroading.vehicles.itx_saemaeul.nose import JOIN, N
+from korean_trains_immersive_railroading.vehicles.itx_saemaeul.nose import JOIN, nose
 
 
 class TestItx(unittest.TestCase):
@@ -32,63 +30,54 @@ class TestItx(unittest.TestCase):
             [c.seat_x(1) < c.seat_x(2) for c in cars], [True] * 5 + [False]
         )
 
-    def surface(self, door, s):
-        # Inspect the merged paint layers, independently of camera and lighting.
-        car = CARS[0]
-        x, w = (car.door, 0.46) if door else next(car.windows(s))
-        with (
-            patch.object(Grid, "export", autospec=True) as export,
-            patch(
-                "korean_trains_immersive_railroading.vehicles.itx_saemaeul.body.glass"
-            ),
-        ):
-            margin = opening(Mock(), x, s, door, w, not door)
-            return x - margin, export.call_args.args[0].cells
-
-    def test_sash_meets_nose_without_stripe_across_logo(self):
-        for s in (-1, 1):
-            start, cells = self.surface(False, s)
-            self.assertEqual(start, JOIN)
-            z = 49 if s > 0 else -50
-            for j in range(40, 55):
-                band = [cells[i, j, z] for i in range(-35, 35)]
-                self.assertTrue(all(p == "band" for p in band[:28]))
-                self.assertIn("chalk", band)
-            self.assertNotIn((0, 78, z), cells)
-            self.assertEqual(cells[-35, 80, z], "band")
-            self.assertEqual(cells[-35, 102, z], "scarlet")
-
-    def test_door_light_and_inner_panel(self):
-        for s in (-1, 1):
-            _, cells = self.surface(True, s)
-            outer, inner = (49, 45) if s > 0 else (-50, -46)
-            self.assertEqual(cells[0, 48, inner], "rose")
-            self.assertEqual(cells[0, 48, outer], "rib")
-            self.assertEqual(cells[6, 65, outer], "gasket")
-            self.assertNotIn((0, 65, outer), cells)
-            self.assertNotIn((6, 77, outer), cells)
-            self.assertIn((7, 77, outer), cells)
-
-    def test_cream_walls_between_panes(self):
-        for side in (-1, 1):
-            mesh = Mesh({}, "itx")
-            with patch.object(mesh, "face") as draw:
-                flank(mesh, side, 3.5, 3.75)
-            skins = {True: set(), False: set()}
-            for call in draw.call_args_list:
-                paint, *points = call.args
-                if len({p[2] for p in points}) == 1:
-                    skins[abs(points[0][2]) < 1.5].add(paint)
-            self.assertEqual(skins[True], {"sand"})
-            self.assertTrue({"scarlet", "band", "stripe", "rib"} <= skins[False])
-
-    def test_logo_clearance(self):
+    def test_glazing_and_livery_on_both_sides(self):
         for c in CARS:
             for s in (-1, 1):
-                panes = list(c.windows(s))
+                mesh = Mesh({}, c.key)
+                start = JOIN if c.cab else 0.25
+                end = c.length - 0.25
+                faces = defaultdict(list)
+
+                def capture(paint, *points, faces=faces, **kwargs):
+                    faces[paint].extend(points)
+
+                with patch.object(mesh, "face", side_effect=capture):
+                    side(mesh, c, s, start, end)
+                self.assertEqual({abs(z) for x, y, z in faces["rose"]}, {WIDTH - DEPTH})
+                self.assertEqual({abs(z) for x, y, z in faces["sand"]}, {WIDTH - DEPTH})
+                self.assertEqual(
+                    {abs(z) for x, y, z in faces["smoke"]}, {WIDTH - DEPTH}
+                )
+                self.assertTrue(
+                    all(abs(x - c.door) < 0.235 for x, y, z in faces["smoke"])
+                )
+                self.assertTrue(
+                    all(abs(x - c.door) < 0.5161 for x, y, z in faces["rose"])
+                )
+                self.assertEqual(
+                    len({x for x, y, z in faces["pane"] if y == 2.43}),
+                    len(list(c.windows(s))),
+                )
+                self.assertEqual(min(x for x, y, z in faces["band"]), start)
                 if c.cab:
-                    self.assertAlmostEqual(panes[0][0] - 35 / N, JOIN)
-                    self.assertEqual(sum(w > 1 for _, w in panes), 7)
+                    self.assertGreater(min(x for x, y, z in faces["chalk"]), 6.6)
+                    self.assertEqual(sum(w > 1 for _, w in c.windows(s)), 7)
                 else:
-                    last, width = panes[-1]
-                    self.assertLess(last + width / 2, c.length - 0.25 - 0.958 - 0.802)
+                    self.assertLess(max(x for x, y, z in faces["pane"]), end - 1.76)
+                high = c.number in (1, 3, 6)
+                self.assertTrue(faces["led"])
+                self.assertTrue(all((y > 2) == high for x, y, z in faces["led"]))
+                if high:
+                    for x, y, z in faces["led"]:
+                        self.assertTrue(
+                            all(abs(x - cx) > width / 2 for cx, width in c.windows(s))
+                        )
+
+    def test_continuous_roof_and_two_headlights(self):
+        mesh = Mesh(defaultdict(lambda: (1, 1, 3, 3)), "cab")
+        nose(mesh)
+        for s, i in ((-1, 1), (1, 2)):
+            for y, w in ROOF:
+                self.assertIn((JOIN, round(y, 5), s * round(w, 5)), mesh.vertices)
+            self.assertTrue(mesh.faces[f"HEADLIGHT_{i}_0xFFF4DE"])
+        self.assertTrue(mesh.faces["SHELL_2_ALPHA"])

@@ -23,14 +23,19 @@
   <a href="itx-side.webp"><img src="itx-side.webp" alt="Body livery" width="49%"></a>
 </p>
 
-## Interior
+## Cars and interior
 
 <p align="center">
   <a href="views/itx-saemaeul-car-2.webp"><img src="views/itx-saemaeul-car-2.webp" alt="Side view of car 2" width="49%"></a>
   <a href="views/itx-saemaeul-inside.webp"><img src="views/itx-saemaeul-inside.webp" alt="Interior" width="49%"></a>
 </p>
 
-[![KTX-I and ITX-Saemaeul at the platform](platform.webp)](platform.webp)
+<p align="center">
+  <a href="views/itx-saemaeul-door.webp"><img src="views/itx-saemaeul-door.webp" alt="Doors on cars 1 and 2" width="49%"></a>
+  <a href="views/itx-saemaeul-roof.webp"><img src="views/itx-saemaeul-roof.webp" alt="Folded pantograph on car 2" width="49%"></a>
+</p>
+
+[![Six-car ITX-Saemaeul on a curve](views/itx-saemaeul-curve.webp)](views/itx-saemaeul-curve.webp)
 
 ---
 

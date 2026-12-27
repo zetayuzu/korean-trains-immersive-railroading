@@ -1,4 +1,4 @@
-"""Flat-shaded sections. Coordinates are metres from the leading coupling plane."""
+"""Flat-shaded sections for 3.15 m single-deck ITX bodies. Coordinates are metres from the leading coupling plane."""
 
 from itertools import pairwise
 from math import cos, pi, sin
@@ -55,7 +55,7 @@ def roof(m, a, b, *, cab):
     m.face("steel", (a, 3.75, -1.2), (a, 3.75, 1.2), (b, 3.75, 1.2), (b, 3.75, -1.2))
 
 
-def window(m, s, x, y, w, h, r, paint="scarlet", tint="pane"):
+def window(m, s, x, y, w, h, r, paint="scarlet", tint="pane", *, lining="sand"):
     """Fill a rectangular opening with a radiused gasket and recessed glass."""
 
     def loop(radius, depth):
@@ -76,7 +76,7 @@ def window(m, s, x, y, w, h, r, paint="scarlet", tint="pane"):
         for a, b in pairwise(outer[5 * i : 5 * i + 5]):
             m.face(paint, corner, b, a, reverse=s < 0)
             m.face(
-                "sand",
+                lining,
                 *[(i, j, k - s * DEPTH) for i, j, k in (corner, b, a)],
                 reverse=s > 0,
             )

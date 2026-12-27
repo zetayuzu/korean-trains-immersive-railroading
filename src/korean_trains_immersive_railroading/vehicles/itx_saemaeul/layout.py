@@ -66,11 +66,11 @@ class Car:
             }
         )
         if not self.cab and len(xs) % 2:
-            yield xs.pop(0), 0.79
+            yield xs.pop(0), 0.63
         while len(xs) > 1:
-            yield (xs.pop(0) + xs.pop(0)) / 2, 1.56
+            yield (xs.pop(0) + xs.pop(0)) / 2, 1.59
         if xs:
-            yield xs[0], 0.79
+            yield xs[0], 0.63
 
 
 CARS = (
