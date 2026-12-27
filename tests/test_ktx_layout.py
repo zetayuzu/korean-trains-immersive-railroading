@@ -49,3 +49,37 @@ class TestKtxLayout(unittest.TestCase):
                 widths = [width for _, width in coach.windows]
                 self.assertEqual(sum(w > 1 for w in widths), 5 if number == 2 else 6)
                 self.assertEqual(widths[-1] < 1, number in (3, 5, 7, 9, 10, 12, 14, 16))
+
+    def test_chairs_and_wheelchair_bays(self):
+        from unittest.mock import patch
+
+        from korean_trains_immersive_railroading.vehicles.ktx1.trailers import body
+
+        # Count the assembled seats, independently of the IR passenger definition.
+        with patch.object(body, "chair") as chair:
+            total = 0
+            for number, token in enumerate(FORMATION, 1):
+                coach = COACHES["kr_ktx1_" + token.lstrip("-")]
+                mesh = Mock()
+                mesh.translated.side_effect = lambda offset: offset
+                chair.reset_mock()
+                body.cabin(mesh, coach, coach.door, coach.half - 0.362)
+                rows = {}
+                for call in chair.call_args_list:
+                    (x, _, z), back, first = call.args
+                    rows.setdefault(x, []).append((z, back))
+                    self.assertEqual(first, coach.first)
+                bays = 2 if number == 2 else 0
+                self.assertEqual(chair.call_count + bays, coach.seats, number)
+                total += chair.call_count
+                if number == 5:
+                    self.assertEqual(
+                        [z > 0 for z, _ in rows[min(rows)]], [False, False, True]
+                    )
+                    self.assertEqual({d for row in rows.values() for _, d in row}, {1})
+                elif not coach.first:
+                    self.assertEqual(
+                        [row[0][1] for row in rows.values()],
+                        [-1] * 8 + [1] * (coach.seats // 4 - 8),
+                    )
+            self.assertEqual(total, 953)

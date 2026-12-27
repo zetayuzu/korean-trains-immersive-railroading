@@ -1,3 +1,6 @@
+from itertools import pairwise
+from math import cos, pi, sin
+
 from korean_trains_immersive_railroading.geometry.mesh import SIDES
 from korean_trains_immersive_railroading.parts.coach import sign
 from korean_trains_immersive_railroading.parts.high_speed import truck
@@ -52,15 +55,24 @@ def frame(m, car):
         for d in SIDES:
             if d < 0 and car.motor:
                 continue
-            for i in range(4):
-                m.box(
+            u = d * (h - 0.99)
+            for z in (1.355, 1.451):
+                m.face(
                     "pearl",
-                    d * (h - 0.74 - i * 0.073),
-                    0.989 - i * 0.029,
-                    s * 1.397,
-                    0.076,
-                    0.095 + i * 0.058,
-                    0.086,
+                    (u, 0.876, s * z),
+                    (u + d * 0.145, 0.981, s * z),
+                    (u + d * 0.30, 1.041, s * z),
+                    (u, 1.041, s * z),
+                    reverse=(d * s < 0) != (z < 1.4),
+                )
+            for (a, y), (b, t) in pairwise(((0, 0.876), (0.145, 0.981), (0.30, 1.041))):
+                m.face(
+                    "steel",
+                    (u + a * d, y, 1.355 * s),
+                    (u + b * d, t, 1.355 * s),
+                    (u + b * d, t, 1.451 * s),
+                    (u + a * d, y, 1.451 * s),
+                    reverse=d * s < 0,
                 )
         for lo, hi in ((-car.front + 0.99, h - 0.99), (-h + 0.24, -car.front - 0.99)):
             if lo >= hi:
@@ -69,35 +81,38 @@ def frame(m, car):
             m.box("iron", (lo + hi) / 2, 0.917, s * 1.395, hi - lo, 0.079, 0.08)
 
 
+def corners(m, x, y, s, width, height, z, r, paint):
+    """Fill the corners outside a quarter-round at the edge of the glazing."""
+    for d in SIDES:
+        for k in SIDES:
+            a = x + d * width / 2
+            b = y + k * height / 2
+
+            arc = [
+                (
+                    a + d * r * (cos(i * pi / 8) - 1),
+                    b + k * r * (sin(i * pi / 8) - 1),
+                    s * z,
+                )
+                for i in range(5)
+            ]
+            for u, v in pairwise(arc):
+                m.face(paint, (a, b, s * z), u, v, reverse=d * k * s > 0)
+
+
 def window(m, x, s, width):
-    """Stepped aperture. The interior is visible through the actual opening."""
+    """The blue reveal and rubber seal surround a transparent pane."""
     z = s * 1.389
     m.group = "SHELL_1"
     for d in SIDES:
-        m.box("blue", x + d * (width / 2 - 0.043), 2.15, z, 0.086, 0.72, 0.126)
-        m.box("ink", x + d * (width / 2 - 0.106), 2.15, z, 0.049, 0.64, 0.118)
-        for k in SIDES:
-            m.box(
-                "blue",
-                x + d * (width / 2 - 0.127),
-                2.15 + k * 0.309,
-                z,
-                0.088,
-                0.064,
-                0.125,
-            )
-            m.box(
-                "ink",
-                x + d * (width / 2 - 0.148),
-                2.15 + k * 0.278,
-                z,
-                0.04,
-                0.058,
-                0.115,
-            )
-        m.box("blue", x, 2.15 + d * 0.339, z, width - 0.172, 0.042, 0.126)
+        m.box("navy", x + d * (width / 2 - 0.043), 2.15, z, 0.086, 0.72, 0.126)
+        m.box("ink", x + d * (width / 2 - 0.106), 2.15, z, 0.048, 0.64, 0.118)
+        m.box("navy", x, 2.15 + d * 0.339, z, width - 0.172, 0.042, 0.126)
         m.box("ink", x, 2.15 + d * 0.302, z, width - 0.209, 0.042, 0.118)
         m.box("warm", x, 2.15 + d * 0.356, s * 1.306, width, 0.048, 0.068)
+    corners(m, x, 2.15, s, width - 0.172, 0.636, 1.45, 0.116, "navy")
+    corners(m, x, 2.15, s, width - 0.26, 0.562, 1.445, 0.085, "ink")
+    corners(m, x, 2.15, -s, width - 0.26, 0.562, -1.335, 0.085, "ink")
     m.group = "SHELL_2_ALPHA"
     a, b = x - width / 2 + 0.113, x + width / 2 - 0.113
     for flip in (True, False):
@@ -134,11 +149,8 @@ def entrance(m, x, s, c):
     plate("steel", 0, 2.989, 1.21, 0.048, 1.445, 0.063)
     plate("ink", -0.064, 2.15, 0.473, 0.642, 1.48, 0.021)
     plate("screen", -0.064, 2.15, 0.408, 0.565, 1.493, 0.012)
-    for d in SIDES:
-        for v in SIDES:
-            plate(
-                "navy", -0.064 + d * 0.213, 2.15 + v * 0.294, 0.055, 0.06, 1.493, 0.021
-            )
+    corners(m, x - 0.064, 2.15, s, 0.473, 0.642, 1.501, 0.093, "navy")
+    corners(m, x - 0.064, 2.15, s, 0.408, 0.565, 1.500, 0.072, "ink")
     plate("ice", -0.064, 2.39, 0.309, 0.022, 1.504, 0.011)
     plate("silver", 0.40, 1.678, 0.14, 0.197, 1.488, 0.032)
     plate("dark", 0.40, 1.684, 0.047, 0.112, 1.51, 0.024)
@@ -168,19 +180,40 @@ def body(m, c):
     m.group = "SHELL_1"
     m.box("rug", center, 1.129, 0, length, 0.062, 2.81)
     m.box("aisle", center, 1.164, 0.245 if c.first else 0, length, 0.012, 0.57)
-    # Shoulder, gutter and stepped vault, from window band to crown.
     for s in SIDES:
-        # Roof edge, window belt and sill continue through the door at the same height.
-        for y, h, z, w, color in (
-            (2.687, 0.354, 1.389, 0.126, "white"),
-            (2.933, 0.138, 1.356, 0.127, "pearl"),
-            (3.058, 0.112, 1.311, 0.154, "blue"),
-            (3.137, 0.046, 1.282, 0.166, "steel"),
-            (3.219, 0.118, 1.194, 0.219, "seam"),
-            (3.324, 0.092, 1.021, 0.333, "mist"),
-            (3.405, 0.07, 0.876, 0.328, "silver"),
-        ):
-            m.box(color, center, y, s * z, length, h, w)
+        # A continuous roof edge joins the straight door lintel and the inset ridge.
+        profile = (
+            (2.51, 1.452, "white"),
+            (2.834, 1.437, "pearl"),
+            (3.002, 1.391, "blue"),
+            (3.114, 1.35, "steel"),
+            (3.16, 1.323, "seam"),
+            (3.277, 1.236, "mist"),
+            (3.38, 1.109, "silver"),
+            (3.44, 0.898, "mist"),
+            (3.44, 0, "mist"),
+        )
+        for (y, z, paint), (v, w, _) in pairwise(profile):
+            points = (
+                (left, y, s * z),
+                (right, y, s * z),
+                (right, v, s * w),
+                (left, v, s * w),
+            )
+            m.face(paint, *points, reverse=s < 0)
+            m.face(
+                "ivory",
+                *((a, b - 0.025, c * 0.985) for a, b, c in points),
+                reverse=s > 0,
+            )
+            for d, x in ((1, right), (-1, left)):
+                m.face(
+                    "steel",
+                    (x, 2.51, 0),
+                    (x, y, z * s),
+                    (x, v, w * s),
+                    reverse=s * d > 0,
+                )
         for start, end in ((left, door - 0.58), (door + 0.58, right)):
             for y, h, color in ((1.286, 0.508, "mist"), (1.665, 0.25, "pearl")):
                 m.box(color, (start + end) / 2, y, s * 1.389, end - start, h, 0.126)
@@ -223,7 +256,7 @@ def body(m, c):
             )
     m.box("mist", center, 3.462, 0, length, 0.044, 1.796)
     for i in range(13):
-        m.box("seam", center, 3.488, (i - 6) * 0.128, length, 0.018, 0.036)
+        m.box("seam", center, 3.475, (i - 6) * 0.128, length, 0.018, 0.036)
     for d in SIDES:
         x = left if d < 0 else right
         m.box("steel", x - d * 0.043, 2.19, 0, 0.086, 2.215, 2.68)
@@ -242,31 +275,50 @@ def body(m, c):
                 2.43 - 0.038 * i,
             )
     if c.motor:
-        # The equipment fairing rises to meet the higher PC roof, with
-        # three side intakes and a stepped tail towards the passenger saloon.
-        x0 = left + 0.055
-        for j in range(9):
-            m.box(
-                "mist" if j < 5 else "silver",
-                x0 + 3.485,
-                3.504 + j * 0.0625,
-                0,
-                6.97,
-                0.063,
-                2.18 - max(0, j - 4) * 0.155,
-            )
-        for s in SIDES:
-            for j in range(3):
-                x = x0 + 1.564 + 0.842 * j
-                m.box("iron", x, 3.708, s * 1.096, 0.711, 0.385, 0.072)
-                for k in range(5):
-                    m.box("steel", x, 3.558 + k * 0.074, s * 1.133, 0.682, 0.024, 0.032)
-        for j in range(13):
-            h = (13 - j) * 0.039
-            m.box("mist", x0 + 7.083 + 0.226 * j, 3.478 + h / 2, 0, 0.226, h, 1.788)
-        for j in (1, 3.43, 5.13, 6.83):
-            m.box("seam", x0 + j, 4.039, 0, 0.032, 0.024, 1.54)
+        equipment_roof(m, left + 0.055)
     return door, right
+
+
+def equipment_roof(m, x0):
+    """Raised fairing above the three intakes on cars 1 and 18."""
+
+    def section(x, scale, s):
+        return [
+            (x0 + x, 3.451 + scale * h, s * z)
+            for h, z in (
+                (0, 1.092),
+                (0.357, 1.092),
+                (0.482, 1.025),
+                (0.56, 0.89),
+                (0.582, 0.768),
+                (0.582, 0),
+            )
+        ]
+
+    for s in SIDES:
+        for (x, h), (u, k) in pairwise(
+            ((0, 1), (6.85, 1), (7.27, 0.92), (9.56, 0.14), (10, 0.04))
+        ):
+            p, q = section(x, h, s), section(u, k, s)
+            for j in range(5):
+                m.face(
+                    "mist" if j < 2 else "silver",
+                    p[j],
+                    q[j],
+                    q[j + 1],
+                    p[j + 1],
+                    reverse=s < 0,
+                )
+        for x, h in ((0, 1), (10, 0.04)):
+            for a, b in pairwise(section(x, h, s)):
+                m.face("mist", (x + x0, 3.43, 0), a, b, reverse=(x == 0) == (s < 0))
+        for j in range(3):
+            x = x0 + 1.564 + 0.842 * j
+            m.box("iron", x, 3.708, s * 1.096, 0.711, 0.385, 0.072)
+            for k in range(5):
+                m.box("steel", x, 3.558 + k * 0.074, s * 1.133, 0.682, 0.024, 0.032)
+    for j in (1, 3.43, 5.13, 6.83):
+        m.box("seam", x0 + j, 4.039, 0, 0.032, 0.024, 1.54)
 
 
 def cabin(m, c, door, end):
@@ -298,13 +350,24 @@ def cabin(m, c, door, end):
         facing = -1 if fixed and i < split else 1
         if c.number == 2 and i == 0:
             for s in SIDES:
-                m.box("gold", x, 1.172, s * 0.81, dx - 0.07, 0.011, 0.031)
+                m.box("gold", x, 1.172, s * 1.148, dx - 0.07, 0.011, 0.031)
                 m.box("steel", x, 1.803, s * 1.208, dx - 0.07, 0.067, 0.075)
+                for d in SIDES:
+                    m.box(
+                        "gold",
+                        x + d * (dx / 2 - 0.052),
+                        1.173,
+                        s * 0.812,
+                        0.034,
+                        0.013,
+                        0.674,
+                    )
+                m.box("gold", x, 1.172, s * 0.476, dx - 0.07, 0.011, 0.031)
             continue
         if first:
             places = (-1.031, 0.956) if i == n - 1 else (-1.031, -0.458, 0.956)
         elif c.number == 5 and i == 0:
-            places = (-1.046, 0.538, 1.046)
+            places = (-1.046, -0.538, 1.046)
         else:
             places = (-1.046, -0.538, 0.538, 1.046)
         for z in places:

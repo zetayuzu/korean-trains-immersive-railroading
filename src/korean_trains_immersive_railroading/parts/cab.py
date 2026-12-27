@@ -5,6 +5,20 @@ FLOOR = 1.786
 DRIVER = 5.032
 
 
+def speedometer(m, panel, rotate, z):
+    panel("speed", 4.262, 2.629, z, 0.269, 0.269)
+    m.group = "GAUGE_SPEED_" + str(1 if z < 0 else 2)
+    # Red pointer, turning in the plane of the dial.
+    m.face(
+        "red",
+        (4.269, 2.64, z - 0.009),
+        (4.269, 2.620, z + 0.009),
+        (4.269, 2.55, z + 0.09),
+    )
+    rotate(m.group, 4.269, 2.629, z, (-1, 0, 0), 260)
+    m.group = "CAB_INTERIOR_1"
+
+
 def instrument_panel(m, panel, rotate):
     m.box("rubber", 4.104, 2.809, 0, 0.192, 0.049, 2.094)
     for i in range(-2, 3):
@@ -12,17 +26,7 @@ def instrument_panel(m, panel, rotate):
         m.box("rubber", 4.129, 2.63, z, 0.165, 0.357, 0.373, -0.045)
         m.box("screen", 4.223, 2.632, z, 0.032, 0.282, 0.318, -0.036)
         if abs(i) == 1:
-            panel("speed", 4.262, 2.629, z, 0.269, 0.269)
-            m.group = "GAUGE_SPEED_" + str(1 if i == -1 else 2)
-            # Red pointer, turning in the plane of the dial.
-            m.face(
-                "red",
-                (4.269, 2.64, z - 0.009),
-                (4.269, 2.620, z + 0.009),
-                (4.269, 2.55, z + 0.09),
-            )
-            rotate(m.group, 4.269, 2.629, z, (-1, 0, 0), 260)
-            m.group = "CAB_INTERIOR_1"
+            speedometer(m, panel, rotate, z)
         elif not i:
             panel("pc", 4.259, 2.688, 0, 0.291, 0.061)
             for j in range(8):
@@ -100,7 +104,7 @@ def cab(m, *, walkthrough=False, compact=False, displays=instrument_panel):
             m.box("seat", DRIVER + 0.483, 2.935, z, 0.19, 0.196, 0.307)
             for a in SIDES:
                 m.box("iron", DRIVER + 0.148, 2.277, z + a * 0.271, 0.386, 0.07, 0.072)
-            if walkthrough:
+            if walkthrough or displays is not instrument_panel:
                 # Leave the wings of the wraparound display visible.
                 m.box("slate", 4.168, 2.048, s * 0.93, 0.835, 0.745, 0.368)
             else:

@@ -56,6 +56,27 @@ def check(archive: ZipFile, fleet: Fleet) -> None:
     assert len(sequence) == 18 and bogies[0][0] and bogies[-1][1]
     for i, (a, b) in enumerate(pairwise(bogies), 1):
         assert a[1] + b[0] == 1, f"Check joint {i}/{i + 1}"
-    assert sum(COACHES[name].seats for name, _ in sequence) == 979
+    capacity = [fleet[name][1]["passenger"]["slots"] for name, _ in sequence]
+    assert capacity == [
+        56,
+        25,
+        35,
+        32,
+        55,
+        56,
+        60,
+        56,
+        60,
+        60,
+        56,
+        60,
+        56,
+        60,
+        56,
+        60,
+        56,
+        56,
+    ]
+    assert sum(capacity) == 955
     length = 2 * 22.607 + sum(2 * COACHES[name].half for name, _ in sequence)
     assert abs(length - 388.104) < 1e-5

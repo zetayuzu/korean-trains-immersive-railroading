@@ -8,6 +8,7 @@ from korean_trains_immersive_railroading.parts.cab import DRIVER, FLOOR, cab
 from korean_trains_immersive_railroading.parts.pantograph import pantograph
 
 from .body import HALF, PIVOTS, roof_seams, shell, trucks
+from .desk import console
 from .finish import atlas
 
 CAR = "kr_ktx1_pc"
@@ -21,7 +22,7 @@ def build(font: Path) -> BuiltVehicle:
     trucks(vehicle)
     pantograph(vehicle)
     roof_seams(vehicle)
-    widgets = cab(vehicle)
+    widgets = cab(vehicle, displays=console)
     definition = {
         "era": "diesel",
         "name": "KTX-Ⅰ 042 · 동력차 (IR 디젤)",

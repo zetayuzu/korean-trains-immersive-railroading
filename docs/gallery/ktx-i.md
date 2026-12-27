@@ -2,7 +2,7 @@
 
 [Gallery](README.md) · [Formations and controls](../trains.md#ktx1)
 
-[![KTX-I on a riverside curve](ktx-river.webp)](ktx-river.webp)
+[![KTX-I on a curve](ktx-curve.webp)](ktx-curve.webp)
 
 ## Power car
 

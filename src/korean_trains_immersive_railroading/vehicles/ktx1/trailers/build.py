@@ -1,4 +1,4 @@
-"""Stepped KTX-I passenger bodies. Local -X always faces the powered end."""
+"""KTX-I passenger bodies. Local -X always faces the powered end."""
 
 from pathlib import Path
 

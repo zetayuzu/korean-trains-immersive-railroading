@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  <a href="docs/gallery/ktx-i.md"><img src="docs/gallery/ktx-river.webp" alt="KTX-I set 042 on a riverside curve" width="49%"></a>
+  <a href="docs/gallery/ktx-i.md"><img src="docs/gallery/ktx-curve.webp" alt="KTX-I set 042 on a curve" width="49%"></a>
   <a href="docs/gallery/7315.md"><img src="docs/gallery/diesel-sunset.webp" alt="Diesel 7315 hauling freight across the bridge at sunset" width="49%"></a>
 </p>
 

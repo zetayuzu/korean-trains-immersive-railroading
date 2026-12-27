@@ -18,7 +18,7 @@ class Coach:
 
     @property
     def windows(self):
-        """Centres and widths including the stepped blue surround, estimated from set 040."""
+        """Centres and widths including the blue surround, estimated from set 040."""
         # Car 2 has a blank bay next to the accessible vestibule.
         first = 1 if self.number == 2 else 0
         panes = [(self.door + 1.735 + i * 2.154, 1.855) for i in range(first, 6)]
@@ -46,7 +46,7 @@ COACHES = {
     "kr_ktx1_t03": Coach("3 특실", 35, 3, end_window=True),
     "kr_ktx1_t04": Coach("4 특실", 32, 4),
     "kr_ktx1_t05": Coach("5 순방향 일반실", 55, 5, end_window=True),
-    "kr_ktx1_std": Coach("6·8·11·13·15·17 일반실", 60),
+    "kr_ktx1_std": Coach("6·8·11·13·15·17 일반실", 56),
     "kr_ktx1_std_short": Coach("7·9·12·14·16 일반실 · 끝창", 60, end_window=True),
     "kr_ktx1_t10": Coach("10 양대차 일반실", 60, 10, bridge=True, end_window=True),
 }

@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  <a href="docs/gallery/ktx-i.md"><img src="docs/gallery/ktx-river.webp" alt="강변을 달리는 KTX-Ⅰ 042편성" width="49%"></a>
+  <a href="docs/gallery/ktx-i.md"><img src="docs/gallery/ktx-curve.webp" alt="곡선 구간의 KTX-Ⅰ 042편성" width="49%"></a>
   <a href="docs/gallery/7315.md"><img src="docs/gallery/diesel-sunset.webp" alt="해 질 녘 철교를 건너는 7315호 화물열차" width="49%"></a>
 </p>
 
