@@ -1,4 +1,4 @@
-"""Flat-shaded sections for 3.15 m single-deck ITX bodies. Coordinates are metres from the leading coupling plane."""
+"""Flat-shaded sections for 3.15 m single-deck bodies. Coordinates are metres from the leading coupling plane."""
 
 from itertools import pairwise
 from math import cos, pi, sin
@@ -55,18 +55,22 @@ def roof(m, a, b, *, cab):
     m.face("steel", (a, 3.75, -1.2), (a, 3.75, 1.2), (b, 3.75, 1.2), (b, 3.75, -1.2))
 
 
+def rounded_rect(s, x, y, w, h, r, radius, depth):
+    for i, (dx, dy) in enumerate(((1, 1), (-1, 1), (-1, -1), (1, -1))):
+        for n in range(5):
+            t = (i + n / 4) * pi / 2
+            yield (
+                x + dx * (w - r) + radius * cos(t),
+                y + dy * (h - r) + radius * sin(t),
+                s * depth,
+            )
+
+
 def window(m, s, x, y, w, h, r, paint="scarlet", tint="pane", *, lining="sand"):
     """Fill a rectangular opening with a radiused gasket and recessed glass."""
 
     def loop(radius, depth):
-        for i, (dx, dy) in enumerate(((1, 1), (-1, 1), (-1, -1), (1, -1))):
-            for n in range(5):
-                t = (i + n / 4) * pi / 2
-                yield (
-                    x + dx * (w - r) + radius * cos(t),
-                    y + dy * (h - r) + radius * sin(t),
-                    s * depth,
-                )
+        return rounded_rect(s, x, y, w, h, r, radius, depth)
 
     outer = list(loop(r, WIDTH))
     lip = list(loop(r - 0.032, WIDTH))

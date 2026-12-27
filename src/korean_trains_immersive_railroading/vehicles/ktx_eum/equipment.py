@@ -1,25 +1,38 @@
+from itertools import pairwise
+
 from korean_trains_immersive_railroading.geometry.mesh import SIDES
-from korean_trains_immersive_railroading.geometry.voxel import Grid
 from korean_trains_immersive_railroading.parts.high_speed import truck
+from korean_trains_immersive_railroading.parts.itx_shell import panel
 from korean_trains_immersive_railroading.parts.pantograph import pantograph
 
 
 def skirt(m, x, cab):
     # Keep the body-fixed lip outside the pivoting frame. The front fairing
     # has a longer lead-in than the one at the rear of the same car.
-    g = Grid(32)
-    for i in range(-69, 69):
-        t = (i + 0.5) / 32
-        lead = cab and t < 0
-        depth = max(0, abs(t) - (1.19 if lead else 1.54))
-        end = round(32 * (0.898 - min(0.51, depth * (0.57 if lead else 0.96))))
-        g.pair("sill", i, i + 1, end, 30, 49, 50)
-        g.pair("alloy", i, i + 1, 30, 35, 49, 50)
-        g.pair("seam", i, i + 1, 35, 36, 49, 50)
-        if i % 12 == 2:
-            g.pair("steel", i, i + 1, 31, 34, 49, 50)
-    g.export(m, "SHELL_1", (x, 0, 0), stretch=(1, 1, 1.008))
+    left = 1.19 if cab else 1.54
     for s in SIDES:
+        for (a, y), (b, h) in pairwise(
+            [(-2.12, 0.39), (-left, 0.898), (1.54, 0.898), (2.12, 0.39)]
+        ):
+            m.face(
+                "sill",
+                (x + a, y, 1.49 * s),
+                (x + b, h, 1.49 * s),
+                (x + b, 0.925, 1.575 * s),
+                (x + a, 0.925, 1.575 * s),
+                reverse=s < 0,
+            )
+        for lo, hi, k in ((0.925, 1.092, "alloy"), (1.092, 1.125, "seam")):
+            panel(
+                m,
+                k,
+                s,
+                (x - 2.12, x + 2.12, lo, 1.575),
+                (x - 2.12, x + 2.12, hi, 1.575),
+                "dark",
+            )
+        for i in range(-5, 6):
+            m.box("steel", x + i * 0.375, 1.032, 1.578 * s, 0.026, 0.072, 0.012)
         if cab:
             for y in (0.76, 0.54):
                 m.box("steel", x + 2.303, y, 1.582 * s, 0.345, 0.208, 0.019)
@@ -33,6 +46,21 @@ def skirt(m, x, cab):
 def running_gear(m, c):
     for x, side in zip(c.pivots, ("FRONT", "REAR")):
         truck(m, x, side, not c.cab, independent=True)
+        m.group = "BOGEY_" + side
+        for s in SIDES:
+            for d in SIDES:
+                axle = x + d * 1.5
+                m.cylinder(
+                    "dark", axle + d * 0.263, 0.489, s * 1.169, 0.086, 0.381, True, 10
+                )
+                m.cylinder(
+                    "chrome", axle + d * 0.263, 0.467, s * 1.169, 0.044, 0.245, True, 8
+                )
+                m.box("iron", axle + d * 0.24, 0.619, s * 1.112, 0.191, 0.099, 0.24)
+                if not c.cab:
+                    m.box(
+                        "steel", axle - d * 0.469, 0.523, s * 0.824, 0.248, 0.32, 0.177
+                    )
     m.group = "FRAME_1"
     a = 2.4 if c.cab else 0.42
     b = c.length - 0.42
@@ -70,7 +98,7 @@ def equipment(m, c):
             for i in range(8):
                 m.box("seam", x + i * 0.073, 0.819, s * 1.582, 0.044, 0.377, 0.023)
         # Louver on the sloped shoulder near the passenger vestibule.
-        at = c.doors[0] + (-1 if c.cab else 1) * 1.64
+        at = c.doors[0] + -c.door_end * 1.64
         m.box("ink", at, 3.708, s * 1.444, 0.958, 0.205, 0.121)
         for i in range(6):
             m.box("steel", at + 0.105, 3.63 + 0.028 * i, s * 1.508, 0.639, 0.014, 0.025)
@@ -80,8 +108,21 @@ def equipment(m, c):
     for x in (9.1, 21.8) if c.cab else (9.5, 20.9) if c.pan else (3.74, 20.9):
         m.box("sill", x, 3.95, 0, 3.2, 0.152, 1.782)
         m.box("steel", x, 4.039, 0, 2.52, 0.041, 1.477)
-        for i in range(19):
-            m.box("chrome", x - 1.183 + i * 0.13, 4.075, 0, 0.057, 0.063, 1.479)
+        for dx in (0,) if c.cab else (-0.615, 0.615):
+            m.cylinder("sill", x + dx, 4.074, 0, 0.547, 0.048, True, 24)
+            m.cylinder("dark", x + dx, 4.101, 0, 0.499, 0.018, True, 24)
+            for i in range(-6, 7):
+                m.box(
+                    "steel",
+                    x + dx + i * 0.075,
+                    4.12,
+                    0,
+                    0.029,
+                    0.028,
+                    2 * (0.25 - (i * 0.075) ** 2) ** 0.5,
+                )
+        for s in SIDES:
+            m.box("alloy", x, 4.054, s * 0.788, 2.91, 0.096, 0.085)
     if c.pan:
         pantograph(m.translated((-13.82, 0.348, 0)))
     if c.cab:

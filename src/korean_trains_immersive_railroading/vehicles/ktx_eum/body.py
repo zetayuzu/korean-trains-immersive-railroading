@@ -1,21 +1,20 @@
 """Extruded aluminium body, seat-pitch windows and inset plug doors."""
 
-from itertools import groupby
-
 from korean_trains_immersive_railroading.geometry.mesh import SIDES
 from korean_trains_immersive_railroading.parts.coach import sign
+from korean_trains_immersive_railroading.parts.itx_shell import WIDTH, panel
 from korean_trains_immersive_railroading.parts.markings import relief
 
 from .interior import cabin
 from .nose import (
     BELT,
-    DZ,
+    EAVES,
     JOIN,
     STRIPE,
     TRIM,
     N,
-    height,
     nose,
+    roof,
 )
 from .openings import (
     DOOR_HALF,
@@ -30,7 +29,7 @@ BANDS = (
     (47 / N, BELT, "steelblue"),
     (BELT, STRIPE, "visor"),
     (STRIPE, STRIPE + TRIM, "champagne"),
-    (STRIPE + TRIM, 113 / N, "azure"),
+    (STRIPE + TRIM, EAVES, "azure"),
 )
 
 
@@ -38,7 +37,14 @@ def flank(m, s, x, length, opening=False):
     for bottom, top, material in BANDS:
         if opening and material == "visor":
             continue
-        m.box(material, x, (top + bottom) / 2, s * 1.523, length, top - bottom, 0.104)
+        panel(
+            m,
+            material,
+            s,
+            (x - length / 2, x + length / 2, bottom, WIDTH),
+            (x - length / 2, x + length / 2, top, WIDTH),
+            "warm",
+        )
 
 
 def branding(m, s):
@@ -95,7 +101,7 @@ def branding(m, s):
 def side(m, c, s, a, b):
     i = a
     half = 0.371 if c.number == 1 else 0.3335
-    openings = [(x, half, False) for x in c.windows] + [
+    openings = [(x, half, False) for x in c.side_windows(s)] + [
         (x, DOOR_HALF, True) for x in c.doors
     ]
     for x, h, door in sorted(openings):
@@ -112,32 +118,15 @@ def side(m, c, s, a, b):
     if c.cab:
         crew_door(m, s)
         branding(m, s)
-    x = c.length - 2.36 if c.cab else 2.16
+    x = c.doors[0] - c.door_end * (1.30 if c.cab else 1.10)
     m.box("rubber", x, 2.43, s * 1.58, 0.847, 0.308, 0.042)
     sign(m, "led", x, 2.43, s * 1.605, 0.77, 0.24)
-    relief(m, (x, 1.667, 1.576 * s), 1, "pearl", side=s)
-
-
-def roof(m, a, b):
-    # Extrude the last voxel cross-section. Deriving the steps here avoids
-    # a visible change of shoulder profile just above the first window.
-    widths = [height(JOIN, (i + 0.5) * DZ) for i in range(50)]
-    steps = range(113, max(widths))
-
-    def profile(k):
-        return sum(h > k for h in widths) * DZ, "glint" if k < 121 else "sky"
-
-    for (half, col), rows in groupby(steps, profile):
-        levels = list(rows)
-        m.box(
-            col,
-            (a + b) / 2,
-            (levels[0] + levels[-1] + 1) / (2 * N),
-            0,
-            b - a,
-            len(levels) / N,
-            2 * half,
-        )
+    if c.number == 3:
+        sign(m, "accessible", x, 1.68, s * 1.58, 0.28, 0.28)
+    elif c.number in (4, 5):
+        sign(m, "rows", x, 1.69, s * 1.58, 0.64, 0.116)
+    else:
+        relief(m, (x, 1.667, 1.576 * s), 1, "pearl", side=s)
 
 
 def body(m, c):

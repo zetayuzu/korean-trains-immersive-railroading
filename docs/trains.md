@@ -44,7 +44,7 @@ Board beside the KTX logo near the nose. In the coaches you can walk the aisle, 
 
 ## KTX-Eum 517
 
-Search for `517` to see all six cars. Allow at least 151 blocks. Align 1–4 with the nose of 1 and **reverse 5 and 6**. Passenger doors face each other between 1 and 2 and between 5 and 6. Board by the cab window and face forward. Press `W` to reach the controls or `S` to enter the passenger compartment.
+Search for `517` to see all six cars. Allow at least 151 blocks. Align 1–4 with the nose of 1 and **reverse 5 and 6**. The passenger doors of cars 1 and 2 meet at their shared end. Car 5 has its doors at the end nearest car 4. Board by the cab window and face forward. Press `W` to reach the controls or `S` to enter the passenger compartment.
 
 [Photos](gallery/ktx-eum.md)
 

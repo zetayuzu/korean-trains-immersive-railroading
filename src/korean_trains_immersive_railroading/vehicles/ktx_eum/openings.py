@@ -1,86 +1,60 @@
-"""Stepped metal surrounds. The plug door, cab door and saloon have distinct profiles."""
-
-from math import sqrt
+"""Recessed saloon glass, capsule door lights and separate crew door frames."""
 
 from korean_trains_immersive_railroading.geometry.mesh import SIDES
-from korean_trains_immersive_railroading.geometry.voxel import Grid
 from korean_trains_immersive_railroading.parts.coach import sign
+from korean_trains_immersive_railroading.parts.itx_shell import (
+    WIDTH,
+    panel,
+    rounded_rect,
+    window,
+)
 
-from .nose import BELT, STRIPE, N
+from .nose import BELT, STRIPE
 
-DOOR_HALF = 17 / N
+DOOR_HALF = 0.53
 PANE_Y = (BELT + STRIPE) / 2
 
 
-def inset(row, radius):
-    """Horizontal loss at the end of a circular corner, in whole cells."""
-    return round(radius - sqrt(radius**2 - max(0, row) ** 2))
+def rim(m, side, x, center, half, height, radius):
+    def loop(inset):
+        return list(
+            rounded_rect(
+                side, x, center, half, height, radius, radius - inset, WIDTH + 0.009
+            )
+        )
 
-
-def rim(m, side, x, center, half, height, radius, z=1.582):
-    g = Grid(N)
-    for i in range(height):
-        width = half - inset(i + 0.5 - (height - radius), radius)
-        for d in SIDES:
-            j = i if d == 1 else -i - 1
-            for a in (-width, width - 1):
-                g.fill("rubber", a, a + 1, j, j + 1, 0, 1)
-            if i == height - 1:
-                g.fill("rubber", -width, width, j, j + 1, 0, 1)
-            elif i >= height - radius:
-                step = inset(i + 1.5 - (height - radius), radius) - inset(
-                    i + 0.5 - (height - radius), radius
-                )
-                if step > 0:
-                    g.fill("rubber", -width, -width + 1 + step, j, j + 1, 0, 1)
-                    g.fill("rubber", width - 1 - step, width, j, j + 1, 0, 1)
-    g.export(m, "SHELL_1", (x, center, side * z - 0.013), stretch=(1, 1, 0.832))
+    m.join("rubber", loop(0), loop(0.022), reverse=side < 0)
 
 
 def pane(m, s, x, w, *, door=False):
-    # Express each half of the surround in a 32-cell/m local grid. The actual
-    # cutout, not a printed oval, determines the silhouette on both sides.
-    half = 17 if door else round(w * N / 2)
-    radius = 8 if door else 3
-    glass_half = 8 if door else half - 1
-    rise = 13 if door else 11
-    g = Grid(N)
-    for i in range(-18, 19):
-        a = abs(i)
-        edge = glass_half - inset(a + 0.5 - rise + radius, radius) if a < rise else 0
-        for d in SIDES:
-            if edge < half:
-                lo, hi = sorted((edge * d, half * d))
-                g.fill("visor", lo, hi, i, i + 1, 0, 3)
-            if a <= rise:
-                inner = glass_half - inset(max(0, a - 0.5 - rise + radius), radius)
-                lo, hi = sorted((edge * d, min(half, inner + 1) * d))
-                g.fill("rubber", lo, hi, i, i + 1, 0, 3)
-                g.fill("frame" if i > 0 else "ink", lo, hi, i, i + 1, 3, 4)
-    if s < 0:
-        g.cells = {(a, b, -c - 1): v for (a, b, c), v in g.cells.items()}
-    g.export(
+    half = 0.278 if door else w / 2
+    h = 0.43 if door else 0.358
+
+    def fill(a, b, y0, y1):
+        panel(m, "visor", s, (a, b, y0, WIDTH), (a, b, y1, WIDTH), "warm")
+
+    if door:
+        fill(x - w / 2, x - half, BELT, STRIPE)
+        fill(x + half, x + w / 2, BELT, STRIPE)
+    fill(x - half, x + half, BELT, PANE_Y - h)
+    fill(x - half, x + half, PANE_Y + h, STRIPE)
+    window(
         m,
-        "SHELL_1",
-        (x, PANE_Y - 0.5 / N, s * 1.471),
-        stretch=(w * N / (2 * half), 1, 1.088),
-    )
-    m.group = "SHELL_2_ALPHA"
-    m.box(
-        "door_glass" if door else "glass",
+        s,
         x,
         PANE_Y,
-        s * 1.516,
-        w * glass_half / half,
-        2 * rise / N,
-        0.013,
+        half,
+        h,
+        half if door else 0.116,
+        "visor",
+        "door_glass" if door else "glass",
+        lining="warm",
     )
-    m.group = "SHELL_1"
 
 
 def passenger_door(m, c, s, x):
-    rim(m, s, x, 2.212, 17, 36, 4)
-    d = 1 if c.cab else -1
+    rim(m, s, x, 2.226, DOOR_HALF, 1.105, 0.154)
+    d = c.door_end
     m.box("seam", x, 3.465, s * 1.575, 1.247, 0.043, 0.062)
     m.box("chrome", x, 3.489, s * 1.592, 1.203, 0.018, 0.042)
     # Recessed release and the end-mounted door control are separate.
@@ -102,7 +76,7 @@ def passenger_door(m, c, s, x):
 
 def crew_door(m, s):
     x = 7.23
-    rim(m, s, x, 2.246, 11, 34, 3)
+    rim(m, s, x, 2.246, 0.344, 1.063, 0.108)
     for d in SIDES:
         at = x + d * 0.397
         m.box("ink", at, 2.036, s * 1.588, 0.065, 1.42, 0.036)

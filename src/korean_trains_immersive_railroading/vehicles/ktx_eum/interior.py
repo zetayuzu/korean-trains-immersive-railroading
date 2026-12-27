@@ -33,7 +33,21 @@ def seating(m, c):
             m.box("blue", x, 1.425, z, 0.904, 0.008, w)
             for end in SIDES:
                 m.box("gold", x + end * 0.441, 1.435, z, 0.023, 0.014, w)
-            m.box("chrome", x, 2.052, s * 1.34, 0.82, 0.053, 0.05)
+            if seat != "B":
+                m.cylinder(
+                    "chrome",
+                    x,
+                    1.963,
+                    s * 1.34,
+                    0.025,
+                    0.83,
+                    steps=8,
+                    longitudinal=True,
+                )
+                for j in SIDES:
+                    m.box("steel", x + j * 0.38, 1.963, s * 1.39, 0.04, 0.05, 0.128)
+                m.box("slate", x, 1.78, s * 1.414, 0.186, 0.13, 0.053)
+                m.box("ruby", x, 1.78, s * 1.378, 0.068, 0.066, 0.034)
             continue
         m.box("steel", x, 1.56, z, 0.19, 0.31, 0.102)
         chair(m.translated((x, 0.25, z)), d, first)
@@ -94,25 +108,30 @@ def cabin(m, c):
     m.box("ivory", mid, 3.453, 0, span, 0.094, 2.962)
     a, b = c.windows[0] - 0.71, c.windows[-1] + 0.71
     for s in SIDES:
-        m.box("warm", mid, 1.73, s * 1.447, span, 0.697, 0.052)
+        m.box("warm", mid, 1.72, s * 1.447, span, 0.59, 0.052)
         if c.cab:
             m.box("slate", 5.59, 2.25, s * 1.407, 1.59, 0.65, 0.052)
         # Keep the upper lining behind the rear edge of the cab side glass.
         lintel = 5.42 if c.cab else start
-        m.box("warm", (lintel + end) / 2, 3.166, s * 1.434, end - lintel, 0.635, 0.091)
+        m.box("warm", (lintel + end) / 2, 3.192, s * 1.434, end - lintel, 0.587, 0.091)
         x = (a + b) / 2
         m.box("champagne", x, 3.008, s * 1.171, b - a, 0.083, 0.478)
         m.box("silver", x, 3.046, s * 0.932, b - a, 0.104, 0.061)
         m.box("light", x, 3.365, s * 0.787, b - a, 0.057, 0.22)
         for j in range(4):
             m.box("warm", x, 3.407, s * (0.07 + j * 0.153), b - a, 0.034, 0.083)
-        for pos in c.windows:
+        for pos in c.side_windows(s):
             m.box("trim", pos, 2.929, s * 1.176, 0.408, 0.061, 0.226)
             m.box("lamp", pos, 2.893, s * 1.156, 0.128, 0.025, 0.067)
             m.box("warm", pos, 2.06, s * 1.34, 0.674, 0.055, 0.194)
     for x, d in ((a, 1), (b, -1)):
         for s in SIDES:
-            m.box("warm", x, 2.413, s * 0.948, 0.087, 2.01, 1.062)
+            if c.number == 1 and d == 1:
+                for z in (0.569, 1.163):
+                    m.box("screen", x + 0.075, 2.488, s * z, 0.06, 0.229, 0.353)
+                    m.box("aqua", x + 0.11, 2.48, s * z, 0.014, 0.163, 0.286)
+                    m.box("ice", x + 0.12, 2.481, s * z, 0.012, 0.024, 0.231)
+            m.box("wood", x, 2.413, s * 0.948, 0.087, 2.01, 1.062)
             m.box("trim", x, 2.363, s * 0.429, 0.11, 1.906, 0.075)
         m.box("warm", x, 3.253, 0, 0.098, 0.307, 0.898)
         m.box(
@@ -133,5 +152,16 @@ def cabin(m, c):
                 (x - 0.15, 3.27, 0.491),
                 (x - 0.15, 3.27, -0.491),
             )
+    door = c.doors[0]
+    for s in SIDES:
+        for d in SIDES:
+            m.cylinder(
+                "chrome", door + d * 0.489, 2.237, s * 1.338, 0.022, 1.50, True, 8
+            )
+            for y in (1.505, 2.959):
+                m.box("steel", door + d * 0.489, y, s * 1.39, 0.051, 0.054, 0.129)
+        m.box("wood", door, 1.706, s * 1.402, 1.016, 0.539, 0.036)
+        m.box("wood", door, 3.128, s * 1.372, 1.016, 0.401, 0.034)
+        m.box("lamp", door, 3.375, s * 0.63, 0.85, 0.057, 0.214)
     seating(m, c)
     service(m, c, a, b)

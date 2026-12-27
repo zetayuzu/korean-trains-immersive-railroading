@@ -11,6 +11,7 @@ from korean_trains_immersive_railroading.ir.multiple_unit import (
 from korean_trains_immersive_railroading.parts.cab import cab
 
 from .body import body
+from .cab import displays
 from .equipment import running_gear
 from .finish import atlas
 from .layout import Car
@@ -45,7 +46,9 @@ def build(font: Path, c: Car) -> BuiltVehicle:
         definition.update(
             era="diesel",
             works="KTX-Eum",
-            widgets=cab(v.translated((0.36, -0.31, 0)), walkthrough=True),
+            widgets=cab(
+                v.translated((0.36, -0.31, 0)), walkthrough=True, displays=displays
+            ),
         )
         props.update(
             traction(

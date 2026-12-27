@@ -37,8 +37,17 @@ class Car:
         return tuple(self.start + i * self.pitch for i in range(self.rows))
 
     @property
+    def door_end(self):
+        # Cars 5 and 6 run reversed. Car 5 opens towards 4, not 6.
+        return 1 if self.cab or self.number == 5 else -1
+
+    @property
     def doors(self):
-        return (self.length - 1.06,) if self.cab else (1.06,)
+        return (self.length - 1.06,) if self.door_end == 1 else (1.06,)
+
+    def side_windows(self, side):
+        # The rack replaces the first opening on the A side of car 3.
+        return self.windows[1:] if self.number == 3 and side == -1 else self.windows
 
 
 CARS = (
@@ -46,7 +55,7 @@ CARS = (
     Car(2, 78, 20, 3.03, 0.98, 58_000),
     Car(3, 55, 15, 6.43, 1.01, 53_000),
     Car(4, 74, 19, 4.67, 0.98, 53_000),
-    Car(5, 76, 19, 4.12, 0.975, 58_000),
+    Car(5, 76, 19, 2.83, 0.975, 58_000),
     Car(6, 52, 13, 8.45, 1.04, 48_000),
 )
 
