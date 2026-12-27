@@ -6,6 +6,9 @@
 
 <table>
   <tr>
+    <td align="center" colspan="2"><a href="itx-maum.md"><img src="maum.webp" alt="ITX-Maum"><br><strong>ITX-Maum</strong></a></td>
+  </tr>
+  <tr>
     <td align="center" width="50%"><a href="ktx-i.md"><img src="ktx-river.webp" alt="KTX-I"><br><strong>KTX-I</strong></a></td>
     <td align="center" width="50%"><a href="ktx-eum.md"><img src="eum.webp" alt="KTX-Eum"><br><strong>KTX-Eum</strong></a></td>
   </tr>

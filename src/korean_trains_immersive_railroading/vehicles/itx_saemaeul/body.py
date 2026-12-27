@@ -4,9 +4,9 @@ from korean_trains_immersive_railroading.geometry.mesh import SIDES
 from korean_trains_immersive_railroading.geometry.voxel import Grid
 from korean_trains_immersive_railroading.parts.coach import sign
 from korean_trains_immersive_railroading.parts.itx import CAP, ITX, end, glass
+from korean_trains_immersive_railroading.parts.itx_interior import saloon
 from korean_trains_immersive_railroading.parts.markings import relief
 
-from .interior import saloon
 from .nose import JOIN, N, lower, nose, side_paint
 
 
@@ -179,4 +179,4 @@ def body(m, c):
         (119, 1, 39, "steel"),
     ]:
         m.box(col, (a + b) / 2, (y + h / 2) / N, 0, b - a, h / N, w * 0.063)
-    saloon(m, c, b)
+    saloon(m, c, b, reverse=c.number == 6, vending=c.number in (3, 4))

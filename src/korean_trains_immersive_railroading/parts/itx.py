@@ -1,4 +1,10 @@
 from korean_trains_immersive_railroading.geometry.mesh import SIDES
+from korean_trains_immersive_railroading.parts.cab import cab
+
+
+def driving_desk(m):
+    return cab(m.translated((-0.74, -0.53, 0)), walkthrough=True, compact=True)
+
 
 CAP = (
     ".......##################",

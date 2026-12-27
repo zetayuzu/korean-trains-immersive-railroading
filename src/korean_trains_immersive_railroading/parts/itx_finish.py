@@ -4,7 +4,7 @@ from io import BytesIO
 
 from PIL import ImageDraw, ImageFont
 
-from korean_trains_immersive_railroading.parts.finish import PAINT
+from korean_trains_immersive_railroading.parts.finish import PAINT, upholstery
 from korean_trains_immersive_railroading.parts.instruments import instruments
 
 COLORS = {
@@ -37,7 +37,18 @@ COLORS = {
 }
 
 
-def painted_atlas(font, c, colors, number, destination, route, *, fleet=False):
+def painted_atlas(
+    font,
+    c,
+    colors,
+    number,
+    destination,
+    route,
+    *,
+    fleet=False,
+    thread=None,
+    number_bg="band",
+):
     tiles, im, _ = instruments(font, scale_step=5)
     d = ImageDraw.Draw(im)
     d.rectangle((0, 96, 511, 294), "#242733")
@@ -45,7 +56,9 @@ def painted_atlas(font, c, colors, number, destination, route, *, fleet=False):
         x, y = i % 16 * 32, 96 + i // 16 * 20
         tiles[name] = (x + 4, y + 2, x + 27, y + 17)
         d.rectangle((x, y, x + 31, y + 19), "#" + color)
-        if name == "seat":
+        if name == "seat" and thread:
+            upholstery(d, tiles[name], thread)
+        elif name == "seat":
             for j in range(4):
                 yy = y + j * 4 + 2
                 d.line(
@@ -66,8 +79,9 @@ def painted_atlas(font, c, colors, number, destination, route, *, fleet=False):
         )
         tiles[name] = (x + 1, y + 1, x + w - 2, y + h - 2)
 
-    label("set", 0, 190, 70, 50, number, 38, "mist", "band")
-    label("serial", 72, 190, 160, 50, str(c.serial), 36, "white", "rib")
+    label("set", 0, 190, 70, 50, number, 38, "mist", number_bg)
+    if hasattr(c, "serial"):
+        label("serial", 72, 190, 160, 50, str(c.serial), 36, "white", "rib")
     label("num", 236, 190, 56, 50, str(c.number), 36, "white", "navy")
     if fleet:
         label("fleet", 294, 190, 188, 50, str(c.serial), 41, "navy", "pearl")

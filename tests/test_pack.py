@@ -22,7 +22,7 @@ from korean_trains_immersive_railroading.vehicles.freight import build as freigh
 class Assembly(unittest.TestCase):
     def test_catalog_and_selection(self):
         cars = select()
-        self.assertEqual(len(cars), 38)
+        self.assertEqual(len(cars), 42)
         for family, series in FAMILIES.items():
             self.assertEqual(select(family), series)
             for car in series:

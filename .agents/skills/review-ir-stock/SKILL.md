@@ -20,4 +20,6 @@ Use the [shared camera and scene](../../../docs/development.md#yard). Label base
 
 Check platform details against close-ups, elevations or orthographic views and in-game examples. Distinguish passenger doors, cabin windows, crew doors and side windows. Trace panel and glass outlines, both edges of the window stripe, markings and seams independently. Check interior occlusion from both diagonals. Record train-specific evidence and estimates separately when sources disagree. Compare against real details missing from other packs too.
 
+For a lofted shell, inspect the unpainted silhouette and the lit model from both sides. Sweep past the window line in game. IR can draw both sides of a face, so coincident interior and exterior panels may flicker even when an editor looks clean. Compare coupling planes and individual bogie centres with the drawings before checking total length.
+
 UV changes can trigger `mesh changed`. Compare OBJ positions referenced by faces per group before attributing geometry changes. Save after coupling and again after driving. Log each UUID, both end positions, coupling count and fuel. Distinguish warnings before login from actual separation after joining.

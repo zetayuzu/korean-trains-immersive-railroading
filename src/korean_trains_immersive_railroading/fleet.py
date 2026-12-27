@@ -15,6 +15,9 @@ from .vehicles.freight.layout import CARS as FREIGHT
 from .vehicles.itx_cheongchun import build as youth
 from .vehicles.itx_cheongchun.check import check as check_youth
 from .vehicles.itx_cheongchun.layout import CARS as YOUTH
+from .vehicles.itx_maum import build as maum
+from .vehicles.itx_maum.check import check as check_maum
+from .vehicles.itx_maum.layout import CARS as MAUM
 from .vehicles.itx_saemaeul import build as itx
 from .vehicles.itx_saemaeul.check import check as check_itx
 from .vehicles.itx_saemaeul.layout import CARS as ITX
@@ -68,6 +71,7 @@ FAMILIES = {
     "itx_saemaeul": list(multiple_unit(ITX, itx.build, check_itx)),
     "ktx_eum": list(multiple_unit(EUM, eum.build, check_eum)),
     "itx_cheongchun": list(multiple_unit(YOUTH, youth.build, check_youth)),
+    "itx_maum": list(multiple_unit(MAUM, maum.build, check_maum)),
     "freight": [
         Vehicle(c.key, c.kind, partial(freight.build, car=c), check_freight)
         for c in FREIGHT

@@ -4,7 +4,7 @@
 [Installation](../README.md#installation) · [Gallery](gallery/README.md)
 
 [KTX-I 042](#ktx1) · [KTX-Eum 517](#ktx_eum)<br>
-[ITX-Saemaeul 07](#itx_saemaeul) · [ITX-Cheongchun 06](#itx_cheongchun)<br>
+[ITX-Maum 05](#itx_maum) · [ITX-Saemaeul 07](#itx_saemaeul) · [ITX-Cheongchun 06](#itx_cheongchun)<br>
 [Diesel 7315](#dl7315) · [Saemaeul](#saemaeul)<br>
 [Mugunghwa](#mugunghwa) · [Freight](#freight)
 
@@ -21,7 +21,7 @@ In Creative, search for `7315` and place it on level, straight standard-gauge tr
 
 You can also drag the black throttle, yellow reverser and red train brake. Stop and center the throttle and reverser before changing cabs. When parking, apply the brakes at both ends.
 
-**After rejoining**, move slowly and check that every car follows. ITX-Saemaeul and KTX-Eum cars have come uncoupled after a server restart. On clear, level track, check that both couplers are engaged and gently bring the cars together. The fixed gangways can gap or overlap on tight curves.
+**After rejoining**, move slowly and check that every car follows. ITX-Maum, ITX-Saemaeul and KTX-Eum cars have come uncoupled after a server restart. On clear, level track, check that both couplers are engaged and gently bring the cars together. The fixed gangways can gap or overlap on tight curves.
 
 <a id="ktx1"></a>
 
@@ -47,6 +47,14 @@ Board beside the KTX logo near the nose. In the coaches you can walk the aisle, 
 Search for `517` to see all six cars. Allow at least 151 blocks. Align 1–4 with the nose of 1 and **reverse 5 and 6**. Passenger doors face each other between 1 and 2 and between 5 and 6. Board by the cab window and face forward. Press `W` to reach the controls or `S` to enter the passenger compartment.
 
 [Photos](gallery/ktx-eum.md)
+
+<a id="itx_maum"></a>
+
+## ITX-Maum 05
+
+Search for `ITX` and select the four cars marked `ITX-마음 05`. Place them in order on at least 97 blocks of straight track. **Reverse only car 4.** The passenger doors on cars 2 and 3 face car 1.
+
+[Photos](gallery/itx-maum.md)
 
 <a id="itx_saemaeul"></a>
 
@@ -145,6 +153,8 @@ For the standard-gauge vehicles in the table, start with one frame, four wheelse
 | KTX-Eum 1, 6 | 19 | 2 |
 | KTX-Eum 2, 5 | 16 | 0 |
 | KTX-Eum 3, 4 | 15 | 0 |
+| ITX-Maum 1, 4 | 18 | 1 |
+| ITX-Maum 2, 3 | 15 | 0 |
 | ITX-Saemaeul 1, 6 | 17 | 1 |
 | ITX-Saemaeul 2–5 | 14 | 0 |
 
