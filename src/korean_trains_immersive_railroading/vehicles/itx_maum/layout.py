@@ -23,11 +23,13 @@ class Car:
 
     @property
     def length(self):
-        return 24.60 if self.cab else 23.75
+        # Coupling planes. TC includes its nose, M has a 250 mm return at each end.
+        return 24.85 if self.cab else 23.50
 
     @property
     def pivots(self):
-        return (5.64 if self.cab else 3.125, self.length - 3.125)
+        rear = self.length - (3.55 + 0.25)
+        return rear - 15.90, rear
 
     @property
     def door(self):

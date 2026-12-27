@@ -11,6 +11,7 @@ from .body import body
 from .equipment import running_gear
 from .finish import atlas
 from .layout import Car
+from .nose import desk_wings
 
 
 def build(font: Path, c: Car) -> BuiltVehicle:
@@ -20,6 +21,8 @@ def build(font: Path, c: Car) -> BuiltVehicle:
     v = m.translated((-h, 0, 0))
     running_gear(v, c)
     body(v, c)
+    if c.cab:
+        desk_wings(v)
     widgets = driving_desk(v) if c.cab else None
     return (
         m,

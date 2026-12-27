@@ -1,62 +1,80 @@
 """Flush passenger doors, continuous belt, glazing and saloon furnishings."""
 
 from korean_trains_immersive_railroading.geometry.mesh import SIDES
-from korean_trains_immersive_railroading.geometry.voxel import Grid
 from korean_trains_immersive_railroading.parts.coach import sign
-from korean_trains_immersive_railroading.parts.itx import end, glass
+from korean_trains_immersive_railroading.parts.itx import end
 from korean_trains_immersive_railroading.parts.itx_interior import saloon
 from korean_trains_immersive_railroading.parts.markings import relief
 
 from .finish import badge
-from .nose import JOIN, N, nose
+from .nose import JOIN, nose
+from .surfaces import EAVES, WIDTH, panel, roof, window
 
 
 def sides(m, c, a, b):
-    # Both sides are pierced on the same lattice. Thin the belt at the vestibules.
-    grid = Grid(N)
-    length = round((b - a) * N)
-    pitch = (b - a) / length
     xs = c.windows()
-    openings = [(x, 0.78, 2.43, 0.438, 0.09) for x in xs] + [
-        (c.door, 0.198, 2.40, 0.48, 0.093)
-    ]
-    for i in range(length):
-        x = a + (i + 0.5) * pitch
-        cx, w, cy, h, r = min(openings, key=lambda q: abs(q[0] - x))
-        u = abs(x - cx)
-        step = min(x - a if not c.cab else 100, b - x)
-        edge = min(1, max(0, (step - 2.06) * 6))
-        high = 57 + round(edge * 4)
-        door = abs(x - c.door)
-        for j in range(32, 108):
-            y = (j + 0.5) / N
-            dist = max(0, u - w + r) ** 2 + max(0, abs(y - cy) - h + r) ** 2
-            if dist < r * r:
-                continue
-            paint = "band" if j < 54 else "chalk" if j < high else "scarlet"
-            lining = "sand"
-            if dist < (r + 0.042) ** 2:
-                paint = lining = "gasket"
-            elif door < 0.572:
-                lining = "pearl"
-                if door > 0.53 or j in (33, 104):
-                    paint = "gasket"
-                elif door > 0.49 or j in (34, 103):
-                    paint = "alloy"
-            grid.pair(paint, i, i + 1, j, j + 1, 46, 50)
-            grid.pair(lining, i, i + 1, j, j + 1, 45, 46)
-    grid.export(m, "SHELL_1", (a, 0, 0), stretch=(pitch * N, 1, 1.008))
     for s in SIDES:
-        for x, w, y, h, _ in openings:
-            glass(
-                m,
-                "pane",
-                [
-                    (x + dx * (w + 0.016), y + dy * (h + 0.016), 1.531 * s)
-                    for dx, dy in ((-1, -1), (1, -1), (1, 1), (-1, 1))
-                ],
+
+        def rectangle(col, left, right, low, high, lining="sand", s=s):
+            panel(
+                m, col, s, (left, right, low, WIDTH), (left, right, high, WIDTH), lining
             )
+
         x = c.door
+        # Draw the door reveals and the notch in the stripe at each carriage end.
+        for lo, hi in ((a, x - 0.56), (x + 0.56, b)):
+            rectangle("band", lo, hi, 1, 1.6875)
+            rectangle("chalk", lo, hi, 1.6875, 1.78)
+            start = a if c.cab else a + 2.25
+            left, right = max(lo, start), min(hi, b - 2.25)
+            if right > left:
+                panel(
+                    m,
+                    "chalk",
+                    s,
+                    (max(lo, start - 0.17), min(hi, b - 2.08), 1.78, WIDTH),
+                    (left, right, 1.90625, WIDTH),
+                )
+                if left > lo:
+                    panel(
+                        m,
+                        "scarlet",
+                        s,
+                        (lo, start - 0.17, 1.78, WIDTH),
+                        (lo, left, 1.90625, WIDTH),
+                    )
+                if hi > right:
+                    panel(
+                        m,
+                        "scarlet",
+                        s,
+                        (right + 0.17, hi, 1.78, WIDTH),
+                        (right, hi, 1.90625, WIDTH),
+                    )
+            else:
+                rectangle("scarlet", lo, hi, 1.78, 1.90625)
+            rectangle("scarlet", lo, hi, 1.90625, 1.96)
+            last = lo
+            for cx in xs:
+                if lo < cx < hi:
+                    rectangle("scarlet", last, cx - 0.81, 1.96, 2.90)
+                    window(m, s, cx, 2.43, 0.81, 0.47, 0.142)
+                    last = cx + 0.81
+            rectangle("scarlet", last, hi, 1.96, 2.90)
+            rectangle("scarlet", lo, hi, 2.90, EAVES)
+        for side in SIDES:
+            k = x + 0.54 * side
+            rectangle("gasket", k - 0.02, k + 0.02, 1, EAVES, "iron")
+        for low, high, col in (
+            (1, 1.6875, "band"),
+            (1.6875, 1.78, "chalk"),
+            (1.78, 1.89, "scarlet"),
+            (2.91, EAVES, "scarlet"),
+        ):
+            rectangle(col, x - 0.52, x + 0.52, low, high, "pearl")
+        rectangle("scarlet", x - 0.52, x - 0.23, 1.89, 2.91, "pearl")
+        rectangle("scarlet", x + 0.23, x + 0.52, 1.89, 2.91, "pearl")
+        window(m, s, x, 2.4, 0.23, 0.51, 0.105)
         m.box("band", x, 3.297, 1.604 * s, 1.203, 0.044, 0.083)
         m.box("silver", x, 3.324, 1.599 * s, 1.185, 0.016, 0.068)
         m.box("gasket", x, 1.043, 1.594 * s, 1.01, 0.047, 0.051)
@@ -88,15 +106,7 @@ def body(m, c):
         end(m, a, 1)
     end(m, b, -1)
     sides(m, c, a, b)
-    for y, h, w, paint in (
-        (108, 3, 50, "scarlet"),
-        (111, 3, 49, "scarlet"),
-        (114, 2, 47, "vermilion"),
-        (116, 2, 45, "crown"),
-        (118, 1, 42, "crown"),
-        (119, 1, 39, "steel"),
-    ):
-        m.box(paint, (a + b) / 2, (y + h / 2) / N, 0, b - a, h / N, w * 0.063)
+    roof(m, a, b, cab=c.cab)
     saloon(
         m,
         c,
@@ -107,16 +117,34 @@ def body(m, c):
     )
     # Ceiling monitors and a pair of open luggage bays on car 3.
     for x in (c.start - 0.38, c.start + 7.6, c.start + 0.98 * (c.rows - 1) + 0.38):
-        m.box("pearl", x, 3.142, 0, 0.121, 0.204, 0.716)
+        m.box("pearl", x, 3.179, 0, 0.121, 0.126, 0.716)
         m.box("screen", x, 2.993, 0, 0.106, 0.336, 0.644)
-        sign_x = x + 0.055
-        m.face(
-            "route",
-            (sign_x, 2.882, 0.295),
-            (sign_x, 2.882, -0.295),
-            (sign_x, 3.093, -0.295),
-            (sign_x, 3.093, 0.295),
-        )
+        for d in SIDES:
+            sign_x = x + d * 0.055
+            m.face(
+                "route",
+                (sign_x, 2.882, 0.295 * d),
+                (sign_x, 2.882, -0.295 * d),
+                (sign_x, 3.093, -0.295 * d),
+                (sign_x, 3.093, 0.295 * d),
+            )
+    for s in SIDES:
+        m.box("slate", (a + b) / 2, 1.137, s * 1.48, b - a, 0.122, 0.186)
+        m.box("sand", (a + b) / 2, 3.266, s * 1.478, b - a, 0.145, 0.161)
+        m.box("steel", c.door + 0.446, 2.118, s * 1.452, 0.039, 1.432, 0.047)
+        m.box("steel", c.door - 0.395, 2.182, s * 1.494, 0.126, 0.244, 0.064)
+        for j, col in enumerate(("green", "red")):
+            m.box(
+                col, c.door - 0.395, 2.236 - j * 0.106, s * 1.451, 0.067, 0.062, 0.029
+            )
+    # Pockets and seat placards below the folding tables.
+    d = -1 if c.number == 4 else 1
+    for row, letter, kind in c.places():
+        if kind == "chair":
+            x = c.seat_x(row)
+            z = d * (-1.132, -0.604, 0.604, 1.132)["ABCD".index(letter)]
+            m.box("seat", x + 0.253 * d, 1.742, z, 0.036, 0.169, 0.362, d * 0.022)
+            m.box("slate", x + 0.331 * d, 2.191, z, 0.022, 0.056, 0.208, d * 0.009)
     if c.number == 3:
         for x in (c.start - 0.937, c.start + 0.98 * (c.rows - 1) + 0.943):
             for y in (1.285, 1.926, 2.563):
