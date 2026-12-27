@@ -5,7 +5,7 @@ from korean_trains_immersive_railroading.parts.itx import partition
 from korean_trains_immersive_railroading.parts.seats import chair
 
 
-def saloon(m, c, b):
+def saloon(m, c, b, *, reverse, vending, luggage_bays=False):
     a = 2.7 if c.cab else 0.25
     m.box("slate", (a + b) / 2, 1.158, 0, b - a, 0.084, 2.86)
     a = 4.052 if c.cab else a
@@ -49,24 +49,38 @@ def saloon(m, c, b):
             if v - u < 0.68 or u < x1 and v > x0:
                 continue
             m.box("sand", (u + v) / 2, 2.205, s * 1.383, v - u, 2.01, 0.089)
-    for row, l, k in c.places():
+    places = list(c.places())
+    for row, l, k in places:
         x = c.seat_x(row)
-        z = (-1 if c.number == 6 else 1) * {
+        z = (-1 if reverse else 1) * {
             "A": -1.132,
             "B": -0.604,
             "C": 0.604,
             "D": 1.132,
         }[l]
         if k == "chair":
-            chair(m.translated((x, 0.049, z)), -1 if c.number == 6 else 1, False)
+            chair(m.translated((x, 0.049, z)), -1 if reverse else 1, False)
             m.box("iron", x, 1.34, z, 0.207, 0.283, 0.2)
         elif k == "rack":
             for y in (1.267, 1.905, 2.543):
                 m.box("steel", x, y, z, 0.724, 0.062, 0.511)
                 m.box("chrome", x, y + 0.061, z * 0.822, 0.706, 0.061, 0.052)
         else:
-            m.box("navy", x, 1.207, z * 0.838, 0.86, 0.012, 0.763)
-            m.box("yellow", x, 1.218, z * 0.537, 0.86, 0.012, 0.045)
+            # Keep paired spaces distinct without drawing overlapping floor decals.
+            paired = l in "CD" and (row, "C", "wheel") in places
+            center, width = (z, 0.51) if paired else (z * 0.838, 0.763)
+            m.box("navy", x, 1.207, center, 0.86, 0.012, width)
+            m.box(
+                "yellow",
+                x,
+                1.218,
+                z - 0.22 if paired else z * 0.537,
+                0.86,
+                0.012,
+                0.045,
+            )
+            if paired and l == "C":
+                continue
             m.box("steel", x, 1.96, 1.31 * (1 if z > 0 else -1), 0.69, 0.047, 0.045)
     # Closed facilities. Keep them entirely behind the blank side panels.
     for start, end in (
@@ -77,12 +91,14 @@ def saloon(m, c, b):
         if end - start < 1.08:
             continue
         for s in SIDES:
+            if luggage_bays and s < 0:
+                continue
             x = (start + end) / 2
             m.box("sand", x, 2.204, s * 1.065, end - start, 1.999, 0.789)
             m.box("pearl", x, 2.187, s * 0.666, 0.87, 1.916, 0.031)
             m.box("steel", x + 0.347, 2.187, s * 0.628, 0.043, 0.419, 0.059)
             m.box("navy", x, 2.634, s * 0.641, 0.221, 0.186, 0.029)
-            if c.number in (3, 4) and s < 0 and start > x1:
+            if vending and s < 0 and start > x1:
                 m.box("mask", x, 2.179, s * 0.613, 0.777, 1.633, 0.075)
                 for i in range(4):
                     for j in range(5):

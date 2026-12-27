@@ -17,7 +17,8 @@
 </p>
 
 <p align="center">
-  <a href="docs/gallery/ktx-i.md">KTX-Ⅰ</a> · <a href="docs/gallery/ktx-eum.md">KTX-이음</a> · <a href="docs/gallery/itx-saemaeul.md">ITX-새마을</a> · <a href="docs/gallery/itx-cheongchun.md">ITX-청춘</a><br>
+  <a href="docs/gallery/ktx-i.md">KTX-Ⅰ</a> · <a href="docs/gallery/ktx-eum.md">KTX-이음</a><br>
+  <a href="docs/gallery/itx-maum.md">ITX-마음</a> · <a href="docs/gallery/itx-saemaeul.md">ITX-새마을</a> · <a href="docs/gallery/itx-cheongchun.md">ITX-청춘</a><br>
   <a href="docs/gallery/7315.md">7315호</a> · <a href="docs/gallery/saemaeul.md">새마을호</a> · <a href="docs/gallery/mugunghwa.md">무궁화호</a> · <a href="docs/gallery/freight.md">화차</a>
 </p>
 

@@ -18,7 +18,7 @@
 
 <p align="center">
   <a href="docs/gallery/ktx-i.md">KTX-I</a> · <a href="docs/gallery/ktx-eum.md">KTX-Eum</a><br>
-  <a href="docs/gallery/itx-saemaeul.md">ITX-Saemaeul</a> · <a href="docs/gallery/itx-cheongchun.md">ITX-Cheongchun</a><br>
+  <a href="docs/gallery/itx-maum.md">ITX-Maum</a> · <a href="docs/gallery/itx-saemaeul.md">ITX-Saemaeul</a> · <a href="docs/gallery/itx-cheongchun.md">ITX-Cheongchun</a><br>
   <a href="docs/gallery/7315.md">7315</a> · <a href="docs/gallery/saemaeul.md">Saemaeul</a> · <a href="docs/gallery/mugunghwa.md">Mugunghwa</a> · <a href="docs/gallery/freight.md">Freight</a>
 </p>
 
