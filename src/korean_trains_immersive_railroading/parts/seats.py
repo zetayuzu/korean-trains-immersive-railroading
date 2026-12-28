@@ -10,7 +10,14 @@ def chair(m, d, first, *, pad_group=None, slim_head=False):
     cushion = m.translated((0, 0, 0)) if pad_group else m
     if pad_group:
         cushion.group = pad_group
-    cushion.box(pad, -d * 0.039, 1.568, 0, 0.491, 0.116, w)
+        # Split off the bolsters. Only the center pad should intercept
+        # clicks from the upper aisle towards the lower windows.
+        for side in SIDES:
+            m.box(pad, -d * 0.039, 1.568, side * (w / 2 - 0.055), 0.491, 0.116, 0.11)
+        w_pad = w - 0.22
+    else:
+        w_pad = w
+    cushion.box(pad, -d * 0.039, 1.568, 0, 0.491, 0.116, w_pad)
     m.box(shell, d * 0.224, 1.956, 0, 0.112, 0.866, w, d * 0.136)
     m.box(pad, d * 0.151, 1.981, 0, 0.088, 0.802, w - 0.028, d * 0.124)
     for a in SIDES:

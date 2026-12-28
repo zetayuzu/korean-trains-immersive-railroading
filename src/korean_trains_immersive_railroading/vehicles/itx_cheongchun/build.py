@@ -9,8 +9,10 @@ from korean_trains_immersive_railroading.ir.multiple_unit import (
     traction,
 )
 from korean_trains_immersive_railroading.parts.cab import cab
+from korean_trains_immersive_railroading.parts.itx import desk_wings
 
 from .body import body, gear
+from .desk import displays
 from .finish import atlas
 from .layout import FLOOR, HIGH, Car
 
@@ -43,11 +45,12 @@ def build(font: Path, c: Car) -> BuiltVehicle:
         ),
     }
     if c.cab:
+        desk_wings(v.translated((-1.65, 0, 0)))
         definition.update(
             era="diesel",
             works="ITX-Cheongchun",
             widgets=cab(
-                v.translated((-2.39, -0.53, 0)), walkthrough=True, compact=True
+                v.translated((-2.39, -0.53, 0)), compact=True, displays=displays
             ),
         )
         props.update(

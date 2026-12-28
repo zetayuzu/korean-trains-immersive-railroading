@@ -6,10 +6,11 @@ IDs run from `kr_youth_1` to `kr_youth_8`. Distinguish the [rated 402 passengers
 
 ## Seat selection
 
-[IR seat handling](https://github.com/TeamOpenIndustry/ImmersiveRailroading/blob/027ec06ef6539622425c7b44751b62329d526fac/src/main/java/cam72cam/immersiverailroading/entity/EntityRidableRollingStock.java#L60-L94) uses each group's horizontal center and minimum height. Assign 96 regular seats across 4 and 5. The aisle has one height. Stairs are static and lower seats are hard to target through the floor. Auxiliary and single-deck seats are visual.
+[IR seat handling](https://github.com/TeamOpenIndustry/ImmersiveRailroading/blob/027ec06ef6539622425c7b44751b62329d526fac/src/main/java/cam72cam/immersiverailroading/entity/EntityRidableRollingStock.java#L60-L94) uses each group's horizontal center and minimum height. Cars 4 and 5 each have 24 selectable seats on each deck. Only the center cushion of an aisle seat belongs to its seat group. Including the bolsters can intercept clicks intended for the lower deck. Window seats include the backrest. The aisle stays upstairs. The stairs, auxiliary seats and single-deck seats are visual.
 
-## Review
+## Reference checks
 
-- Match the [06 nose](https://commons.wikimedia.org/wiki/File:KORAIL_ITX_36806.jpg) for white front, green shoulders and vertical lights. Check [double-deck sides](https://commons.wikimedia.org/wiki/File:2층_열차.JPG) for entrance steps, staggered windows and green and lower blue stripes. [Stairs](https://commons.wikimedia.org/wiki/File:ITX-청춘_계단.JPG) split in opposite directions at the ends.
-- Compare roof, window heights and clearance with NS VIRMm ABv3/4 by Foxy Floofy and SebastianD334 in [Voxel Trains IR 5.0.1](https://modrinth.com/resourcepack/voxel-trains-ir/version/h0ePtEGa) on the same track. It uses invisible seat parts. Here the backrests and cushions define targets. Reference files are excluded.
-- Alternate between window and aisle seats in the built ZIP. Check seat IDs, headrest and window frame occlusion and the moving view from the seat itself.
+- Use the [06 front view](https://commons.wikimedia.org/wiki/File:KORAIL_ITX_36806.jpg) for the lights, wipers and white center panel. Check the [passing train at 00:25](https://www.youtube.com/watch?v=faxNGVBNnmg&t=25s) for the yellow and red bands meeting between cars 4 and 5. Keep the short window at opposite ends on the two sides.
+- Compare the split stairs and low floor with the [2015 layout, PDF page 136](https://www.codil.or.kr/filebank/original/RK/OTKCRK150165/OTKCRK150165.pdf#page=136) and [Korail's virtual tour](https://info.korail.com/site/info/vr/vtour_5/tour.html). The cab and interior reference is set 07. The [seating plan](https://www.korail.com/ticket/train/trainGuide/seatingPlan) lists 30 seats for car 3. Keep that total across nine rows around the accessible space.
+- Compare both decks with the NS VIRMm ABv3/4 in [Voxel Trains IR 5.0.1](https://modrinth.com/resourcepack/voxel-trains-ir/version/h0ePtEGa) on the same track. Keep reference assets out of the pack.
+- Board each double-decker in the built ZIP. From the center aisle, test both sides and both seat types on each deck. Confirm the car and seat IDs. Check forward, diagonal and side views while stopped and moving.

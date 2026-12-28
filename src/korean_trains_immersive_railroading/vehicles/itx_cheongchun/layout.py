@@ -1,6 +1,7 @@
 """368x06. Both end cars face out, the intermediate cars face car 1."""
 
 from dataclasses import dataclass
+from math import cos, pi, sin
 
 LOW = 0.375
 HIGH = 2.375
@@ -50,7 +51,7 @@ class Car:
 
     @property
     def center(self):
-        return {1: 10.75, 3: 11.36, 6: 9.14, 8: 10.75}.get(self.number, 10)
+        return {1: 10.75, 3: 11.7, 6: 9.14, 8: 10.75}.get(self.number, 10)
 
     def seats(self):
         for level in (LOW, HIGH) if self.bilevel else (FLOOR,):
@@ -59,7 +60,7 @@ class Car:
                 for j, z in enumerate((-1.105, -0.58, 0.58, 1.105)):
                     if self.bilevel and ((i == 0 and j >= 2) or (i == 6 and j < 2)):
                         continue
-                    if self.number == 3 and i == 0 and j in (1, 2):
+                    if self.number == 3 and i < 3 and j in (1, 2):
                         continue
                     yield x, level, z
 
@@ -73,10 +74,20 @@ def deck_windows(side):
 CARS = (
     Car(1, 42000, 10, 40, 0),
     Car(2, 49000, 12, 48, 12),
-    Car(3, 46000, 8, 30, 6),
+    Car(3, 46000, 9, 30, 6),
     Car(4, 43000, 7, 48, 12),
     Car(5, 43000, 7, 48, 12),
     Car(6, 46000, 10, 40, 6),
     Car(7, 49000, 12, 48, 12),
     Car(8, 42000, 10, 40, 0),
 )
+
+WIDTH = 1.56
+
+
+def roof_section(bilevel):
+    base, radius = (4.02, 0.375) if bilevel else (3.375, 0.375)
+    return [
+        (base + radius * sin(i * pi / 16), WIDTH - radius + radius * cos(i * pi / 16))
+        for i in range(9)
+    ]

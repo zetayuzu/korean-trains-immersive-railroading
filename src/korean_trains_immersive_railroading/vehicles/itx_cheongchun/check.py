@@ -1,5 +1,6 @@
 """Verify the exported consist, including bogie ownership and drive controls."""
 
+from collections import Counter
 from zipfile import ZipFile
 
 from korean_trains_immersive_railroading.ir.archive import Fleet
@@ -31,7 +32,12 @@ def check(archive: ZipFile, fleet: Fleet) -> None:
         assert min(x) == -h
         assert max(y) > 4.2 if c.pan or c.bilevel else max(y) < 4.2
         assert g["SHELL_2_ALPHA"] and g["FRAME_1"]
-        assert len(list(c.seats())) == c.regular
+        layout = list(c.seats())
+        assert len(layout) == len(set(layout)) == c.regular
+        if c.number == 3:
+            assert len({x for x, _, _ in layout}) == 9
+        if c.bilevel:
+            assert sorted(Counter(y for _, y, _ in layout).values()) == [24, 24]
         assert c.regular + c.tip_up == d["passenger"]["slots"]
         seats = [points for key, points in g.items() if key.startswith("SEAT_")]
         assert len(seats) == (48 if c.bilevel else 0)
@@ -43,6 +49,10 @@ def check(archive: ZipFile, fleet: Fleet) -> None:
                 assert abs(min(ys) - level - (0.2855 if abs(pz) > 0.9 else 0.36)) < 1e-5
                 assert abs((min(xs) + max(xs)) / 2 - (px - h)) < 0.09
                 assert abs((min(zs) + max(zs)) / 2 - pz) < 0.01
+                if abs(pz) < 0.9:
+                    # Keep the sightline to the lower windows between the
+                    # upper cushion targets. Full-width pads intercept it.
+                    assert max(zs) - min(zs) < 0.25
             assert 4.4 < max(y) < 4.5
         for side, x0 in zip(("front", "rear"), c.pivots, strict=True):
             tag = "BOGEY_" + side.upper()

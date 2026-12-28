@@ -72,13 +72,14 @@ Search for `ITX` and choose the cars marked `ITX-청춘 06`. Place cars 1–8 in
 
 <a id="upper-deck"></a>
 
-### Take a seat upstairs
+### Choose a seat in car 4 or 5
 
-1. Stand outside ITX-Cheongchun **car 4 or 5** and right-click the middle of the car with an empty hand. You board in the upper aisle.
-2. Left-click the backrest for a window seat. For an aisle seat, look down and left-click the nearest cushion.
-3. Left-click your seat again to stand up before changing seats.
+1. While the train is stopped, right-click the middle of the car from outside with an empty hand. You board in the upper aisle.
+2. For an upstairs window seat, left-click the backrest by the window. For an aisle seat, aim at the middle of the closer cushion.
+3. For a downstairs window seat, face the window and look steeply down (about 70–72°). Left-click at the near edge of the aisle cushion. If you land upstairs, stand up and aim slightly lower. Aim closer to your feet for a downstairs aisle seat.
+4. Left-click your seat again to stand up.
 
-Only regular seats in cars 4 and 5 are selectable. You cannot walk down the stairs. The upper floor blocks most clicks on lower seats.
+Only regular seats in cars 4 and 5 are selectable. The stairs are decorative.
 
 [Photos](gallery/itx-cheongchun.md#river)
 
@@ -157,6 +158,10 @@ For the standard-gauge vehicles in the table, start with one frame, four wheelse
 | ITX-Maum 2, 3 | 15 | 0 |
 | ITX-Saemaeul 1, 6 | 18 | 1 |
 | ITX-Saemaeul 2–5 | 14 | 0 |
+| ITX-Cheongchun 1, 8 | 17 | 1 |
+| ITX-Cheongchun 2, 7 | 13 | 0 |
+| ITX-Cheongchun 3, 6 | 12 | 0 |
+| ITX-Cheongchun 4, 5 | 15 | 0 |
 
 For the Saemaeul coach, IR shows a casting cost of 35 for the frame and 51 including wheelsets and bogies.
 

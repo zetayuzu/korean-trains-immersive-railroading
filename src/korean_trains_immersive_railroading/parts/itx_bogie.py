@@ -1,4 +1,4 @@
-"""Single-deck ITX running gear, assembled around the truck pivot in metres."""
+"""ITX running gear, assembled around the truck pivot in metres."""
 
 from korean_trains_immersive_railroading.geometry.mesh import SIDES
 from korean_trains_immersive_railroading.parts.coach import wheelset

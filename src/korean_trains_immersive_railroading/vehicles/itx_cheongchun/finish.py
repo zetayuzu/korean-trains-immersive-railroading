@@ -15,12 +15,14 @@ COLORS = {
     "silver": "b5bfc5",
     "navy": "1954aa",
     "aisle": "818d92",
-    "rug": "648990",
-    "seat": "196490",
+    "rug": "536178",
+    "seat": "164c79",
     "back": "133e64",
     "sand": "d9d9cd",
     "wind": "22395452",
     "pane": "16304643",
+    "rose": "839293",
+    "ruby": "405565",
     "ink": "253448",
 }
 
@@ -34,4 +36,5 @@ def atlas(font, c):
         "춘 천",
         "용산  ›  춘천",
         fleet=True,
+        thread="3d809b",
     )

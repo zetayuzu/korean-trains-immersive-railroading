@@ -1,136 +1,204 @@
-"""Stainless shell with rounded recessed panes and a low central floor."""
+"""Folded steel sides, low-floor wells and the green double-deck ribbons."""
+
+from itertools import pairwise
 
 from korean_trains_immersive_railroading.geometry.mesh import SIDES
-from korean_trains_immersive_railroading.geometry.voxel import Grid
 from korean_trains_immersive_railroading.parts.coach import sign
-from korean_trains_immersive_railroading.parts.itx import end, glass
-from korean_trains_immersive_railroading.parts.itx_gear import hvac, truck, underframe
-from korean_trains_immersive_railroading.parts.pantograph import pantograph
+from korean_trains_immersive_railroading.parts.itx import end
+from korean_trains_immersive_railroading.parts.itx_bogie import running_bogies
+from korean_trains_immersive_railroading.parts.itx_gear import (
+    climate_unit,
+    collector,
+    underframe,
+)
+from korean_trains_immersive_railroading.parts.itx_shell import WIDTH as STANDARD_WIDTH
+from korean_trains_immersive_railroading.parts.itx_shell import panel, window
 
 from .interior import inside
-from .layout import PITCH, deck_windows
+from .layout import PITCH, WIDTH, deck_windows, roof_section
 from .mark import badge
 from .nose import JOIN, nose
 
-N = 32
-WIDTH = 1.56
-STEP = WIDTH / 50
+
+def sheet(m, s, a, b, y, h, paint):
+    if b > a:
+        panel(m, paint, s, (a, b, y, WIDTH), (a, b, h, WIDTH), "mist")
 
 
-def paint(c, x, j):
-    if j < 31:
-        return "steel" if j >= 29 else "skirt"
-    if j < 34:
-        return "pearl"
-    if j < 38:
-        return "navy"
-    if j < 41:
-        return "silver"
-    if c.bilevel:
-        # The bright green ribbon narrows into two points by the stairs.
-        t = min(x, c.length - x)
-        if 90 <= j < 99 or 99 <= j < 101 and t < 3:
-            return "green"
-        if t > 3 and 82 <= j < 89 and j >= 88 - min(6, int((t - 3) * 2)):
-            return "pine"
-        if j >= 127:
-            return "rim"
-    else:
-        if 92 <= j < 103:
-            return "green"
-        if 89 <= j < 92:
-            return "pine"
-        if 104 <= j < 106:
-            return "rimlight"
-    return "pearl" if j >= 65 else "nickel"
+def glazing(m, s, a, b, bottom, top, openings, paint, *, blue_stripe=False):
+    """Cut one run of windows. Keep the steel behind each reveal open."""
+
+    def gap(start, stop):
+        if blue_stripe:
+            sheet(m, s, start, stop, bottom, 1.19, "navy")
+            sheet(m, s, start, stop, 1.19, top, paint)
+        else:
+            sheet(m, s, start, stop, bottom, top, paint)
+
+    for x, width in sorted(openings):
+        left = x - width / 2
+        assert a <= left and x + width / 2 <= b
+        gap(a, left)
+        window(
+            m.translated((0, 0, s * (WIDTH - STANDARD_WIDTH))),
+            s,
+            x,
+            (bottom + top) / 2,
+            width / 2,
+            (top - bottom) / 2,
+            0.151,
+            paint,
+            lining="mist",
+        )
+        a = x + width / 2
+    gap(a, b)
 
 
-def window(g, m, x, s, base, height, width, door=False):
-    dx = round(width * N / 2)
-    x0 = round(N * x)
-    r = 4 if width >= 0.68 else 3
+def ribbon(m, s, a, b, car):
+    # Distances from the outer end. The yellow and red bands meet at the
+    # gangway between 4 and 5, independently of the seat and window order.
+    def profile(x):
+        u = x if car == 4 else 20 - x
+        return [
+            1.94,
+            2.29 - max(0, u - 14) * 0.037,
+            2.29,
+            max(2.32, 2.64 - 0.022 * u),
+            2.64,
+            2.69,
+            2.87,
+            2.91,
+            3.085,
+        ]
 
-    def cell(i, j, col):
-        g.fill(col, i, i + 1, j, j + 1, *((46, 50) if s > 0 else (-50, -46)))
+    cuts = (
+        [a]
+        + [
+            x
+            for x in ((14, 0.32 / 0.022) if car == 4 else (20 - 0.32 / 0.022, 6))
+            if a < x < b
+        ]
+        + [b]
+    )
+    for l, r in pairwise(cuts):
+        lo, hi = profile(l), profile(r)
+        for i, color in enumerate(
+            ("nickel", "scarlet", "pearl", "yellow", "pearl", "pine", "pearl", "green")
+        ):
+            if lo[i] == lo[i + 1] and hi[i] == hi[i + 1]:
+                continue
+            # Triangles where the accent starts, quads along the rest.
+            pts = [(l, lo[i]), (r, hi[i]), (r, hi[i + 1]), (l, lo[i + 1])]
+            for paint, z, reverse in (
+                (color, WIDTH, s < 0),
+                ("mist", WIDTH - 0.042, s > 0),
+            ):
+                m.face(
+                    paint,
+                    *[(x, y, s * z) for x, y in dict.fromkeys(pts)],
+                    reverse=reverse,
+                )
 
-    for i in range(-dx - 2, dx + 2):
-        for j in range(base - 2, base + height + 2):
-            u = max(0, abs(i + 0.5) - dx + r)
-            v = max(0, abs(j + 0.5 - base - height / 2) - height / 2 + r)
-            if u * u + v * v <= r * r:
-                cell(x0 + i, j, None)
-            elif u * u + v * v <= (r + 1.6) ** 2:
-                cell(x0 + i, j, "gasket" if not door else "carbon")
-    z = 1.495 * s
-    l, b = (x0 - dx - 1) / N, (base - 1) / N
-    a, t = (x0 + dx + 1) / N, (base + height + 1) / N
-    glass(m, "pane", [(l, b, z), (a, b, z), (a, t, z), (l, t, z)])
 
-
-def entrance(g, m, s, x, crew=False):
-    z = s * WIDTH
-    radius = 13 if crew else 18
-    for i in range(-radius, radius):
-        for j in range(37, 105):
-            edge = i in (-radius, radius - 1) or j in (37, 104)
-            col = "carbon" if edge else "rim" if crew or j < 61 else "pearl"
-            if not edge and 40 <= j <= 43 and not crew:
-                col = "orange"
-            if not edge and j == 103:
-                col = "steel"
-            u = round(x * N) + i
-            g.fill(col, u, u + 1, j, j + 1, *((46, 50) if s > 0 else (-50, -46)))
-    window(g, m, x, s, 64, 25, 0.49 if crew else 0.62, True)
-    m.box("steel", x, 3.301, z, 2 * radius / N + 0.119, 0.056, 0.115)
-    m.box("silver", x, 3.326, z, 2 * radius / N + 0.124, 0.015, 0.12)
-    m.box("iron", x, 1.135, z, 0.99, 0.116, 0.16)
+def entrance(m, s, x, crew):
+    w = 0.406 if crew else 0.56
+    l, r = x - w, x + w
+    for dx in (-w + 0.02, w - 0.02):
+        sheet(m, s, x + dx - 0.02, x + dx + 0.02, 0.97, 3.375, "gasket")
+    l += 0.04
+    r -= 0.04
+    for y, h, col in (
+        (0.97, 1.19, "steel"),
+        (1.19, 1.22, "gasket"),
+        (1.22, 1.39, "rim" if crew else "orange"),
+        (1.39, 1.93, "rim"),
+        (2.83, 3.24, "rim"),
+        (3.24, 3.28, "gasket"),
+        (3.28, 3.375, "rim"),
+    ):
+        sheet(m, s, l, r, y, h, col)
+    glazing(m, s, l, r, 1.93, 2.83, [(x, 0.5 if crew else 0.665)], "rim")
+    m.box("steel", x, 3.301, s * WIDTH, 2 * w + 0.11, 0.056, 0.115)
+    m.box("iron", x, 1.135, s * 1.56, 0.99, 0.116, 0.16)
     m.box("yellow", x, 1.196, s * 1.427, 0.966, 0.016, 0.072)
     for d in SIDES:
-        m.box(
-            "chrome",
-            x + d * (radius / N - 0.076),
-            2.089,
-            1.389 * s,
-            0.033,
-            1.312,
-            0.032,
-        )
+        m.box("chrome", x + d * (w - 0.076), 2.089, 1.389 * s, 0.033, 1.312, 0.032)
         m.box("iron", x + d * 0.409, 0.847, s * 1.413, 0.074, 0.542, 0.088)
     for y in (0.609, 0.864, 1.076):
-        m.box("steel", x, y, z * 0.95, 0.81, 0.046, 0.247)
-        m.box("nickel", x, y + 0.024, z * 1.022, 0.79, 0.021, 0.054)
+        m.box("steel", x, y, s * 1.48, 0.81, 0.046, 0.247)
+        m.box("nickel", x, y + 0.024, s * 1.59, 0.79, 0.021, 0.054)
     if crew:
         m.box("iron", x + 0.28, 1.884, s * 1.578, 0.052, 0.233, 0.034)
         m.box("chrome", x + 0.28, 1.9, s * 1.601, 0.033, 0.175, 0.038)
+    return x + w
 
 
 def side(m, c, s, a, b):
-    g = Grid(N)
-    top = 135 if c.bilevel else 108
-    for i in range(round(a * N), round(b * N)):
-        x = (i + 0.5) / N
-        bottom = 9 if c.bilevel and 5.49 <= x <= 14.51 else 31
-        for j in range(bottom, top):
-            g.fill(
-                paint(c, x, j), i, i + 1, j, j + 1, *((46, 50) if s > 0 else (-50, -46))
-            )
-    if c.bilevel:
-        for x, width in deck_windows(s):
-            for base in (35, 101):
-                window(g, m, x, s, base, 24, width)
-        for x in (1.126, 18.874):
-            window(g, m, x, s, 63, 25, 0.655)
-        for d in SIDES:
-            for i in range(10):
-                m.box(
-                    "steel",
-                    10 + d * (4.56 + i * 0.082),
-                    0.334 + i * 0.067,
-                    1.38 * s,
-                    0.083,
-                    0.123,
-                    0.272,
+    openings = []
+    if not c.bilevel:
+        # Two rows to a bay; car 3 has a single row by the accessible area.
+        if c.rows % 2:
+            openings.append((c.center - PITCH * (c.rows - 1) / 2, 0.83))
+        openings.extend(
+            (c.center + PITCH * (2 * i + 1 - c.rows / 2 + c.rows % 2), 1.64)
+            for i in range(c.rows // 2)
+        )
+        if c.cab:
+            openings.append((2.91, 0.95))
+    for d in (1,) if c.cab else SIDES:
+        if (c.number, d) not in ((3, -1), (6, 1)):
+            openings.append((1.115 if d < 0 else c.length - 1.115, 0.66))
+    doors = [(x, False) for x in c.doors]
+    if c.cab:
+        doors.insert(0, (3.969, True))
+    for x, crew in [*doors, (None, False)]:
+        r = b if x is None else x - (0.406 if crew else 0.56)
+        windows = [p for p in openings if a < p[0] < r]
+        sheet(m, s, a, r, 0.97, 1.06, "steel")
+        if c.bilevel and a < 10 < r:
+            glazing(m, s, a, r, 1.06, 1.94, deck_windows(s), "nickel", blue_stripe=True)
+        else:
+            sheet(m, s, a, r, 1.06, 1.19, "navy")
+            sheet(m, s, a, r, 1.19, 1.94, "nickel")
+        if c.bilevel:
+            if a < 10 < r:
+                ribbon(m, s, a, r, c.number)
+                glazing(m, s, a, r, 3.085, 3.965, deck_windows(s), "pearl")
+            else:
+                # The green, gold and red stripes reach the gangway on the
+                # inside of the pair, including the small vestibule window.
+                pane_x, w = windows[0]
+                ribbon(m, s, a, pane_x - w / 2, c.number)
+                glazing(
+                    m, s, pane_x - w / 2, pane_x + w / 2, 1.94, 2.83, windows, "pearl"
                 )
+                sheet(m, s, pane_x - w / 2, pane_x + w / 2, 2.83, 3.085, "green")
+                ribbon(m, s, pane_x + w / 2, r, c.number)
+                sheet(m, s, a, r, 3.085, 3.965, "rim")
+            sheet(m, s, a, r, 3.965, 4.02, "silver")
+        else:
+            glazing(m, s, a, r, 1.94, 2.83, windows, "pearl")
+            for y, h, col in (
+                (2.83, 2.94, "pine"),
+                (2.94, 3.04, "yellow"),
+                (3.04, 3.25, "green"),
+                (3.25, 3.375, "rim"),
+            ):
+                sheet(m, s, a, r, y, h, col)
+            for y in (1.28, 1.75, 1.81):
+                m.box("silver", (a + r) / 2, y, s * 1.563, r - a, 0.016, 0.014)
+        if x is None:
+            break
+        a = entrance(m, s, x, crew)
+        if c.bilevel:
+            sheet(m, s, x - 0.56, a, 3.375, 4.02, "rim")
+            m.box("green", x, 3.028, 1.563 * s, 1.037, 0.114, 0.012)
+        if not crew:
+            dx = 1 if x < 10 else -1
+            sign(m, "num", x + 0.717 * dx, 2.338, s * 1.564, 0.224, 0.291)
+            sign(m, "led", x + 0.951 * dx, 2.699, s * 1.564, 0.666, 0.205)
+    if c.bilevel:
+        for d in SIDES:
             for i in range(7):
                 m.box(
                     "iron",
@@ -141,40 +209,10 @@ def side(m, c, s, a, b):
                     0.022,
                     0.024,
                 )
-            m.box("mist", 10 + d * 5.38, 0.769, s * 1.555, 0.115, 0.403, 0.026)
+        badge(m, 4.96 if c.number == 4 else 15.04, 2.19, s)
     else:
-        for i in range(c.rows // 2):
-            window(g, m, c.center + PITCH * (2 * i + 1 - c.rows / 2), s, 61, 27, 1.601)
-        if c.cab:
-            window(g, m, 2.906, s, 62, 29, 0.924)
-            entrance(g, m, s, 3.969, True)
-        for d in (1,) if c.cab else SIDES:
-            window(g, m, c.length - 1.115 if d > 0 else 1.115, s, 63, 25, 0.654)
-    for x in c.doors:
-        entrance(g, m, s, x)
-        dx = 1 if x < 10 else -1
-        sign(m, "num", x + 0.717 * dx, 2.338, s * 1.564, 0.224, 0.291)
-        sign(m, "led", x + 0.951 * dx, 2.699, s * 1.564, 0.666, 0.205)
-    g.export(m, "SHELL_1", stretch=(1, 1, STEP * N))
-    badge(
-        m,
-        4.94 if c.bilevel else 5.162 if c.cab else 15.84,
-        2.183 if c.bilevel or c.cab else 1.596,
-        s,
-    )
+        badge(m, 5.162 if c.cab else 15.84, 2.183 if c.cab else 1.596, s)
     sign(m, "serial", c.length - 4.694, 1.345, s * 1.564, 0.662, 0.128)
-    if not c.bilevel:
-        for j in (41, 56, 58):
-            for left, right in ((4.46 if c.cab else 3.12, 16.88), (18.12, b)):
-                m.box(
-                    "silver",
-                    (left + right) / 2,
-                    j / N,
-                    1.563 * s,
-                    right - left,
-                    0.016,
-                    0.014,
-                )
 
 
 def body(m, c):
@@ -184,29 +222,39 @@ def body(m, c):
     else:
         end(m, a, 1)
     end(m, b, -1)
+    roof = roof_section(c.bilevel)
     for s in SIDES:
         side(m, c, s, a, b)
-    top = 135 if c.bilevel else 108
-    for j, h, w, col in (
-        (0, 3, 50, "rim"),
-        (3, 3, 49, "silver"),
-        (6, 2, 47, "seam"),
-        (8, 2, 44, "nickel"),
-        (10, 2, 39, "alloy"),
-    ):
-        scale = 0.5 if c.bilevel else 1
-        m.box(
-            col,
-            (a + b) / 2,
-            (top + scale * (j + h / 2)) / N,
-            0,
-            b - a,
-            scale * h / N,
-            w * 2 * STEP,
-        )
+        for (y, z), (h, w) in pairwise(roof):
+            panel(m, "silver", s, (a, b, y, z), (a, b, h, w), "mist")
+            for x in (b,) if c.cab else (a, b):
+                m.face(
+                    "steel",
+                    (x, 3.35, 0),
+                    (x, y, z * s),
+                    (x, h, w * s),
+                    reverse=(x == b) == (s > 0),
+                )
+        for x in (b,) if c.cab else (a, b):
+            m.face(
+                "steel",
+                (x, 3.35, 0),
+                (x, roof[0][0], s * WIDTH),
+                (x, 3.35, s * WIDTH),
+                reverse=(x == b) == (s < 0),
+            )
+            m.face(
+                "steel",
+                (x, 3.35, 0),
+                (x, roof[-1][0], s * roof[-1][1]),
+                (x, roof[-1][0], 0),
+                reverse=(x == b) == (s > 0),
+            )
+    height, width = roof[-1]
+    m.box("alloy", (a + b) / 2, height - 0.022, 0, b - a, 0.044, width * 2)
     if c.bilevel:
         for d in SIDES:
-            m.box("rim", 10 + d * 9.69, 3.908, 0, 0.13, 0.68, 2.97)
+            m.box("rim", 10 + d * 9.69, 3.71, 0, 0.13, 0.66, 2.97)
             m.box("alloy", 10 + d * 7.33, 4.408, 0, 3.512, 0.057, 1.802)
             for i in range(14):
                 m.box(
@@ -214,18 +262,17 @@ def body(m, c):
                 )
     else:
         if c.pan:
-            pantograph(m.translated((-14.52 if c.number == 2 else -1.67, 0.15, 0)))
+            collector(m, 4.7 if c.number == 2 else 15.3, 1 if c.number == 2 else -1)
         for x in (
             (10.5, 15.8) if c.number == 2 else (4.2, 9.5) if c.pan else (6.5, 15.1)
         ):
-            hvac(m, x)
+            climate_unit(m, x, 1.7)
     inside(m, c)
 
 
 def gear(m, c):
     motor = c.number in (2, 3, 6, 7)
-    for x, e in zip(c.pivots, ("FRONT", "REAR"), strict=True):
-        truck(m, x, e, motor)
+    running_bogies(m, c.pivots, motor)
     m.group = "FRAME_1"
     if not c.bilevel:
         underframe(m, c, motor)
@@ -233,14 +280,22 @@ def gear(m, c):
         m.box("iron", 10, 0.257, 0, 9.18, 0.10, 2.852)
         for d in SIDES:
             m.box("iron", 10 + d * 7.50, 1.058, 0, 4.50, 0.148, 2.731)
-            for i in range(7):
-                m.box(
-                    "steel",
-                    10 + d * (4.57 + i * 0.11),
-                    0.351 + i * 0.103,
-                    0,
-                    0.113,
-                    0.149,
-                    2.78,
-                )
+            m.box("steel", 10 + d * 4.92, 0.639, 0, 1.055, 0.122, 2.81, -d * 0.69)
+        for s in SIDES:
+            panel(
+                m,
+                "skirt",
+                s,
+                (5.45, 14.55, 0.27, 1.39),
+                (5.38, 14.62, 0.41, 1.54),
+                "steel",
+            )
+            panel(
+                m,
+                "steel",
+                s,
+                (5.38, 14.62, 0.41, 1.54),
+                (4.72, 15.28, 0.97, WIDTH),
+                "mist",
+            )
     m.group = "SHELL_1"
