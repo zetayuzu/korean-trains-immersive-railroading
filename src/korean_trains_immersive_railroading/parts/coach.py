@@ -25,7 +25,7 @@ def wheelset(m, a):
         m.cylinder("steel", a, 0.43, s * 0.84, 0.201, 0.057)
 
 
-def _rounded_rect(x, y, width, height, radius, steps):
+def rounded_rect(x, y, width, height, radius, steps):
     """Counterclockwise rounded rectangle. All nested rings use matching corners."""
     for n, (i, j) in enumerate(((1, 1), (-1, 1), (-1, -1), (1, -1))):
         for step in range(steps + 1):
@@ -40,7 +40,7 @@ def window(m, side, x, y, width, height, r, panel, wall, inner, *, skin, liner):
     """Pierce both skins of a coach panel and recess the glazing in a rubber seal."""
 
     def ring(w, h, radius, z):
-        return [(a, b, side * z) for a, b in _rounded_rect(x, y, w, h, radius, steps=6)]
+        return [(a, b, side * z) for a, b in rounded_rect(x, y, w, h, radius, steps=6)]
 
     # The side sheet is pierced all the way through, including the inner liner.
     def sheet(w, h, z):
