@@ -13,6 +13,7 @@ Run the [build and studio commands](../../../docs/development.md) at the reposit
 4. Test physics and views with the same ZIP on both sides of a fresh isolated world. Record consumption from frame through plates even with supplied parts. Verify track segments before moving as floating cars can count toward a consist. Test [upgrade and restore](../../../docs/development.md#in-game) separately in a copy of a previous world. Compare front and rear neighbors and cargo slots. Join without test tools too.
 5. Board cabs and coaches empty-handed. Verify tooltips, dragging and actual effects separately. Warm up and test slow reverse coupling, forward motion, grades, curves, braking, normal client and server shutdown and rejoin. Check IDs, UUIDs, couplings, fuel and restart. Record commands and manual interventions.
 6. Compare actual player views and equivalent creator packs before judging. Separate in-game defects, preview artifacts and taste. When practical, establish a failing regression test on the prior version. Repeat the scene after fixing.
+7. Review the [public gallery](../../../docs/development.md#gallery-photos) against the finished ZIP. Match each visible change to its published views, including thumbnails. Inspect the proposed diff for missing or stale images and confirm the capture versions. Keep comparison exports and third-party shots private.
 
 ## Compare materials and shapes
 

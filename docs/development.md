@@ -53,7 +53,7 @@ Use the [tested game and mod versions](../README.md#installation). Start with fr
 
 The [depot](gallery/README.md) and [lineup](gallery/lineup.webp) show parked vehicles on standard gauge. To reproduce the view, space parallel tracks six blocks apart, face the front of the trains and set the field of view to 47°.
 
-Record supplied parts, fuel, commands and testing tools with the run results. Repeat the join without test tools. When photographing a passenger view, board the train and select the seat in game.
+Record supplied parts, fuel, commands and testing tools with the run results. Repeat the join without test tools. Board the train in game to check passenger views. Select a seat where available. In coaches with decorative seats, check the view while walking along the aisle.
 
 To compare rendering costs, hold the client, world, camera, resolution, render distance and settings fixed. Record the empty track, one six-car KTX-Eum and three parallel sets. Separate loading from steady frame times. Record whether engines are running and cars are coupled. Treat timings on a software renderer as specific to that machine.
 
@@ -124,9 +124,13 @@ uv run --locked korean-trains-immersive-railroading yard views --front 0.5 -57.6
 
 ## Gallery photos
 
+Before changing a model, open its gallery from the README and note which views show the parts you plan to change. After the final build, compare each of those views with the vehicle in game. Replace outdated images in the same change as the remodel. Reuse image paths where the subjects match so thumbnails and links stay current.
+
 Use the same track, light and field of view for [vehicle comparisons](gallery/README.md). Hide the HUD. Start with the full side, both ends and the front bogie. Photograph the cab and passenger compartment where present. Compare cargo levels without moving the camera. Keep the ZIP hash, camera positions and unselected captures outside Git.
 
-Link each selected WebP to the full image. Use the in-game name and familiar railway terms. Check the mobile layout and open each image at full size.
+Select only our own in-game photos. Check the scene for obstructions and private information, strip metadata and link each WebP to the full image. Use the in-game name and familiar railway terms. Record the Minecraft, IR and pack versions for the shots.
+
+Before committing, check the gallery files in the diff. Follow both READMEs, the gallery index and both player guides to the vehicle page on narrow and wide screens. Open each original and check the return links. If a visible change has no updated photo, explain which views still apply or flag the missing shot.
 
 ## Player documentation
 
