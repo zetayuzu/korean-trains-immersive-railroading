@@ -28,17 +28,35 @@ def check(archive: ZipFile, fleet: Fleet) -> None:
     assert sorted(points) == [(x, z) for x in xs for z in zs]
     assert all(abs(b - a - 0.98) < 1e-5 for a, b in zip(xs, xs[2:]))
     assert min(map(abs, zs)) > 0.32
+    # Check clear openings independently of the number of corner segments.
     glass = groups["SHELL_2_ALPHA"]
-    assert len(glass) == 2 * 11 * 4
-    for s in (-1, 1):
-        panes = {(x * s, y) for x, y, z in glass if z == s * 1.555}
-        assert len([x for x, y in panes if y == 2.835]) == 18
-        assert {x for x, y in panes if y == 2.735} == {10.435, 10.945}
-        assert {x for x, y in panes if y == 2.82} == {-10.60, -10.06}
+    for side in (-1, 1):
+        panes = {(x * side, y) for x, y, z in glass if z == side * 1.555}
+        for i in range(9):
+            center = (i - 4) * 1.96
+            corners = {
+                (round(x - center, 4), y) for x, y in panes if abs(x - center) < 0.98
+            }
+            assert corners == {(dx, y) for dx in (-0.884, 0.884) for y in (2.11, 2.835)}
+        extra = {(x, y) for x, y in panes if abs(x) > 8.82}
+        assert extra == (
+            {(x, y) for x in (9.06, 10.10) for y in (2.107, 2.838)}
+            if side > 0
+            else set()
+        )
+        door = [(x * side, y) for x, y, z in glass if z == side * 1.567]
+        dx, dy = zip(*door)
+        assert (min(dx), max(dx), min(dy), max(dy)) == (10.606, 11.044, 2.1035, 2.8115)
+        assert (min(dx), max(dy)) not in door
+    # The frosted pane is opaque and opposite the extra vestibule window.
+    shell = groups["SHELL_1"]
+    for x in (10.044, 10.616):
+        assert (x, 2.845, -1.6065) in shell
+        assert (-x, 2.845, 1.6065) not in shell
     for end, mid in (("FRONT", -7.95), ("REAR", 7.95)):
         name = "BOGEY_" + end
         assert groups[name]
-        for i, axle in enumerate((mid - 1.25, mid + 1.25), 1):
+        for i, axle in enumerate((mid - 1.15, mid + 1.15), 1):
             x, y, _ = zip(*groups[f"{name}_WHEEL_{i}"])
             assert abs((min(x) + max(x)) / 2 - axle) < 1e-5
             assert (min(y), max(y)) == (0, 0.86)

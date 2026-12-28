@@ -147,7 +147,7 @@ For the standard-gauge vehicles in the table, start with one frame, four wheelse
 | --- | ---: | ---: |
 | 7315 | 15 | 3 |
 | Saemaeul | 12 | 0 |
-| Mugunghwa | 13 | 0 |
+| Mugunghwa | 12 | 0 |
 | KTX-I power car | 17 | 2 |
 | KTX-I 1, 18 | 12 | 0 |
 | KTX-I 2–17 | 9 | 0 |

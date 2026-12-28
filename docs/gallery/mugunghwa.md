@@ -4,7 +4,9 @@
 
 [![Mugunghwa Limit coach](mugunghwa.webp)](mugunghwa.webp)
 
-[![Side view](views/mugunghwa-side.webp)](views/mugunghwa-side.webp)
+[![Washroom side](views/mugunghwa-side.webp)](views/mugunghwa-side.webp)
+
+[![Opposite side, with a window next to the entrance](views/mugunghwa-other.webp)](views/mugunghwa-other.webp)
 
 <p align="center">
   <a href="views/mugunghwa-front.webp"><img src="views/mugunghwa-front.webp" alt="Front" width="49%"></a>
@@ -19,5 +21,7 @@
 [![Interior](views/mugunghwa-inside.webp)](views/mugunghwa-inside.webp)
 
 ---
+
+Minecraft Java 1.21.1 · Immersive Railroading 1.11.0 · Pack 0.2.0
 
 [Gallery](README.md) · [Formations and controls](../trains.md#mugunghwa)

@@ -1,55 +1,10 @@
 import itertools
-import math
 
 from korean_trains_immersive_railroading.geometry.mesh import SIDES
-from korean_trains_immersive_railroading.parts.coach import sign, wheelset
+from korean_trains_immersive_railroading.parts.coach import sign, wheelset, window
 from korean_trains_immersive_railroading.parts.markings import relief
 
 from .layout import AXLE, FLOOR, HALF, PIVOT
-
-
-def loop(x, y, width, height, radius=0, steps=4):
-    """Counterclockwise rounded rectangle. All nested rings use matching corners."""
-    for n, (i, j) in enumerate(((1, 1), (-1, 1), (-1, -1), (1, -1))):
-        for step in range(steps + 1):
-            a = (n + step / steps) * math.pi / 2
-            yield (
-                x + i * (width / 2 - radius) + radius * math.cos(a),
-                y + j * (height / 2 - radius) + radius * math.sin(a),
-            )
-
-
-def window(m, side, x, y, width, height, r, panel, wall, inner):
-    def ring(w, h, radius, z):
-        return [(a, b, side * z) for a, b in loop(x, y, w, h, radius, steps=6)]
-
-    # The side sheet is pierced all the way through, including the inner liner.
-    def sheet(w, h, z):
-        return ring(w, h, 0.001, z)
-
-    w, h = panel
-    front = ring(width, height, r, 1.507)
-    outside = ring(width - 0.066, height - 0.066, r - 0.033, 1.52)
-    rubber = ring(width - 0.112, height - 0.112, r - 0.056, 1.501)
-    glass = ring(width - 0.122, height - 0.122, r - 0.061, 1.467)
-    inside = ring(width - 0.086, height - 0.086, r - 0.043, 1.405)
-    for paint, a, b in [
-        (wall, sheet(w, h, 1.5), front),
-        ("seam", front, outside),
-        ("rubber", outside, rubber),
-        ("steel", rubber, glass),
-        ("rubber", glass, inside),
-        (inner, inside, sheet(w, h, 1.405)),
-    ]:
-        m.join(paint, a, b, reverse=side < 0)
-    # IR 1.11 selects the translucent pass via the ALPHA group token.
-    m.group = "SHELL_2_ALPHA"
-    for i in range(len(glass)):
-        for reverse in (True, False):
-            m.face(
-                "glass", (x, y, side * 1.467), glass[i - 1], glass[i], reverse=reverse
-            )
-    m.group = "SHELL_1"
 
 
 def sides(m):
@@ -98,7 +53,20 @@ def sides(m):
             strip("ivory", x0, x1, 2.79, 3.21, 1.39, 0.025)
         for i in range(8):
             x = first + i * pitch
-            window(m, s, x, 2.34, 1.97, 0.784, 0.34, (pitch, 0.90), "blue", "pearl")
+            window(
+                m,
+                s,
+                x,
+                2.34,
+                1.97,
+                0.784,
+                0.34,
+                (pitch, 0.90),
+                "blue",
+                "pearl",
+                skin=1.5,
+                liner=1.405,
+            )
             strip("steel", x - 1, x + 1, 1.85, 1.89, 1.366, 0.08)
             for j in SIDES:
                 for k in range(3):
@@ -120,7 +88,18 @@ def sides(m):
         strip("blue", left, right, 2.79, 3.01)
         strip("shadow", left, right, 3.01, 3.255)
         window(
-            m, s, x, 2.34, 0.54, 0.777, 0.143, (right - left, 0.90), "blue", "silver"
+            m,
+            s,
+            x,
+            2.34,
+            0.54,
+            0.777,
+            0.143,
+            (right - left, 0.90),
+            "blue",
+            "silver",
+            skin=1.5,
+            liner=1.405,
         )
         for a in [left, right]:
             strip("rubber", a - 0.015, a + 0.015, 0.58, 3.05, 1.514, 0.032)

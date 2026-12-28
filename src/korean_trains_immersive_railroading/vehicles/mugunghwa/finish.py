@@ -11,7 +11,6 @@ PAINT = {
     "edge": "abafb9",
     "white": "faf9ee",
     "red": "e92636",
-    "carmine": "bd182b",
     "red_light": "ff5150",
     "blue": "123ba2",
     "navy": "10265b",
@@ -24,6 +23,8 @@ PAINT = {
     "trim": "222933",
     "seal": "1a343c",
     "glass": "196061",
+    "frost": "829c9f",
+    "acrylic": "22c8af",
     "silver": "a2b3bc",
     "steel": "707c8a",
     "dark": "24272a",
@@ -48,10 +49,8 @@ PAINT = {
     "rail": "288d96",
     "bulb": "fff6db",
     "tray": "858b98",
-    "aqua": "58abba",
     "ice": "c6f6f7",
     "night": "14373c",
-    "sign": "fdf5df",
     "lamp": "b51923",
     "bronze": "918171",
 }
@@ -61,10 +60,12 @@ def atlas(font):
     img = Image.new("RGBA", (512, 512), "#eeeeee")
     draw = ImageDraw.Draw(img)
     tiles = {}
+    alpha = {"glass": "59", "acrylic": "a8"}
     for i, (name, hexcode) in enumerate(PAINT.items()):
         x, y = i % 16 * 32, i // 16 * 32
         draw.rectangle(
-            (x, y, x + 31, y + 31), "#" + hexcode + ("59" if name == "glass" else "ff")
+            (x, y, x + 31, y + 31),
+            "#" + hexcode + alpha.get(name, "ff"),
         )
         tiles[name] = (x + 8, y + 8, x + 23, y + 23)
 
@@ -88,7 +89,7 @@ def atlas(font):
     )
     upholstery(draw, tiles["cobalt"], PAINT["lilac"])
     draw.rectangle((0, 215, 108, 323), "#1843a5")
-    label(54, 265, "3", 80, "white")
+    label(54, 265, "5", 80, "white")
     tiles["car"] = (3, 218, 105, 320)
     draw.rectangle((118, 215, 381, 286), "#2c323c")
     label(249, 248, "무궁화  12541", 30, "#fffde7")

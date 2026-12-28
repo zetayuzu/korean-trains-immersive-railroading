@@ -5,8 +5,10 @@ from pathlib import Path
 from korean_trains_immersive_railroading.geometry.mesh import Mesh
 from korean_trains_immersive_railroading.ir.archive import BuiltVehicle
 
-from .body import bogies, cabin, shell, sides
+from .body import shell, sides
+from .bogie import bogies
 from .finish import atlas
+from .interior import cabin
 from .layout import FLOOR, PIVOT
 
 CAR = "kr_mugunghwa_limit"
