@@ -19,8 +19,8 @@ COLORS = {
     "red": "ce452d",
     "black": "151c21",
     "oil": "164c86",
-    "blue": "2162a3",
-    "navy": "11365a",
+    "oil+": "2162a3",
+    "oil-": "11365a",
     "sky": "3e7ab4",
     "cement": "a9b2b1",
     "cap": "bcc6c4",
@@ -65,13 +65,16 @@ def atlas(font, car):
     d = ImageDraw.Draw(im)
     tiles = {}
     palette = COLORS | MINERAL_COLORS if car.mineral else COLORS
+    # Override only the tanker swatches so other wagons keep their atlases.
+    if car.kind == "tank":
+        palette = COLORS | {"oil": "33383f", "oil+": "3d434b", "oil-": "282d34"}
     for i, (name, color) in enumerate(palette.items()):
         x, y = i % 16 * 16, i // 16 * 16
         d.rectangle((x, y, x + 15, y + 15), "#" + color)
         tiles[name] = (x + 6, y + 6, x + 10, y + 10)
 
     def stencil(name, text, y, w, h, base, ink="white"):
-        d.rectangle((0, y, w, y + h), "#" + COLORS[base])
+        d.rectangle((0, y, w, y + h), "#" + palette[base])
         d.text(
             (w // 2, y + h // 2),
             text,
@@ -81,8 +84,15 @@ def atlas(font, car):
         )
         tiles[name] = (1, y + 1, w - 1, y + h - 1)
 
-    serial = car.key.split("_")[-1]
-    stencil("number", serial, 64, 180, 44, "dark")
+    # The saved key can carry a former running number.
+    serial = next(word for word in car.name.split() if word.isdecimal())
+    if car.kind == "tank":
+        stencil("number", serial, 64, 117, 44, "oil")
+        stencil("capacity", "54", 201, 48, 35, "oil")
+    else:
+        stencil(
+            "number", serial, 64, 180 if car.boxes or car.mineral else 148, 44, "dark"
+        )
     stencil("weight", f"자중 {car.mass_kg / 1000:.1f} t", 117, 148, 28, "dark")
     label = {"ore": "광석", "coal": "유연탄"}.get(
         car.mineral, "유류" if not car.slots else "벌크시멘트"

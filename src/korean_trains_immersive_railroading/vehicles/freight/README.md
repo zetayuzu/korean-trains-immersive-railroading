@@ -2,6 +2,14 @@
 
 [Player guide](../../../../docs/trains.md#freight) · [Build and test](../../../../docs/development.md)
 
+## Tank car and cement wagon
+
+Keep the save key `kr_oil_40020`. The 1996 series is represented by **40026**. Use the dark finish, large white number, low dome and two saddle bands in [figure 2-1(e)](https://www.codil.or.kr/filebank/original/RK/OTKCRK180622/OTKCRK180622.pdf#page=123). The photograph and table pair a 12 m body over couplers with a 20.6 t tare. The blue KORAIL diagram shows another car.
+
+For the 2001 series **490556**, use 13.16 m and 22.7 t from the fleet table. Compare [490582 at Cheonan](https://www.youtube.com/watch?v=xlZOb7tJqnQ&t=51s) with [figures 1a–c](https://patents.google.com/patent/KR200319764Y1/ko) for the offset ladders, close middle pair of hatches, discharge and bracing. The boards and pipe runs are estimates from related wagons. The four hatches and handwheels are static.
+
+Use the cast and welded side elevations in [figures 4-4 and 4-5](https://www.codil.or.kr/filebank/original/RK/OTMCRK500299/OTMCRK500299.pdf?stream=T#page=170). Model 860 mm wheels with 1,676 mm spacing on the tank and 1,800 mm on the cement wagon. These are type dimensions. Keep the original pivot offsets. At standard gauge the frame, two bogies and four wheelsets cost 33 and 34 steel respectively. Check both shell costs in game.
+
 ## Load display
 
 Use a 12 × 6 inventory on 50051 and 60051. This sits between IR 1.11.0 USRA 55t (90 slots) and the container flats (54), with four equal steps independent of real tonnage. The four hopper bays share one inventory. Discharge plates are static.

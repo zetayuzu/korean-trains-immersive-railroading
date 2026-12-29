@@ -1,5 +1,6 @@
 """Verify stock roles, assembly groups, running gear and IR load display."""
 
+import math
 from zipfile import ZipFile
 
 from korean_trains_immersive_railroading.ir.archive import Fleet
@@ -13,6 +14,8 @@ def check(archive: ZipFile, fleet: Fleet) -> None:
         if c.key not in fleet:
             continue
         obj, d = fleet[c.key]
+        assert d["name"] == c.name
+        assert d["passenger"]["slots"] == 0
         assert f"/{c.kind}/" in obj
         assert d["properties"]["weight_kg"] == c.mass_kg
         assert ("tank" in d) != ("freight" in d)
@@ -36,13 +39,24 @@ def check(archive: ZipFile, fleet: Fleet) -> None:
         )
         assert min(y) == 0 and max(y) < 4.55
         assert -1.55 <= min(w) < -1.3 and 1.3 < max(w) <= 1.55
+        half = 0.9 if c.slots else 0.838
         for name, s in (("front", -1), ("rear", 1)):
             tag = "BOGEY_" + name.upper()
             assert groups[tag] and d["pivot"][name] == -s * c.pivot
-            for n, dx in enumerate((-0.9, 0.9), 1):
+            for n, dx in enumerate((-half, half), 1):
                 xx, yy, _ = zip(*groups[f"{tag}_WHEEL_{n}"])
                 assert abs((min(xx) + max(xx)) / 2 - (s * c.pivot + dx)) < 0.00001
                 assert (min(yy), max(yy)) == (0, 0.86)
+        if not (c.boxes or c.mineral):
+            # IR charges by casting bounds. Check the two tank bodies against
+            # the same standard-gauge parts list as before the bogie change.
+            steel = sum(
+                math.ceil(0.6 * math.prod(max(a) - min(a) for a in zip(*pts)))
+                for key, pts in groups.items()
+                if key != "SHELL_1"
+            )
+            assert steel == (34 if c.slots else 33)
+            assert max(y) == (3.951 if c.slots else 4.446)
         loads = {key for key in groups if key.startswith("CARGO_")}
         if c.mineral:
             levels = [f"CARGO_FILL_{pct}" for pct in (1, 25, 50, 75, 100)]

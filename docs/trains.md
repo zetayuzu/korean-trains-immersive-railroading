@@ -21,7 +21,7 @@ In Creative, search for `7315` and place it on level, straight standard-gauge tr
 
 You can also drag the black throttle, yellow reverser and red train brake. Stop and center the throttle and reverser before changing cabs. When parking, apply the brakes at both ends.
 
-**After rejoining**, move slowly and check that every car follows. ITX-Maum, ITX-Saemaeul and KTX-Eum cars have come uncoupled after a server restart. On clear, level track, check that both couplers are engaged and gently bring the cars together. The fixed gangways can gap or overlap on tight curves.
+**After rejoining**, move slowly and check that every car follows. Cars have come uncoupled after a server restart on ITX-Maum, ITX-Saemaeul, KTX-Eum and freight trains hauled by 7315. On clear, level track, check that both couplers are engaged and gently bring the cars together. The fixed gangways can gap or overlap on tight curves.
 
 <a id="ktx1"></a>
 
@@ -115,12 +115,14 @@ Search by car number. Couple freight cars in either direction. The tanker holds 
 
 | Car | No. | Capacity |
 | --- | --- | ---: |
-| Tank car | 40020 | 54,000 mB |
-| Cement hopper | 490556 | 27 slots |
+| Tank car | 40026 | 54,000 mB |
+| Cement wagon | 490556 | 27 slots |
 | 20 ft flatcar | 70021 | 54 slots |
 | 40 ft flatcar | 70101 | 54 slots |
 | Gondola | 50051 | 72 slots |
 | Hopper | 60051 | 72 slots |
+
+Search for [40026](gallery/freight.md#car-40026) to find the tank car previously numbered 40020. Use item equipment for [490556](gallery/freight.md#car-490556). Both cars look the same empty and loaded.
 
 Car 70021 shows one container at the first occupied slot and two at 28. Loads on 50051 and 60051 rise at **1, 18, 36, 54 and 72 occupied slots**. Adding items to the same stack has no effect.
 
@@ -146,6 +148,7 @@ For the standard-gauge vehicles in the table, start with one frame, four wheelse
 | Car | Large plates | Medium plates |
 | --- | ---: | ---: |
 | 7315 | 15 | 3 |
+| Tank car 40026 and cement wagon 490556 | 9 | 0 |
 | Saemaeul | 12 | 0 |
 | Mugunghwa | 12 | 0 |
 | KTX-I power car | 17 | 2 |

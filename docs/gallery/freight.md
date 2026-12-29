@@ -2,27 +2,32 @@
 
 [Gallery](README.md) · [Formations and controls](../trains.md#freight)
 
-[40020](#car-40020) · [490556](#car-490556) · [70021](#car-70021)<br>
+[40026](#car-40026) · [490556](#car-490556) · [70021](#car-70021)<br>
 [70101](#car-70101) · [50051](#car-50051) · [60051](#car-60051)
 
-
 <p align="center">
-  <a href="freight.webp"><img src="freight.webp" alt="Mixed freight" width="49%"></a>
-  <a href="tanks.webp"><img src="tanks.webp" alt="Tank car and cement wagon" width="49%"></a>
+  <a href="freight.webp"><img src="freight.webp" alt="Diesel 7315 hauling the cement wagon and tank car" width="49%"></a>
+  <a href="tanks.webp"><img src="tanks.webp" alt="Tank car 40026 and cement wagon 490556" width="49%"></a>
 </p>
 
 <a id="car-40020"></a>
+<a id="car-40026"></a>
 
-## 40020 Tank car
+## 40026 Tank car
 
 <p align="center">
-  <a href="views/40020-side.webp"><img src="views/40020-side.webp" alt="Side view" width="49%"></a>
-  <a href="views/40020-bogie.webp"><img src="views/40020-bogie.webp" alt="Bogie" width="49%"></a>
+  <a href="views/40020-side.webp"><img src="views/40020-side.webp" alt="40026 · Dark tank with white lettering" width="49%"></a>
+  <a href="views/40020-bogie.webp"><img src="views/40020-bogie.webp" alt="40026 · Cast bogie with central springs" width="49%"></a>
 </p>
 
 <p align="center">
-  <a href="views/40020-front.webp"><img src="views/40020-front.webp" alt="Front" width="49%"></a>
-  <a href="views/40020-rear.webp"><img src="views/40020-rear.webp" alt="Rear" width="49%"></a>
+  <a href="views/40020-front.webp"><img src="views/40020-front.webp" alt="40026 · Front platform and coupler" width="49%"></a>
+  <a href="views/40020-rear.webp"><img src="views/40020-rear.webp" alt="40026 · Rear platform and coupler" width="49%"></a>
+</p>
+
+<p align="center">
+  <a href="views/40020-top.webp"><img src="views/40020-top.webp" alt="40026 · Dome, valve and short walkway" width="49%"></a>
+  <a href="views/40020-outlet.webp"><img src="views/40020-outlet.webp" alt="40026 · Side outlet beside the ladder" width="49%"></a>
 </p>
 
 <a id="car-490556"></a>
@@ -30,13 +35,18 @@
 ## 490556 Cement wagon
 
 <p align="center">
-  <a href="views/490556-side.webp"><img src="views/490556-side.webp" alt="Side view" width="49%"></a>
-  <a href="views/490556-bogie.webp"><img src="views/490556-bogie.webp" alt="Bogie" width="49%"></a>
+  <a href="views/490556-side.webp"><img src="views/490556-side.webp" alt="490556 · Offset ladder and curved ribs" width="49%"></a>
+  <a href="views/490556-bogie.webp"><img src="views/490556-bogie.webp" alt="490556 · Welded bogie with springs beside each axle" width="49%"></a>
 </p>
 
 <p align="center">
-  <a href="views/490556-front.webp"><img src="views/490556-front.webp" alt="Front" width="49%"></a>
-  <a href="views/490556-rear.webp"><img src="views/490556-rear.webp" alt="Rear" width="49%"></a>
+  <a href="views/490556-front.webp"><img src="views/490556-front.webp" alt="490556 · Front platform and walkway supports" width="49%"></a>
+  <a href="views/490556-rear.webp"><img src="views/490556-rear.webp" alt="490556 · Rear platform and walkway supports" width="49%"></a>
+</p>
+
+<p align="center">
+  <a href="views/490556-top.webp"><img src="views/490556-top.webp" alt="490556 · Four hatches and the long walkway" width="49%"></a>
+  <a href="views/490556-outlet.webp"><img src="views/490556-outlet.webp" alt="490556 · Central discharge and handwheel" width="49%"></a>
 </p>
 
 <a id="car-70021"></a>
@@ -144,5 +154,7 @@ Slots used
   <a href="minerals.webp"><img src="minerals.webp" alt="Loaded gondola and hopper" width="49%"></a>
 </p>
 ---
+
+40026 and 490556 · Minecraft Java 1.21.1 · Immersive Railroading 1.11.0 · Pack 0.2.0
 
 [Gallery](README.md) · [Formations and controls](../trains.md#freight)
