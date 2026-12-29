@@ -41,11 +41,15 @@ class FleetTest(unittest.TestCase):
                 self.assertEqual(local["texture.png"], key.encode())
 
     def test_duplicate_or_unregistered_id(self):
-        for ids in (["a", "b", "a"], ["a"], ["a", "b", "../a"]):
+        for ids, reason in (
+            (["a", "b", "a"], "stock id"),
+            (["a"], "stock index"),
+            (["a", "b", "../a"], "stock id"),
+        ):
             with (
                 self.subTest(ids=ids),
                 archive({**sample(), STOCK: json.dumps({"passenger": ids})}) as z,
-                self.assertRaises(ValueError),
+                self.assertRaisesRegex(ValueError, reason),
             ):
                 vehicles(z)
 
@@ -54,12 +58,14 @@ class FleetTest(unittest.TestCase):
         files[next(k for k in files if k.endswith("b.mtl"))] = (
             "map_Kd ../a/texture.png\n"
         )
-        with archive(files) as z, self.assertRaises(ValueError):
-            model_files(z, vehicles(z)["b"][0])
+        with archive(files) as z:
+            obj, _ = vehicles(z)["b"]
+            with self.assertRaisesRegex(ValueError, "atlas"):
+                model_files(z, obj)
 
     def test_definition_cannot_substitute_a_sibling_model(self):
         files = sample()
         path = next(k for k in files if k.endswith("/a.json"))
         files[path] = files[path].replace("/a/a.obj", "/b/b.obj")
-        with archive(files) as z, self.assertRaises(ValueError):
+        with archive(files) as z, self.assertRaisesRegex(ValueError, "model"):
             vehicles(z)

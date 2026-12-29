@@ -17,7 +17,7 @@ class FinishTest(unittest.TestCase):
             # Both the service and route panels must contain visible text.
             for region in ((6, 4, 70, 23), (74, 4, 199, 23), (74, 26, 199, 36)):
                 self.assertGreater(len(set(plate.crop(region).get_flattened_data())), 1)
-            with self.assertRaises(ValueError):
+            with self.assertRaisesRegex(ValueError, "does not fit"):
                 destination(plate, (4, 2, 201, 37), None, *labels[:-1], "X" * 50)
 
     def test_weave_cannot_bleed_into_other_materials(self):

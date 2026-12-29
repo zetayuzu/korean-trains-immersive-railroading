@@ -37,8 +37,8 @@ def test_build_selection():
     ]
     for car in select():
         assert select(car.key) == [car]
-    with pytest.raises(ValueError):
-        select("unknown")
+    with pytest.raises(ValueError, match="kr_missing"):
+        select("kr_missing")
 
 
 def check(files, cars):
@@ -73,7 +73,7 @@ def test_reject_wrong_tank_capacity(build_vehicle):
     files, cars = sample_pack(build_vehicle, "kr_oil_40020")
     path = next(p for p in files if p.endswith("/kr_oil_40020.json"))
     files[path]["tank"]["capacity_l"] = 1
-    with pytest.raises(AssertionError):
+    with pytest.raises(AssertionError, match="capacity_l"):
         check(files, cars)
 
 
@@ -95,23 +95,27 @@ def test_missing_or_outdated_notices(train, name):
 
 
 @pytest.mark.parametrize(
-    "changes, error",
+    "changes, error, reason",
     [
-        ({"modeler": "unexpected credit"}, ValueError),
-        ({"name": "KTX-이음 517 · 11호차 우등실 (IR 디젤)"}, ValueError),
-        ({"name": "KTX-이음 5170 · 1호차 우등실 (IR 디젤)"}, ValueError),
-        ({"properties": {"weight_kg": 48}}, AssertionError),
-        ({"passenger": {"slots": 47}}, AssertionError),
+        ({"modeler": "unexpected credit"}, ValueError, "modeler"),
+        ({"name": "KTX-이음 517 · 11호차 우등실 (IR 디젤)"}, ValueError, "1호차"),
+        (
+            {"name": "KTX-이음 5170 · 1호차 우등실 (IR 디젤)"},
+            ValueError,
+            "KTX-이음 517",
+        ),
+        ({"properties": {"weight_kg": 48}}, AssertionError, "kg"),
+        ({"passenger": {"slots": 47}}, AssertionError, "slots"),
     ],
     ids=["credit", "car-number", "set-number", "tonnes", "passenger-limit"],
 )
-def test_reject_wrong_vehicle_data(train, changes, error):
+def test_reject_wrong_vehicle_data(train, changes, error, reason):
     files, cars = train
     path = next(p for p in files if p.endswith("/kr_eum_1.json"))
     data = files[path].copy()
     for key, value in changes.items():
         data[key] = {**data[key], **value} if isinstance(value, dict) else value
-    with pytest.raises(error):
+    with pytest.raises(error, match=reason):
         check({**files, path: data}, cars)
 
 

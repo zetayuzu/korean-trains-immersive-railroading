@@ -33,14 +33,15 @@ jobs:
             exit 1
           fi
 
-      - name: Check code and vehicle families
+      - name: Check code, vehicle families and local links
         run: |
-          uv sync --locked --extra studio
+          uv sync --locked --extra studio --group docs
           source .venv/bin/activate
           ruff check
           ruff format --check
           lint-imports
           ty check
+          lychee --offline --include-fragments=anchor-only --extensions md ./*.md docs src .agents
           pytest -q
 
       - name: Build and check the full pack
@@ -55,6 +56,15 @@ jobs:
           cd dist
           korean-trains-immersive-railroading check "korean-trains-immersive-railroading-$version.zip"
           sha256sum --check "korean-trains-immersive-railroading-$version.zip.sha256"
+
+      - name: Check GLB exports with the Khronos validator
+        run: |
+          npm ci --ignore-scripts --no-audit
+          source .venv/bin/activate
+          version=$(uv version --short)
+          korean-trains-immersive-railroading review \
+            "dist/korean-trains-immersive-railroading-$version.zip" "$RUNNER_TEMP/review"
+          npm run inspect -- "$RUNNER_TEMP/review"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -71,7 +81,7 @@ jobs:
     needs: build
     runs-on: ubuntu-24.04
     permissions:
-      contents: write
+      contents: write  # Create the draft and attach the verified ZIP and checksum.
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:

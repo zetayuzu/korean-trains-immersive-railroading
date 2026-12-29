@@ -25,17 +25,18 @@ def test_second_edit_is_loaded_without_cached_geometry(tmp_path):
 
 
 @pytest.mark.parametrize(
-    "suffix",
+    "suffix, reason",
     [
-        "f 1 1 3",
-        "f 1 2 3 4",
-        "mtllib other.mtl\nf 1 2 3",
-        "vt 0 0\nf 1 2 3",
-        "o other\nf 1 2 3",
+        ("f 1 1 3", "collapsed"),
+        ("v -1 1 0\nf 1 2 3 4", "triangulated"),
+        ("mtllib other.mtl\nf 1 2 3", "materials"),
+        ("vt 0 0\nf 1 2 3", "UV"),
+        ("o other\nf 1 2 3", "one triangulated object"),
     ],
 )
-def test_reject_unsupported_or_collapsed_geometry(tmp_path, suffix):
+def test_reject_unsupported_or_collapsed_geometry(tmp_path, suffix, reason):
     path = tmp_path / "bracket.obj"
     path.write_text(VERTICES + suffix + "\n")
-    with pytest.raises(ValueError):
-        add_part(Mesh({"metal": (1, 2, 3, 4)}, "test"), "metal", path)
+    mesh = Mesh({"metal": (1, 2, 3, 4)}, "test")
+    with pytest.raises(ValueError, match=reason):
+        add_part(mesh, "metal", path)

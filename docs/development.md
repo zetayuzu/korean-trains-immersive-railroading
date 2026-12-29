@@ -25,9 +25,17 @@ uv run --locked ruff format --check
 uv run --locked lint-imports
 uv run --locked --extra studio ty check
 uv run --locked --extra studio pytest -q
+uv run --locked --group docs lychee --offline --include-fragments=anchor-only --extensions md ./*.md docs src .agents
 ```
 
-Run the full suite before submitting. For the exact Python and uv versions used for release builds, see the [workflow](../.github/workflows/pack.yml).
+Run the full suite before submitting. [Lychee](https://lychee.cli.rs/) checks local files and section links in Markdown. Check external links separately.
+
+The [workflow](../.github/workflows/pack.yml) pins the Python and uv versions for release builds. When editing it, run [actionlint](https://github.com/rhysd/actionlint) and [zizmor](https://docs.zizmor.sh/) locally.
+
+```sh
+actionlint .github/workflows/pack.yml
+zizmor --offline .github/workflows/pack.yml
+```
 
 ### Regression tests
 
@@ -36,7 +44,7 @@ Run a focused suite with `uv run --locked --extra studio pytest tests/vehicles`.
 - `tests/geometry` checks reusable mesh, texture and import operations.
 - `tests/vehicles` checks seating, clearances, markings and loads against the vehicle references. Measure the resulting surfaces when the shape matters.
 - `tests/pack` checks saved IDs and the install format. Keep the published stock index as a compatibility baseline. Start with a valid ZIP and change one field when testing rejection.
-- `tests/test_player_docs.py` follows local links and photo targets in both languages. Check layout and image quality in the rendered pages.
+- `tests/test_player_docs.py` follows each train from both guides to its gallery and checks which photo opens at full size. Check layout and image quality in the rendered pages.
 
 The full build checks every exported vehicle with the production font. Verify driving and loading in game.
 
@@ -84,7 +92,7 @@ Use an editable install during development. A stale wheel can hide source change
 
 ## Inspect the pack in Blender
 
-Review also uses Node.js and npm. uv provisions bpy 5.3.1 for Python 3.13 separately. Allow space for the download and renders. No Blender desktop or persistent server is needed. Open the repository root to use the [agent instructions](../AGENTS.md) and local skills.
+CI exports every vehicle from the checked ZIP and validates the GLBs before uploading the pack. To reproduce this step locally, use Node.js and npm.
 
 ```sh
 npm ci --ignore-scripts --no-audit
@@ -94,7 +102,7 @@ uv run --locked --extra studio korean-trains-immersive-railroading review dist/k
 npm run inspect -- "$out"
 ```
 
-To build all Blender scenes and run sightline checks, replace the review and inspect commands with the following. A single-vehicle ZIP limits the work to that vehicle.
+For optional Blender scenes and sightline checks, replace the review and inspect commands with the following. uv provisions bpy 5.3.1 for Python 3.13 separately. Allow space for the download and renders. No Blender desktop or persistent server is needed. Open the repository root to use the [agent instructions](../AGENTS.md) and local skills. A single-vehicle ZIP limits the work to that vehicle.
 
 ```sh
 npm run studio -- dist/korean-trains-immersive-railroading-${version}.zip "$out"

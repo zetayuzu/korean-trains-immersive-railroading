@@ -31,24 +31,11 @@ def local_target(page, href):
     url = urlsplit(href)
     if url.scheme or url.netloc:
         return None
-    return (page.parent / unquote(url.path)).resolve() if url.path else page
-
-
-def test_local_links_and_sections(pages):
-    for path, page in pages.items():
-        for link in page.select("a[href]"):
-            href = link["href"]
-            target = local_target(path, href)
-            if target is None:
-                continue
-            assert target.is_relative_to(ROOT) and target.is_file(), (path, href)
-            anchor = unquote(urlsplit(href).fragment)
-            if anchor:
-                doc = pages[target]
-                # The README installation headings have automatic GitHub anchors.
-                assert doc.find(id=anchor) or any(
-                    h.get_text().casefold() == anchor for h in doc.select("h2")
-                ), (path, href)
+    target = (page.parent / unquote(url.path)).resolve() if url.path else page
+    # Player links should open files in this checkout. Lychee accepts directories
+    # and existing files outside the repository.
+    assert target.is_relative_to(ROOT) and not target.is_dir(), (page, href)
+    return target
 
 
 def test_gallery_navigation(pages):
@@ -90,7 +77,7 @@ def test_photos_open_the_right_page_or_original(pages):
             image = local_target(path, img["src"])
             if image is None:
                 continue
-            assert image.is_file() and image.is_relative_to(GALLERY), (path, image)
+            assert image.is_relative_to(GALLERY), (path, image)
             assert img.get("alt", "").strip(), (path, image)
             link = img.find_parent("a", href=True)
             assert link, (path, image)
