@@ -4,7 +4,7 @@ from collections import Counter
 from zipfile import ZipFile
 
 from korean_trains_immersive_railroading.ir.archive import Fleet
-from korean_trains_immersive_railroading.ir.check import read_model
+from korean_trains_immersive_railroading.ir.check import check_name, read_model
 
 from .finish import COLORS
 from .layout import CARS
@@ -18,7 +18,7 @@ def check(archive: ZipFile, fleet: Fleet) -> None:
         if c.key not in fleet:
             continue
         _, d = fleet[c.key]
-        assert "ITX-청춘 06" in d["name"] and f"{c.number}호차" in d["name"]
+        check_name(d["name"], "ITX-청춘 06", f"{c.number}호차")
         assert d["properties"]["weight_kg"] == c.mass_kg, (
             f"{c.key}: expected {c.mass_kg} kg"
         )

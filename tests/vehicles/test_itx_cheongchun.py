@@ -1,6 +1,5 @@
 import unittest
 from collections import Counter, defaultdict
-from itertools import pairwise
 
 from korean_trains_immersive_railroading.geometry.mesh import Mesh
 from korean_trains_immersive_railroading.vehicles.itx_cheongchun.body import side
@@ -9,28 +8,11 @@ from korean_trains_immersive_railroading.vehicles.itx_cheongchun.layout import (
     HIGH,
     LOW,
 )
+from tests.mesh import horizontal_spans, triangles
 
 
 def glass_at(mesh, height):
-    """Merge the two-sided glass triangles into clear spans at a given height."""
-    vertices = list(mesh.vertices)
-    segments = []
-    for face in mesh.faces["SHELL_2_ALPHA"]:
-        tri = [vertices[int(v.split("/")[0]) - 1] for v in face.split()[1:]]
-        xs = [
-            round(a + (u - a) * (height - b) / (v - b), 5)
-            for (a, b, _), (u, v, _) in pairwise(tri + tri[:1])
-            if min(b, v) <= height < max(b, v)
-        ]
-        if xs:
-            segments.append((min(xs), max(xs)))
-    spans = []
-    for left, right in sorted(segments):
-        if spans and left <= spans[-1][1]:
-            spans[-1] = (spans[-1][0], max(spans[-1][1], right))
-        else:
-            spans.append((left, right))
-    return spans
+    return horizontal_spans(triangles(mesh, "SHELL_2_ALPHA"), height)
 
 
 class Cheongchun(unittest.TestCase):

@@ -34,12 +34,14 @@ def archive(files):
 class FleetTest(unittest.TestCase):
     def test_each_vehicle_has_its_own_atlas(self):
         with archive(sample()) as z:
-            for key, (obj, _) in vehicles(z).items():
+            fleet = vehicles(z)
+            self.assertEqual(set(fleet), {"a", "b"})
+            for key, (obj, _) in fleet.items():
                 _, local = model_files(z, obj)
                 self.assertEqual(local["texture.png"], key.encode())
 
     def test_duplicate_or_unregistered_id(self):
-        for ids in (["a", "a"], ["a"], ["../a"]):
+        for ids in (["a", "b", "a"], ["a"], ["a", "b", "../a"]):
             with (
                 self.subTest(ids=ids),
                 archive({**sample(), STOCK: json.dumps({"passenger": ids})}) as z,

@@ -29,6 +29,17 @@ uv run --locked --extra studio pytest -q
 
 Run the full suite before submitting. For the exact Python and uv versions used for release builds, see the [workflow](../.github/workflows/pack.yml).
 
+### Regression tests
+
+Run a focused suite with `uv run --locked --extra studio pytest tests/vehicles`. Choose the smallest test that reproduces the failure.
+
+- `tests/geometry` checks reusable mesh, texture and import operations.
+- `tests/vehicles` checks seating, clearances, markings and loads against the vehicle references. Measure the resulting surfaces when the shape matters.
+- `tests/pack` checks saved IDs and the install format. Keep the published stock index as a compatibility baseline. Start with a valid ZIP and change one field when testing rejection.
+- `tests/test_player_docs.py` follows local links and photo targets in both languages. Check layout and image quality in the rendered pages.
+
+The full build checks every exported vehicle with the production font. Verify driving and loading in game.
+
 ## Editing a vehicle
 
 In a [vehicle layout](../src/korean_trains_immersive_railroading/vehicles/ktx_eum/layout.py), store mass in kilograms. Dimensions are in metres. The [multiple-unit helpers](../src/korean_trains_immersive_railroading/ir/multiple_unit.py) convert aisle bounds from the front of the car and set shared diesel controls. Keep floor height, pivot placement, coupler offsets and slack with the vehicle. Check the exported weight against the layout and the consist total against the prototype or the documented design.

@@ -4,12 +4,12 @@ import math
 from zipfile import ZipFile
 
 from korean_trains_immersive_railroading.ir.archive import Fleet
-from korean_trains_immersive_railroading.ir.check import read_model
+from korean_trains_immersive_railroading.ir.check import check_name, read_model
 
 
 def check(archive: ZipFile, fleet: Fleet) -> None:
     _, definition = fleet["saemaeul_1991"]
-    assert "Saemaeul-ho" in definition["name"]
+    check_name(definition["name"], "Saemaeul-ho")
     assert definition["properties"] == {"weight_kg": 38000}
     assert definition["pivot"] == {"front": 7.95, "rear": -7.95}
     assert definition["passenger"]["slots"] == 64

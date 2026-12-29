@@ -4,6 +4,7 @@ import unittest
 
 from korean_trains_immersive_railroading.geometry.mesh import Mesh
 from korean_trains_immersive_railroading.geometry.voxel import Grid
+from tests.mesh import horizontal_spans, triangles
 
 
 class TestRailVoxel(unittest.TestCase):
@@ -49,12 +50,13 @@ class TestRailVoxel(unittest.TestCase):
         self.g.pair("red", 0, 5, 0, 4, 2, 3)
         self.g.pair(None, 1, 4, 1, 3, 2, 3)
         self.g.export(self.m, "SHELL")
-        self.assertEqual(len(self.g.cells), 28)
-        # Four exterior edges, four jambs and four rectangles per wall face.
-        self.assertEqual(len(self.m.faces["SHELL"]), 2 * 16 * 2)
-        self.assertEqual(
-            {v[2] for v in self.m.vertices}, {x / 16 for x in (-3, -2, 2, 3)}
-        )
+        # The 3 by 2 opening must stay clear on all four wall surfaces.
+        walls = list(triangles(self.m, "SHELL"))
+        for z in (-3, -2, 2, 3):
+            surface = [tri for tri in walls if all(v[2] == z / 16 for v in tri)]
+            assert horizontal_spans(surface, 2 / 16) == [(0, 1 / 16), (4 / 16, 5 / 16)]
+            for y in (0.5, 3.5):
+                assert horizontal_spans(surface, y / 16) == [(0, 5 / 16)]
 
     def test_local_coordinate_frames_preserve_parent_group(self):
         self.g.fill("red", 0, 1, 0, 1, 0, 1)

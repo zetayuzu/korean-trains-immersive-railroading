@@ -3,6 +3,7 @@
 from zipfile import ZipFile
 
 from korean_trains_immersive_railroading.ir.archive import Fleet
+from korean_trains_immersive_railroading.ir.check import check_name
 from korean_trains_immersive_railroading.ir.itx import check_car
 
 from .finish import COLORS
@@ -17,5 +18,5 @@ def check(archive: ZipFile, fleet: Fleet) -> None:
         if c.key not in fleet:
             continue
         _, d = fleet[c.key]
-        assert "ITX-새마을 07" in d["name"] and f"{c.number}호차" in d["name"]
+        check_name(d["name"], "ITX-새마을 07", f"{c.number}호차")
         check_car(archive, d, c, COLORS, collector=c.number in (2, 5))

@@ -2,11 +2,19 @@
 
 import io
 import math
+import re
 from collections import defaultdict
 
 from PIL import Image, PngImagePlugin
 
 from .archive import model_files
+
+
+def check_name(name: str, *terms: str) -> None:
+    """Match complete search terms so 11호차 cannot stand in for 1호차."""
+    for term in terms:
+        if not re.search(rf"(?<!\w){re.escape(term)}(?!\w)", name):
+            raise ValueError(f"Missing {term!r} in vehicle name")
 
 
 def read_model(z, definition):
@@ -19,7 +27,7 @@ def read_model(z, definition):
     assert isinstance(png, PngImagePlugin.PngImageFile)
     assert png.mode == "RGBA"
     png.load()
-    assert not png.text and "exif" not in png.info, model
+    assert not png.text and "exif" not in png.info, f"Texture metadata in {model}"
     pools = {"v": [], "vt": [], "vn": []}
     groups = defaultdict(set)
     group = None

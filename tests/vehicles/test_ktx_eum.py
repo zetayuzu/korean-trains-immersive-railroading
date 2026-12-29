@@ -21,6 +21,7 @@ from korean_trains_immersive_railroading.vehicles.ktx_eum.openings import (
     DOOR_HALF,
     pane,
 )
+from tests.mesh import triangles
 
 
 class TestEum(unittest.TestCase):
@@ -105,15 +106,10 @@ class TestEum(unittest.TestCase):
         for side in (-1, 1):
             m = Mesh(defaultdict(lambda: (0, 0, 1, 1)), "door")
             pane(m, side, 0, 2 * DOOR_HALF, door=True)
-            points = list(m.vertices)
-            indices = {
-                int(v.split("/")[0]) - 1
-                for f in m.faces["SHELL_2_ALPHA"]
-                for v in f.split()[1:]
-            }
             outline = {
-                (abs(points[i][0]), round(abs(points[i][1] - (STRIPE + BELT) / 2), 5))
-                for i in indices
+                (abs(x), round(abs(y - (STRIPE + BELT) / 2), 5))
+                for tri in triangles(m, "SHELL_2_ALPHA")
+                for x, y, _ in tri
             }
             self.assertIn((0.246, 0.152), outline)
             self.assertIn((0, 0.398), outline)

@@ -11,6 +11,7 @@ from korean_trains_immersive_railroading.parts.itx_shell import (
 )
 from korean_trains_immersive_railroading.vehicles.itx_maum.layout import CARS
 from korean_trains_immersive_railroading.vehicles.itx_maum.nose import JOIN, shell
+from tests.mesh import spans, triangles
 
 
 def test_seat_map():
@@ -43,20 +44,17 @@ def test_coupling_planes_and_bogie_centres():
 def test_cab_glazing_and_six_lenses_on_each_cheek():
     m = Mesh(defaultdict(lambda: (1, 1, 3, 3)), "cab")
     shell(m)
-    vertices = list(m.vertices)
 
     def points(group):
-        return {
-            vertices[int(v.split("/")[0]) - 1]
-            for face in m.faces[group]
-            for v in face.split()[1:]
-        }
+        return {point for tri in triangles(m, group) for point in tri}
 
     panes = points("SHELL_2_ALPHA")
     for side, group in ((-1, 1), (1, 2)):
         assert any(z * side > 1.56 and 2.4 < x < 3.39 for x, y, z in panes)
         assert any(z * side > 1.50 and 3.6 < x < 4.1 for x, y, z in panes)
-        assert len({z for _, _, z in points(f"HEADLIGHT_{group}_0xFFF4DE")}) == 12
+        lights = triangles(m, f"HEADLIGHT_{group}_0xFFF4DE")
+        lenses = spans((min(z), max(z)) for _, _, z in (zip(*tri) for tri in lights))
+        assert len(lenses) == 6 and all(side * a > 0 for a, _ in lenses)
     assert points("HEADLIGHT_3_0xFFF4DE")
     assert min(y for _, y, z in panes if abs(z) < 1.2) == 2.085
     assert max(y for _, y, z in panes if abs(z) < 1.2) == 3.18

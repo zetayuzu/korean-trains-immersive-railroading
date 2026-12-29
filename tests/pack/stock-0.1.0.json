@@ -1,0 +1,48 @@
+{
+  "locomotives": [
+    "kr_dl7315",
+    "kr_ktx1_pc",
+    "kr_itx_1",
+    "kr_itx_6",
+    "kr_eum_1",
+    "kr_eum_6",
+    "kr_youth_1",
+    "kr_youth_8"
+  ],
+  "passenger": [
+    "saemaeul_1991",
+    "kr_mugunghwa_limit",
+    "kr_ktx1_end",
+    "kr_ktx1_t02",
+    "kr_ktx1_t03",
+    "kr_ktx1_t04",
+    "kr_ktx1_t05",
+    "kr_ktx1_std",
+    "kr_ktx1_std_short",
+    "kr_ktx1_t10",
+    "kr_itx_2",
+    "kr_itx_3",
+    "kr_itx_4",
+    "kr_itx_5",
+    "kr_eum_2",
+    "kr_eum_3",
+    "kr_eum_4",
+    "kr_eum_5",
+    "kr_youth_2",
+    "kr_youth_3",
+    "kr_youth_4",
+    "kr_youth_5",
+    "kr_youth_6",
+    "kr_youth_7"
+  ],
+  "tank": [
+    "kr_oil_40020"
+  ],
+  "freight": [
+    "kr_bulk_490556",
+    "kr_box_70021",
+    "kr_box_70101",
+    "kr_open_50051",
+    "kr_hopper_60051"
+  ]
+}

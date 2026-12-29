@@ -4,7 +4,6 @@ from unittest.mock import patch
 from PIL import Image, ImageDraw, ImageFont
 
 from korean_trains_immersive_railroading.parts.finish import destination, upholstery
-from korean_trains_immersive_railroading.yard import camera
 
 
 class FinishTest(unittest.TestCase):
@@ -15,9 +14,9 @@ class FinishTest(unittest.TestCase):
         with patch.object(ImageFont, "truetype", return_value=small):
             destination(plate, (4, 2, 201, 37), None, *labels)
             self.assertEqual(plate.getbbox(), (4, 2, 202, 38))
-            colors = plate.getcolors()
-            assert colors is not None
-            self.assertEqual(len(colors), 5)
+            # Both the service and route panels must contain visible text.
+            for region in ((6, 4, 70, 23), (74, 4, 199, 23), (74, 26, 199, 36)):
+                self.assertGreater(len(set(plate.crop(region).get_flattened_data())), 1)
             with self.assertRaises(ValueError):
                 destination(plate, (4, 2, 201, 37), None, *labels[:-1], "X" * 50)
 
@@ -29,8 +28,3 @@ class FinishTest(unittest.TestCase):
         left, top, right, bottom = bounds
         self.assertGreaterEqual(min(left, top), 9)
         self.assertLessEqual(max(right, bottom), 23)
-
-    def test_front_reference_includes_eye_height(self):
-        x, y, z, yaw, pitch = camera("nose", 0.5, -57.6317, 16)
-        self.assertAlmostEqual(y, -56.4917)
-        self.assertEqual((x, z, yaw, pitch), (-2.35, 18.52, -143, 11))

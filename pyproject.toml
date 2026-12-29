@@ -19,7 +19,9 @@ korean-trains-immersive-railroading = "korean_trains_immersive_railroading.cli:m
 
 [dependency-groups]
 dev = [
+    "beautifulsoup4>=4.12,<5",
     "import-linter>=2.18",
+    "markdown-it-py>=4,<5",
     "pytest>=9.2.0",
     "ruff>=0.17,<0.18",
     "ty>=1.5.0",
