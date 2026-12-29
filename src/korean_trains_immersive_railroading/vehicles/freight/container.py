@@ -72,6 +72,18 @@ def unit(m, col, length, door):
             m.box(
                 "light", door * (h + 0.101), 1.978, s * (k - 0.099), 0.049, 0.055, 0.25
             )
+    # The right-hand door carries the box ID and size code between the rods.
+    x = door * (h + 0.011)
+    for label, height, width in (("code" + col, 3.31, 0.49), ("type", 3.16, 0.245)):
+        a = -door * (0.305 + width)
+        b = -door * 0.305
+        m.face(
+            label,
+            (x, height, b),
+            (x, height, a),
+            (x, height + 0.106, a),
+            (x, height + 0.106, b),
+        )
     for j in range(-4, 5):
         m.box(col, -door * (h - 0.065), y, j * 0.228, 0.096, 2.358, 0.124)
 
@@ -81,6 +93,8 @@ def containers(m, car):
         m.group = "CARGO_FILL_1"
         unit(m, car.boxes[0], 12.192, -1)
     else:
+        # Align the outside corner castings with those on the 40 ft load.
+        offset = (12.192 - 6.058) / 2
         for s, col, percent in zip(SIDES, car.boxes, (1, 51), strict=True):
             m.group = f"CARGO_FILL_{percent}"
-            unit(m.translated((s * 3.048, 0, 0)), col, 6.058, s)
+            unit(m.translated((s * offset, 0, 0)), col, 6.058, s)

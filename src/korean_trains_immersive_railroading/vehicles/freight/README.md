@@ -18,6 +18,14 @@ Use the 1997 series 50001–50115 for **50051** (13.95 m, 20.5 t) and the 1996 s
 - Follow [the hopper plan view](https://info.korail.com/site/info/images/contents/cts872_cargo_14.png) for the four bays and end platforms. [Figure 2-1](https://www.codil.or.kr/filebank/original/RK/OTKCRK180622/OTKCRK180622.pdf#page=123) distinguishes eight side doors from the four on ballast wagons. Compare the lower shaft, diagonal braces and four lips per side with [a passing rake](https://www.youtube.com/watch?v=KJeUydm5TEM&t=42s).
 - Use the cast truck above as a type estimate for both wagons. Check the brake linkage clear of the rotating wheels. The pivots remain at ±4.65 m and ±4.22 m. The frame and running gear cost 35 and 34 steel respectively. Check both number fields from each platform and compare the steps at the handbrake end.
 
+## Container flatcars
+
+Use the 1997 series 70001–70097 (18.5 t) for **70021** and the 1999 series 70101–70255 (17.5 t) for **70101**. Both are 13.41 m over couplers. These are series values. The two load arrangements represent different uses of a two-TEU wagon. The exact repaint dates and deck openings of these numbered cars are unknown.
+
+- Compare the dropped side sills and covered truck bays with [empty cars at Jiksan](https://www.youtube.com/watch?v=ICS-8jSsMhw&t=7s). Use [later KORAIL service at Dongdaegu](https://www.youtube.com/watch?v=11Rp4UeCQtc&t=15s) for blue paint and white lettering. Check the axlebox springs against the welded truck in [figure 5](https://www.codil.or.kr/filebank/original/RK/OTKCRK200517/OTKCRK200517.pdf#page=17). Keep the 1.80 m wheelbase and ±4.59 m pivots. The frame and running gear cost 35 steel per car at standard gauge.
+- Align the outside corner castings of the 6.058 m boxes with those of the 12.192 m box. Check the middle supports under the two inner corners. The door rods, hinges and [identification marks](https://www.bic-code.org/marking-of-containers/) belong to each load. KRL and the serials are fictional.
+- Both cars use 9 × 6 slots. Load one item, fill that stack, then test 27 and 28 occupied slots in both directions. Only 70021 adds a second box at 28. On 70101 the long box stays visible until the last item leaves.
+
 ## Load display
 
 Use a 12 × 6 inventory on 50051 and 60051. This sits between IR 1.11.0 USRA 55t (90 slots) and the container flats (54), with four equal steps independent of real tonnage. The four hopper bays share one inventory. Discharge plates are static.
@@ -26,13 +34,13 @@ With `show_current_load_only`, show the highest reached `CARGO_FILL` threshold. 
 
 ## References
 
-Compare [KORAIL resources](https://info.korail.com/info/contents.do?key=872), [flat](https://info.korail.com/site/info/images/contents/cts872_cargo_01.png), [bulk](https://info.korail.com/site/info/images/contents/cts872_cargo_09.png), [tank](https://info.korail.com/site/info/images/contents/oil_tanker.png), yard photos and the [fleet table](https://www.namu.moe/w/한국철도공사/화차/현황) for length and tare. Numbers identify models. Height, hatches, ladders, plumbing, wheelbase and bogies approximate the types for block scale and IR rotation. KRL is a fictional mark.
+Compare [KORAIL resources](https://info.korail.com/info/contents.do?key=872), [flat](https://info.korail.com/site/info/images/contents/cts872_cargo_01.png), [bulk](https://info.korail.com/site/info/images/contents/cts872_cargo_09.png), [tank](https://info.korail.com/site/info/images/contents/oil_tanker.png), yard photos and the [fleet table](https://www.namu.moe/w/한국철도공사/화차/현황) for length and tare. Numbers identify models. Height, hatches, ladders, plumbing, wheelbase and bogies approximate the types for block scale and IR rotation.
 
 Compare the military flat in [Korea Voxel v027-light](https://www.curseforge.com/minecraft/texture-packs/korea-voxel-train-pack) for frame ends, CP Carga Sgnss in [Voxel Trains IR 5.0.1](https://modrinth.com/resourcepack/voxel-trains-ir/version/h0ePtEGa) for independent load groups and Uacns 932 for dry powder and walkways. Follow IR Tank US 2 for fluids. No external geometry or textures are included.
 
 ## Checks
 
-[Build and check](../../../../docs/development.md#build-and-test) all six types with `--only freight`. Blender shows all load groups. In game fill 27 stacks in 70021 and add one item in slot 28. `CARGO_FILL_51` should appear alongside `CARGO_FILL_1`. Both disappear on unloading.
+[Build and check](../../../../docs/development.md#build-and-test) all six types with `--only freight`. Blender shows all load groups. Check that `CARGO_FILL_51` appears alongside `CARGO_FILL_1` on 70021 in game. Both disappear on unloading.
 
 Compare Karma's Eaos-x 051 bracing, Bossk's BNSF gondola (20 and 100%) and CaptainSkipper's Falns 121 (10, 50 and 100%) from Voxel Trains IR 5.0.1. Start at 1% here to show residual cargo.
 

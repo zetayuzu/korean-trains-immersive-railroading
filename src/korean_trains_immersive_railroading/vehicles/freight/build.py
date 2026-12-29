@@ -19,7 +19,7 @@ def build(font: Path, car: Wagon) -> BuiltVehicle:
     frame(m, car)
     m.group = "SHELL_1"
     if car.boxes:
-        m.box("rust", 0, 1.137, 0, 1.26, 0.078, 1.886)
+        m.box("bed", 0, 1.116, 0, 0.96, 0.051, 2.414)
         containers(m, car)
     elif car.mineral:
         mineral_wagon(m, car.mineral)

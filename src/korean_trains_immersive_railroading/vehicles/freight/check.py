@@ -47,18 +47,19 @@ def check(archive: ZipFile, fleet: Fleet) -> None:
                 xx, yy, _ = zip(*groups[f"{tag}_WHEEL_{n}"])
                 assert abs((min(xx) + max(xx)) / 2 - (s * c.pivot + dx)) < 0.00001
                 assert (min(yy), max(yy)) == (0, 0.86)
-        if not c.boxes:
-            # Standard-gauge cost of the frame, two bogies and four wheelsets.
-            steel = sum(
-                math.ceil(0.6 * math.prod(max(a) - min(a) for a in zip(*pts)))
-                for key, pts in groups.items()
-                if key.startswith(("BOGEY_", "FRAME_"))
-            )
-            if c.mineral:
-                assert steel == (35 if c.mineral == "ore" else 34)
-            else:
-                assert steel == (34 if c.slots else 33)
-                assert max(y) == (3.951 if c.slots else 4.446)
+        # Only cast components contribute to the standard-gauge steel cost.
+        steel = sum(
+            math.ceil(0.6 * math.prod(max(a) - min(a) for a in zip(*pts)))
+            for key, pts in groups.items()
+            if key.startswith(("BOGEY_", "FRAME_"))
+        )
+        if c.boxes:
+            assert steel == 35
+        elif c.mineral:
+            assert steel == (35 if c.mineral == "ore" else 34)
+        else:
+            assert steel == (34 if c.slots else 33)
+            assert max(y) == (3.951 if c.slots else 4.446)
         loads = {key for key in groups if key.startswith("CARGO_")}
         if c.mineral:
             levels = [f"CARGO_FILL_{pct}" for pct in (1, 25, 50, 75, 100)]
@@ -82,17 +83,13 @@ def check(archive: ZipFile, fleet: Fleet) -> None:
         else:
             assert loads == set(("CARGO_FILL_1", "CARGO_FILL_51")[: len(c.boxes)])
         if c.boxes:
-            assert (
-                max(
-                    t[1]
-                    for name, pts in groups.items()
-                    if name not in loads
-                    for t in pts
-                )
-                < 1.3
+            deck = max(
+                y for key, pts in groups.items() if key not in loads for _, y, _ in pts
             )
+            assert 1.16 < deck < 1.3
             for key in loads:
                 xx, yy, zz = zip(*groups[key])
-                assert min(yy) > 1.16 and max(yy) > 3.72 and max(zz) < 1.25
+                assert deck <= min(yy) < deck + 0.002
+                assert max(yy) > 3.72 and max(map(abs, zz)) < 1.25
                 if len(loads) == 2:
                     assert max(xx) < 0 if key == "CARGO_FILL_1" else min(xx) > 0

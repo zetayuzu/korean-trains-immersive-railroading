@@ -65,9 +65,11 @@ def atlas(font, car):
     d = ImageDraw.Draw(im)
     tiles = {}
     palette = COLORS | MINERAL_COLORS if car.mineral else COLORS
-    # Override only the tanker swatches so other wagons keep their atlases.
+    # Keep swatch changes local to the wagons that use them.
     if car.kind == "tank":
         palette = COLORS | {"oil": "33383f", "oil+": "3d434b", "oil-": "282d34"}
+    if car.boxes:
+        palette = COLORS | {"bed": "204d85", "edge": "366da8"}
     for i, (name, color) in enumerate(palette.items()):
         x, y = i % 16 * 16, i // 16 * 16
         d.rectangle((x, y, x + 15, y + 15), "#" + color)
@@ -92,14 +94,18 @@ def atlas(font, car):
     elif car.mineral:
         stencil("series", serial[:3], 64, 90, 52, "panel", "light")
         stencil("unit", serial[3:], 202, 62, 52, "panel", "light")
+    elif car.boxes:
+        stencil("number", serial, 64, 180, 44, "bed", "light")
+        stencil("type", "22G1" if len(car.boxes) == 2 else "42G1", 156, 84, 32, "dark")
     else:
-        stencil("number", serial, 64, 180 if car.boxes else 148, 44, "dark")
-    base = "panel" if car.mineral else "dark"
+        stencil("number", serial, 64, 148, 44, "dark")
+    base = "panel" if car.mineral else "bed" if car.boxes else "dark"
     stencil("weight", f"자중 {car.mass_kg / 1000:.1f} t", 117, 148, 28, base)
-    label = {"ore": "광석", "coal": "유연탄"}.get(
-        car.mineral, "유류" if not car.slots else "벌크시멘트"
-    )
-    stencil("cargo", label, 156, 152, 32, base)
+    if not car.boxes:
+        label = {"ore": "광석", "coal": "유연탄"}.get(
+            car.mineral, "유류" if not car.slots else "벌크시멘트"
+        )
+        stencil("cargo", label, 156, 152, 32, base)
     for i, col in enumerate(car.boxes):
         stencil("code" + col, f"KRLU {serial}{i}", 200 + i * 36, 182, 26, col + "-")
     # Hand-cut freight mark with twin speed bars, kept opaque over the ribs.

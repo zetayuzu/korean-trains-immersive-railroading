@@ -113,6 +113,8 @@ Slots used
 
 ### 70021 · 0 → 1 → 54
 
+One 20 ft container at 1–27 occupied slots, two at 28–54.
+
 <p align="center">
   <a href="views/70021-load-0.webp"><img src="views/70021-load-0.webp" alt="Slots used · 0" width="32%"></a>
   <a href="views/70021-load-1.webp"><img src="views/70021-load-1.webp" alt="Slots used · 1" width="32%"></a>
@@ -120,6 +122,8 @@ Slots used
 </p>
 
 ### 70101 · 0 → 54
+
+One 40 ft container at 1–54 occupied slots.
 
 <p align="center">
   <a href="views/70101-load-0.webp"><img src="views/70101-load-0.webp" alt="Slots used · 0" width="49%"></a>
@@ -155,6 +159,6 @@ Slots used
 </p>
 ---
 
-40026, 490556, 50051, 60051 and the mixed freight trains · Minecraft Java 1.21.1 · Immersive Railroading 1.11.0 · Pack 0.2.0
+All freight photos · Minecraft Java 1.21.1 · Immersive Railroading 1.11.0 · Pack 0.2.0
 
 [Gallery](README.md) · [Formations and controls](../trains.md#freight)

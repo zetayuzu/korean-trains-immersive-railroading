@@ -124,7 +124,9 @@ Search by car number. Couple freight cars in either direction. The tanker holds 
 
 Search for [40026](gallery/freight.md#car-40026) to find the tank car previously numbered 40020. Use item equipment for [490556](gallery/freight.md#car-490556). Both cars look the same empty and loaded.
 
-Car 70021 shows one container at the first occupied slot and two at 28. Loads on 50051 and 60051 rise at **1, 18, 36, 54 and 72 occupied slots**. Adding items to the same stack has no effect. The four bays of 60051 share one inventory. The gondola shows ore and the hopper shows coal regardless of the item you load.
+Car 70021 shows one 20 ft container at the first occupied slot and two at 28. On 70101, one 40 ft container appears with the first item and stays until you unload the last one.
+
+Loads on 50051 and 60051 rise at **1, 18, 36, 54 and 72 occupied slots**. Adding items to the same stack has no effect. The four bays of 60051 share one inventory. The gondola shows ore and the hopper shows coal regardless of the item you load.
 
 [Photos](gallery/freight.md#loads)
 
@@ -149,6 +151,7 @@ For the standard-gauge vehicles in the table, start with one frame, four wheelse
 | --- | ---: | ---: |
 | 7315 | 15 | 3 |
 | Tank car 40026 and cement wagon 490556 | 9 | 0 |
+| Container flatcars 70021 and 70101 | 1 | 0 |
 | Gondola 50051 | 4 | 0 |
 | Hopper 60051 | 6 | 0 |
 | Saemaeul | 12 | 0 |

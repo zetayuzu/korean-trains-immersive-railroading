@@ -2,6 +2,7 @@
 
 from korean_trains_immersive_railroading.geometry.mesh import SIDES
 from korean_trains_immersive_railroading.parts.coach import sign, wheelset
+from korean_trains_immersive_railroading.parts.markings import relief
 
 
 def springs(m, x, y, z):
@@ -55,29 +56,23 @@ def truck(m, c, direction, tag):
         wheelset(m, x)
     m.group = tag
     m.box("iron", 0, 0.68, 0, 0.46, 0.24, 2.32)
-    if c.boxes:
-        m.box("dark", 0, 0.856, 0, 0.53, 0.15, 1.72)
-    else:
-        m.cylinder("dark", 0, 0.815, 0, 0.247, 0.03, True)
-        for k in SIDES:
-            m.box("iron", k * (axle + 0.47), 0.586, 0, 0.058, 0.07, 1.411)
-            m.box("iron", k * (axle + 0.47), 0.611, k * 0.415, 0.073, 0.089, 0.095)
-            m.box(
-                "steel",
-                k * (axle + 0.47) / 2,
-                0.621,
-                k * 0.415,
-                axle + 0.47,
-                0.046,
-                0.042,
-            )
+    m.cylinder("dark", 0, 0.815, 0, 0.247, 0.03, True)
+    for k in SIDES:
+        m.box("iron", k * (axle + 0.47), 0.586, 0, 0.058, 0.07, 1.411)
+        m.box("iron", k * (axle + 0.47), 0.611, k * 0.415, 0.073, 0.089, 0.095)
+        m.box(
+            "steel",
+            k * (axle + 0.47) / 2,
+            0.621,
+            k * 0.415,
+            axle + 0.47,
+            0.046,
+            0.042,
+        )
     for s in SIDES:
-        if c.boxes:
-            standard_frame(m, s)
-        else:
-            side_frame(m, s, axle, not c.cast_bogie)
-            for k in SIDES:
-                bearing(m, k * axle, s)
+        side_frame(m, s, axle, not c.cast_bogie)
+        for k in SIDES:
+            bearing(m, k * axle, s)
 
 
 def bearing(m, x, s):
@@ -85,25 +80,6 @@ def bearing(m, x, s):
     m.cylinder("iron", x, 0.43, s * 1.26, 0.095, 0.043, steps=8)
     for dx, dy in ((0, 0.05), (0.043, -0.03), (-0.043, -0.03)):
         m.box("rim", x + dx, 0.43 + dy, s * 1.29, 0.033, 0.033, 0.024)
-
-
-def standard_frame(m, s):
-    z = s * 1.04
-    m.box("iron", 0, 0.72, z, 2.28, 0.146, 0.208)
-    m.box("steel", 0, 0.80, z, 1.76, 0.045, 0.23)
-    m.box("iron", 0, 0.285, z, 0.75, 0.134, 0.21)
-    for k in SIDES:
-        m.box("steel", k * 0.57, 0.433, z, 0.21, 0.39, 0.19, k * 0.45)
-        m.box("iron", k * 0.925, 0.579, z, 0.427, 0.25, 0.203)
-        m.box("dark", k * 0.9, 0.453, s * 1.14, 0.37, 0.332, 0.128)
-        bearing(m, k * 0.9, s)
-        m.box("rust", k * 1.344, 0.55, s * 0.76, 0.09, 0.24, 0.145, -k * 0.05)
-    m.box("dark", 0, 0.48, z, 0.56, 0.3, 0.13)
-    for dx in (-0.18, 0, 0.18):
-        m.box("black", dx, 0.483, s * 1.15, 0.137, 0.274, 0.084)
-        for j in range(4):
-            m.box("axle", dx, 0.38 + j * 0.064, s * 1.15, 0.15, 0.029, 0.113)
-    m.box("steel", 0, 0.648, s * 1.131, 0.636, 0.104, 0.183)
 
 
 def frame(m, c):
@@ -130,12 +106,12 @@ def frame(m, c):
         for k in SIDES:
             m.box("steel", s * (h - 0.43), 1.02, k * 1.147, 0.055, 0.209, 0.177)
             m.box("red", s * (h - 0.39), 1.02, k * 1.147, 0.031, 0.118, 0.128)
+        # Centre the flatcar steps on the end sill to clear the turning truck.
+        step = h - (0.58 if c.boxes else 0.71)
         for dx in (-0.155, 0.155):
-            m.box("white", s * (h - 0.71 + dx), 0.753, s * 1.389, 0.042, 0.697, 0.045)
+            m.box("white", s * (step + dx), 0.753, s * 1.389, 0.042, 0.697, 0.045)
         for j in range(2):
-            m.box(
-                "rail", s * (h - 0.71), 0.42 + j * 0.31, s * 1.374, 0.356, 0.055, 0.162
-            )
+            m.box("rail", s * step, 0.42 + j * 0.31, s * 1.374, 0.356, 0.055, 0.162)
         if vessel:
             x = 1.8 * s
             m.cylinder("steel", x, 0.777, s * 0.666, 0.162, 1.112, longitudinal=True)
@@ -164,30 +140,83 @@ def frame(m, c):
             m.box("iron", s * 0.26, 0.86, s * 1.038, 0.074, 0.219, 0.088)
             m.box("steel", s * 0.26, 0.99, s * 1.038, 0.51, 0.078, 0.106)
             m.box("iron", s * 2.56, 0.807, s * 0.156, 1.17, 0.061, 0.073)
-            continue
-        m.cylinder("steel", 0, 0.764, s * 0.62, 0.168, 1.24, longitudinal=True)
-        m.box("rust", 0, 0.82, s * 0.94, 4.66, 0.052, 0.062)
-        for dx in SIDES:
-            m.box("dark", dx * 0.414, 0.77, s * 0.621, 0.09, 0.37, 0.365)
-        m.box("dark", s * 2.234, 0.874, s * 1.024, 0.54, 0.346, 0.42)
-        m.box("steel", s * 2.234, 0.884, s * 1.245, 0.433, 0.255, 0.055)
-        if c.boxes:
-            m.box("well", 0, 0.923, s * 1.239, c.length - 1.186, 0.361, 0.138)
-            m.box("bed", 0, 0.789, s * 1.241, c.length - 1.165, 0.071, 0.219)
-            for j in range(-10, 11):
-                m.box("bed", j * 0.572, 0.933, s * 1.274, 0.126, 0.257, 0.159)
-            m.box("edge", 0, 1.09, s * 1.238, c.length - 1.014, 0.102, 0.29)
-            for j in (-5.94, -3.54, -0.19, 0.19, 3.54, 5.94):
-                m.box("gold", j, 1.144, s * 1.206, 0.152, 0.073, 0.232)
-            for j in (-5.31, -3.14, 3.14, 5.31):
-                m.box("white", j, 0.966, s * 1.342, 0.24, 0.056, 0.013)
-            m.box("black", s * 1.675, 0.932, s * 1.371, 1, 0.259, 0.032)
-            sign(m, "number", s * 1.675, 0.933, s * 1.39, 0.818, 0.193)
+    if c.boxes:
+        flatcar(m, c)
+        return
     for i in range(-5, 6):
         if vessel and i == 0:
             continue
         m.box(paint, i * 1.036, 1.013, 0, 0.139, 0.154, 2.434)
-    if c.boxes:
-        m.box("rust", 0, 1.091, 0, c.length - 0.993, 0.092, 0.642)
+
+
+def flatcar(m, c):
+    # The shallow ends clear the rotating trucks. Only the midspan drops
+    # below the frame of the truck, with two long openings on each side.
+    m.box("bed", 0, 1.072, 0, 12.25, 0.097, 0.49)
+    for s in SIDES:
+        z = s * 1.249
+        m.box("edge", 0, 1.102, z, 12.38, 0.063, 0.22)
+        m.box("bed", 0, 0.967, z, 12.18, 0.21, 0.1)
+        m.box("edge", 0, 0.549, z, 4.18, 0.058, 0.194)
+        m.box("bed", 0, 0.597, z, 4.16, 0.048, 0.1)
+        m.box("bed", 0, 0.741, z, 0.36, 0.241, 0.1)
         for k in SIDES:
-            m.box("dust", 0, 1.143, k * 0.302, c.length - 1.051, 0.019, 0.052)
+            m.box("bed", k * 1.914, 0.741, z, 0.34, 0.241, 0.1)
+            m.box("edge", k * 4.53, 0.888, z, 3.16, 0.05, 0.2)
+            m.box("edge", k * 2.519, 0.719, z, 0.124, 0.394, 0.201, k * 0.94)
+            # Taper from the full-depth web to the end sill.
+            web = [
+                (k * 2.08, 0.55),
+                (k * 2.98, 0.898),
+                (k * 2.98, 1.07),
+                (k * 2.08, 1.07),
+            ]
+            faces = [[(x, y, z + dz) for x, y in web] for dz in (-0.051, 0.051)]
+            m.join("bed", *faces, reverse=k < 0)
+            for side, face in zip(SIDES, faces, strict=True):
+                m.face("bed", *face, reverse=side != k)
+            for x in (3.04, c.pivot, 5.65):
+                m.box("edge", k * x, 0.986, z, 0.063, 0.174, 0.193)
+            for x in (0.19, 1.74):
+                m.box("edge", k * x, 0.82, z, 0.06, 0.5, 0.18)
+            for x, rake in ((0.22, 0.065), (1.7, -0.065)):
+                m.box("bed", k * x, 0.65, z, 0.071, 0.068, 0.098, -k * rake)
+                m.box("bed", k * x, 0.83, z, 0.071, 0.068, 0.098, k * rake)
+        relief(m, (-s * 0.963, 0.969, s * 1.30), 1.13, "light", side=s)
+        sign(m, "number", s * 0.968, 0.967, s * 1.302, 1.12, 0.206)
+        sign(m, "weight", s * 3.77, 0.988, s * 1.302, 0.72, 0.136)
+
+        # Deck panels over each truck, with openings beside the centre sill.
+        m.box("bed", s * c.pivot, 1.103, 0, 1.62, 0.048, 2.41)
+        m.box("bed", s * 5.92, 1.102, 0, 0.55, 0.052, 2.43)
+        for x in (0.16, 2.05, 3.04, 5.61):
+            m.box("bed", s * x, 1.02, 0, 0.167, 0.194, 2.45)
+        for k in SIDES:
+            m.box("bed", s * 6.04, 0.99, k * 1.316, 0.39, 0.232, 0.075)
+            m.face(
+                "gold",
+                (s * 5.88, 0.882, k * 1.367),
+                (s * 6.227, 0.882, k * 1.367),
+                (s * 6.227, 1.119, k * 1.367),
+                reverse=s != k,
+            )
+            m.box("white", s * 5.33, 0.99, k * 1.301, 0.251, 0.057, 0.014)
+            m.box("gold", s * 6.032, 1.144, k * 1.154, 0.169, 0.052, 0.18)
+            if len(c.boxes) == 2:
+                m.box("gold", s * 0.102, 1.143, k * 1.154, 0.164, 0.054, 0.18)
+        # Step brackets, end grab and the release lever beside the coupler.
+        m.box("bed", s * 6.125, 0.908, s * 1.364, 0.398, 0.06, 0.113)
+        m.box("white", s * 6.276, 1.117, s * 0.874, 0.041, 0.04, 0.483)
+        for dz in (0.65, 1.098):
+            m.box("white", s * 6.246, 1.063, s * dz, 0.1, 0.124, 0.04)
+        m.box("steel", s * 6.297, 0.86, -s * 0.78, 0.044, 0.045, 0.964)
+        m.box("gold", s * 6.295, 0.808, -s * 1.239, 0.049, 0.146, 0.051)
+        m.box("iron", s * 6.25, 0.891, -s * 0.983, 0.118, 0.088, 0.065)
+
+        # Air reservoirs and pipes visible through the deck.
+        x = s * 0.95
+        m.cylinder("steel", x, 0.835, s * 0.62, 0.153, 1.24, longitudinal=True)
+        for dx in SIDES:
+            m.box("dark", x + dx * 0.414, 0.86, s * 0.621, 0.083, 0.346, 0.334)
+        m.box("rust", 0, 0.88, s * 0.94, 4.66, 0.052, 0.062)
+        m.box("iron", s * 2.234, 0.91, s * 0.941, 0.54, 0.28, 0.418)
