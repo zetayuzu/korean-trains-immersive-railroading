@@ -10,6 +10,14 @@ For the 2001 series **490556**, use 13.16 m and 22.7 t from the fleet table. Com
 
 Use the cast and welded side elevations in [figures 4-4 and 4-5](https://www.codil.or.kr/filebank/original/RK/OTMCRK500299/OTMCRK500299.pdf?stream=T#page=170). Model 860 mm wheels with 1,676 mm spacing on the tank and 1,800 mm on the cement wagon. These are type dimensions. Keep the original pivot offsets. At standard gauge the frame, two bogies and four wheelsets cost 33 and 34 steel respectively. Check both shell costs in game.
 
+## Open mineral wagons
+
+Use the 1997 series 50001–50115 for **50051** (13.95 m, 20.5 t) and the 1996 series 60001–60115 for **60051** (13 m, 23.8 t). These are series values. The blue panels and white lettering represent later KORAIL service. Compare [a passing gondola](https://www.youtube.com/watch?v=XaA080GLeys&t=31s) and [hopper 60107](https://www.youtube.com/watch?v=ScMqlu-UqVQ&t=16s). The exact repaint dates and lettering positions on the two numbered cars are unknown.
+
+- Compare the 12 side panels and pressed ends with [table 4-7 and the three views](https://www.codil.or.kr/filebank/original/RK/OTMCRK500299/OTMCRK500299.pdf?stream=T#page=159). Check the two small doors and locking bars on each side against [the rotary dumper sequence](https://www.codil.or.kr/filebank/original/RK/OTKCRK180598/OTKCRK180598.pdf#page=85).
+- Follow [the hopper plan view](https://info.korail.com/site/info/images/contents/cts872_cargo_14.png) for the four bays and end platforms. [Figure 2-1](https://www.codil.or.kr/filebank/original/RK/OTKCRK180622/OTKCRK180622.pdf#page=123) distinguishes eight side doors from the four on ballast wagons. Compare the lower shaft, diagonal braces and four lips per side with [a passing rake](https://www.youtube.com/watch?v=KJeUydm5TEM&t=42s).
+- Use the cast truck above as a type estimate for both wagons. Check the brake linkage clear of the rotating wheels. The pivots remain at ±4.65 m and ±4.22 m. The frame and running gear cost 35 and 34 steel respectively. Check both number fields from each platform and compare the steps at the handbrake end.
+
 ## Load display
 
 Use a 12 × 6 inventory on 50051 and 60051. This sits between IR 1.11.0 USRA 55t (90 slots) and the container flats (54), with four equal steps independent of real tonnage. The four hopper bays share one inventory. Discharge plates are static.
@@ -25,8 +33,6 @@ Compare the military flat in [Korea Voxel v027-light](https://www.curseforge.com
 ## Checks
 
 [Build and check](../../../../docs/development.md#build-and-test) all six types with `--only freight`. Blender shows all load groups. In game fill 27 stacks in 70021 and add one item in slot 28. `CARGO_FILL_51` should appear alongside `CARGO_FILL_1`. Both disappear on unloading.
-
-Compare [gondola](https://info.korail.com/site/info/images/contents/cts872_cargo_13.png) and [hopper](https://info.korail.com/site/info/images/contents/cts872_cargo_14.png) ends, rims, brake platforms, partitions and bottom plates. Use [three views and table 4-7](https://www.codil.or.kr/filebank/original/RK/OTMCRK500299/OTMCRK500299.pdf?stream=T#page=159) for 12 sections and side doors. Classes 50001–50115 and 60001–60115 give 13.95 m and 20.5 t or 13 m and 23.8 t respectively. Narrow the outer gates on 60051 to fit. Paint and handles follow photographs at block scale.
 
 Compare Karma's Eaos-x 051 bracing, Bossk's BNSF gondola (20 and 100%) and CaptainSkipper's Falns 121 (10, 50 and 100%) from Voxel Trains IR 5.0.1. Start at 1% here to show residual cargo.
 

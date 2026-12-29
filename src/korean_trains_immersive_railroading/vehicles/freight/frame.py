@@ -49,13 +49,13 @@ def side_frame(m, s, axle, welded):
 
 def truck(m, c, direction, tag):
     m = m.translated((direction * c.pivot, 0, 0))
-    axle = 0.838 if c.kind == "tank" else 0.9
+    axle = 0.838 if c.cast_bogie else 0.9
     for i, x in enumerate((-axle, axle), 1):
         m.group = f"{tag}_WHEEL_{i}"
         wheelset(m, x)
     m.group = tag
     m.box("iron", 0, 0.68, 0, 0.46, 0.24, 2.32)
-    if c.boxes or c.mineral:
+    if c.boxes:
         m.box("dark", 0, 0.856, 0, 0.53, 0.15, 1.72)
     else:
         m.cylinder("dark", 0, 0.815, 0, 0.247, 0.03, True)
@@ -72,10 +72,10 @@ def truck(m, c, direction, tag):
                 0.042,
             )
     for s in SIDES:
-        if c.boxes or c.mineral:
+        if c.boxes:
             standard_frame(m, s)
         else:
-            side_frame(m, s, axle, c.kind == "freight")
+            side_frame(m, s, axle, not c.cast_bogie)
             for k in SIDES:
                 bearing(m, k * axle, s)
 
@@ -142,6 +142,28 @@ def frame(m, c):
             for dx in SIDES:
                 m.box("dark", x + dx * 0.369, 0.783, s * 0.666, 0.092, 0.372, 0.336)
             m.box("rust", 0, 0.899, s * 0.989, 4.73, 0.057, 0.063)
+            continue
+        if c.mineral:
+            # Air reservoir, retaining straps and brake linkage between the trucks.
+            x = s * 1.12
+            m.cylinder("steel", x, 0.741, s * 0.706, 0.177, 1.31, longitudinal=True)
+            for k in SIDES:
+                m.box("iron", x + k * 0.423, 0.778, s * 0.706, 0.091, 0.448, 0.382)
+                m.cylinder(
+                    "iron",
+                    x + k * 0.659,
+                    0.741,
+                    s * 0.706,
+                    0.09,
+                    0.05,
+                    longitudinal=True,
+                )
+            m.box("steel", s * 1.961, 0.76, s * 0.594, 0.09, 0.079, 0.951)
+            m.box("iron", s * 1.961, 0.878, s * 1.01, 0.13, 0.323, 0.114)
+            m.box("rust", x, 0.782, s * 1.038, 1.78, 0.05, 0.05)
+            m.box("iron", s * 0.26, 0.86, s * 1.038, 0.074, 0.219, 0.088)
+            m.box("steel", s * 0.26, 0.99, s * 1.038, 0.51, 0.078, 0.106)
+            m.box("iron", s * 2.56, 0.807, s * 0.156, 1.17, 0.061, 0.073)
             continue
         m.cylinder("steel", 0, 0.764, s * 0.62, 0.168, 1.24, longitudinal=True)
         m.box("rust", 0, 0.82, s * 0.94, 4.66, 0.052, 0.062)

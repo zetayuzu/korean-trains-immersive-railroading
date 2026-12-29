@@ -42,19 +42,19 @@ COLORS = {
 
 
 MINERAL_COLORS = {
-    "oxide": "913956",
-    "enamel": "aa4866",
-    "worn": "c25d77",
-    "maroon": "632a40",
-    "lip": "d17887",
-    "scuff": "734449",
-    "liner": "52343b",
+    "panel": "234b80",
+    "enamel": "2f619e",
+    "worn": "4476ac",
+    "navy": "152f54",
+    "lip": "6585a2",
+    "scuff": "50545c",
+    "liner": "30363e",
     "ore": "88624d",
     "ore+": "b68156",
     "ore-": "604941",
-    "ore*": "d3a078",
-    "coal": "292c35",
-    "coal+": "393e49",
+    "ore*": "bc936e",
+    "coal": "282f39",
+    "coal+": "3d4651",
     "coal-": "181b22",
     "coal*": "515763",
 }
@@ -89,15 +89,17 @@ def atlas(font, car):
     if car.kind == "tank":
         stencil("number", serial, 64, 117, 44, "oil")
         stencil("capacity", "54", 201, 48, 35, "oil")
+    elif car.mineral:
+        stencil("series", serial[:3], 64, 90, 52, "panel", "light")
+        stencil("unit", serial[3:], 202, 62, 52, "panel", "light")
     else:
-        stencil(
-            "number", serial, 64, 180 if car.boxes or car.mineral else 148, 44, "dark"
-        )
-    stencil("weight", f"자중 {car.mass_kg / 1000:.1f} t", 117, 148, 28, "dark")
+        stencil("number", serial, 64, 180 if car.boxes else 148, 44, "dark")
+    base = "panel" if car.mineral else "dark"
+    stencil("weight", f"자중 {car.mass_kg / 1000:.1f} t", 117, 148, 28, base)
     label = {"ore": "광석", "coal": "유연탄"}.get(
         car.mineral, "유류" if not car.slots else "벌크시멘트"
     )
-    stencil("cargo", label, 156, 152, 32, "dark")
+    stencil("cargo", label, 156, 152, 32, base)
     for i, col in enumerate(car.boxes):
         stencil("code" + col, f"KRLU {serial}{i}", 200 + i * 36, 182, 26, col + "-")
     # Hand-cut freight mark with twin speed bars, kept opaque over the ribs.

@@ -39,7 +39,7 @@ def check(archive: ZipFile, fleet: Fleet) -> None:
         )
         assert min(y) == 0 and max(y) < 4.55
         assert -1.55 <= min(w) < -1.3 and 1.3 < max(w) <= 1.55
-        half = 0.9 if c.slots else 0.838
+        half = 0.838 if c.cast_bogie else 0.9
         for name, s in (("front", -1), ("rear", 1)):
             tag = "BOGEY_" + name.upper()
             assert groups[tag] and d["pivot"][name] == -s * c.pivot
@@ -47,16 +47,18 @@ def check(archive: ZipFile, fleet: Fleet) -> None:
                 xx, yy, _ = zip(*groups[f"{tag}_WHEEL_{n}"])
                 assert abs((min(xx) + max(xx)) / 2 - (s * c.pivot + dx)) < 0.00001
                 assert (min(yy), max(yy)) == (0, 0.86)
-        if not (c.boxes or c.mineral):
-            # IR charges by casting bounds. Check the two tank bodies against
-            # the same standard-gauge parts list as before the bogie change.
+        if not c.boxes:
+            # Standard-gauge cost of the frame, two bogies and four wheelsets.
             steel = sum(
                 math.ceil(0.6 * math.prod(max(a) - min(a) for a in zip(*pts)))
                 for key, pts in groups.items()
-                if key != "SHELL_1"
+                if key.startswith(("BOGEY_", "FRAME_"))
             )
-            assert steel == (34 if c.slots else 33)
-            assert max(y) == (3.951 if c.slots else 4.446)
+            if c.mineral:
+                assert steel == (35 if c.mineral == "ore" else 34)
+            else:
+                assert steel == (34 if c.slots else 33)
+                assert max(y) == (3.951 if c.slots else 4.446)
         loads = {key for key in groups if key.startswith("CARGO_")}
         if c.mineral:
             levels = [f"CARGO_FILL_{pct}" for pct in (1, 25, 50, 75, 100)]
