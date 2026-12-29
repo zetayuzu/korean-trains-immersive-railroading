@@ -26,4 +26,4 @@
   </tr>
 </table>
 
-Minecraft Java 1.21.1 · Immersive Railroading 1.11.0 · Yard photo from pack 0.2.0
+Minecraft Java 1.21.1 · Immersive Railroading 1.11.0 · Yard and README lineup photos from pack 0.2.0

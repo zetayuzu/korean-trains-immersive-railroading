@@ -39,4 +39,6 @@
 
 ---
 
+Minecraft Java 1.21.1 · Immersive Railroading 1.11.0 · Pack 0.2.0
+
 [Gallery](README.md) · [Formations and controls](../trains.md#ktx1)

@@ -9,12 +9,14 @@
 </p>
 
 <p align="center">
-  <a href="README.md">English</a> · <strong>한국어</strong> · <strong><a href="https://github.com/zetayuzu/korean-trains-immersive-railroading/releases/latest">다운로드</a></strong> · <a href="#설치">설치</a>
+  <a href="README.md">English</a> · <strong>한국어</strong> · <strong><a href="https://github.com/zetayuzu/korean-trains-immersive-railroading/releases/latest">최신 릴리스</a></strong> · <a href="#설치">설치</a>
 </p>
 
 <p align="center">
-  <a href="docs/gallery/README.md"><img src="docs/gallery/lineup.webp" alt="차량기지에 나란히 선 ITX-청춘, ITX-새마을, KTX-Ⅰ, 7315호, KTX-이음" width="100%"></a>
+  <a href="docs/gallery/README.md"><img src="docs/gallery/lineup.webp" alt="차량기지에 나란히 선 ITX-청춘, ITX-마음, KTX-Ⅰ, ITX-새마을, KTX-이음, 7315호" width="100%"></a>
 </p>
+
+<p align="center">KTX와 ITX를 운전하고, 디젤기관차 7315호로 객차와 화차를 견인해 보세요.</p>
 
 <p align="center">
   <a href="docs/gallery/ktx-i.md">KTX-Ⅰ</a> · <a href="docs/gallery/ktx-eum.md">KTX-이음</a><br>

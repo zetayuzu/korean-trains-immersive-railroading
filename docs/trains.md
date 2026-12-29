@@ -19,9 +19,13 @@ In Creative, search for `7315` and place it on level, straight standard-gauge tr
 3. Press `4` to release the brake and `8` to move forward. To stop, return to idle with `5` and brake with `7`.
 4. To couple, stop completely, release the brake with `4` and reverse slowly with `2`.
 
+With independent throttle and reverser controls enabled, use numpad `9` for forward, `6` for neutral and `3` for reverse.
+
 You can also drag the black throttle, yellow reverser and red train brake. Stop and center the throttle and reverser before changing cabs. When parking, apply the brakes at both ends.
 
-**After rejoining**, move slowly and check that every car follows. Cars have come uncoupled after a server restart on ITX-Maum, ITX-Saemaeul, KTX-Eum and freight trains hauled by 7315. On clear, level track, check that both couplers are engaged and gently bring the cars together. The fixed gangways can gap or overlap on tight curves.
+**After loading a world or rejoining a server**, pull away slowly and check that the last car follows. Cars can come uncoupled even on straight track. To reconnect them, engage both couplers on clear, level track and gently bring the cars together.
+
+On tight curves, the gangways can appear to separate or overlap even when the cars are coupled.
 
 <a id="ktx1"></a>
 
@@ -123,6 +127,8 @@ Search by car number. Couple freight cars in either direction. The tanker holds 
 | Hopper | 60051 | 72 slots |
 
 Search for [40026](gallery/freight.md#car-40026) to find the tank car previously numbered 40020. Use item equipment for [490556](gallery/freight.md#car-490556). Both cars look the same empty and loaded.
+
+**Shift + right-click** a stationary container flatcar to check its inventory.
 
 Car 70021 shows one 20 ft container at the first occupied slot and two at 28. On 70101, one 40 ft container appears with the first item and stays until you unload the last one.
 

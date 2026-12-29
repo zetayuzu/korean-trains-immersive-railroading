@@ -9,12 +9,14 @@
 </p>
 
 <p align="center">
-  <strong>English</strong> · <a href="README.ko.md">한국어</a> · <strong><a href="https://github.com/zetayuzu/korean-trains-immersive-railroading/releases/latest">Download</a></strong> · <a href="#installation">Install</a>
+  <strong>English</strong> · <a href="README.ko.md">한국어</a> · <strong><a href="https://github.com/zetayuzu/korean-trains-immersive-railroading/releases/latest">Latest release</a></strong> · <a href="#installation">Install</a>
 </p>
 
 <p align="center">
-  <a href="docs/gallery/README.md"><img src="docs/gallery/lineup.webp" alt="ITX-Cheongchun, ITX-Saemaeul, KTX-I, diesel 7315 and KTX-Eum at the depot" width="100%"></a>
+  <a href="docs/gallery/README.md"><img src="docs/gallery/lineup.webp" alt="ITX-Cheongchun, ITX-Maum, KTX-I, ITX-Saemaeul, KTX-Eum and diesel 7315 at the depot" width="100%"></a>
 </p>
+
+<p align="center">Drive KTX and ITX trains, or haul passenger coaches and freight with diesel 7315.</p>
 
 <p align="center">
   <a href="docs/gallery/ktx-i.md">KTX-I</a> · <a href="docs/gallery/ktx-eum.md">KTX-Eum</a><br>
