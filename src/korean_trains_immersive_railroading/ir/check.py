@@ -4,7 +4,7 @@ import io
 import math
 from collections import defaultdict
 
-from PIL import Image
+from PIL import Image, PngImagePlugin
 
 from .archive import model_files
 
@@ -16,8 +16,10 @@ def read_model(z, definition):
     mtl = assets[obj[0].split()[1]].decode().splitlines()
     assert mtl[0] == "newmtl carriage"
     png = Image.open(io.BytesIO(assets["texture.png"]))
+    assert isinstance(png, PngImagePlugin.PngImageFile)
     assert png.mode == "RGBA"
     png.load()
+    assert not png.text and "exif" not in png.info, model
     pools = {"v": [], "vt": [], "vn": []}
     groups = defaultdict(set)
     group = None

@@ -61,6 +61,8 @@ def validate(archive: Path | BytesIO, cars: list[Vehicle]) -> None:
             obj, data = fleet[car.key]
             if data.get("pack") != PACK_NAME:
                 raise ValueError(f"Unexpected pack name for {car.key}")
+            if data.get("modeler") != "-":
+                raise ValueError(f"Unexpected modeler for {car.key}")
             checks[car.check][car.key] = (obj, data)
         for check, subset in checks.items():
             try:

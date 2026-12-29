@@ -16,4 +16,6 @@ def check(archive: ZipFile, fleet: Fleet) -> None:
     for c in CARS:
         if c.key not in fleet:
             continue
-        check_car(archive, fleet[c.key][1], c, COLORS, collector=c.number in (2, 5))
+        _, d = fleet[c.key]
+        assert "ITX-새마을 07" in d["name"] and f"{c.number}호차" in d["name"]
+        check_car(archive, d, c, COLORS, collector=c.number in (2, 5))

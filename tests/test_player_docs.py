@@ -3,6 +3,8 @@
 import re
 from pathlib import Path
 
+from PIL import Image
+
 ROOT = Path(__file__).resolve().parents[1]
 GALLERY = ROOT / "docs/gallery"
 
@@ -35,3 +37,10 @@ def test_gallery_photos():
         assert images, page
         for image in images:
             assert (GALLERY / image).is_file(), image
+
+
+def test_gallery_photos_have_no_embedded_metadata():
+    for path in GALLERY.rglob("*.webp"):
+        with Image.open(path) as photo:
+            assert photo.format == "WEBP", path
+            assert not {"exif", "xmp", "icc_profile"} & photo.info.keys(), path

@@ -13,6 +13,10 @@ def check(archive: ZipFile, fleet: Fleet) -> None:
     ends = {}
     for name, (_, d) in fleet.items():
         car = COACHES[name]
+        assert "042" in d["name"] and car.name in d["name"]
+        assert d["properties"]["weight_kg"] == (
+            47000 if name == "kr_ktx1_end" else 29000
+        )
         assert d["passenger"]["slots"] == car.seats
         im, points, g = read_model(archive, d)
         assert im.size == (512, 512) and im.getextrema()[-1] == (100, 255)

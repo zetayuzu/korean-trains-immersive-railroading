@@ -9,6 +9,7 @@ from korean_trains_immersive_railroading.ir.check import read_model
 
 def check(archive: ZipFile, fleet: Fleet) -> None:
     _, definition = fleet["saemaeul_1991"]
+    assert "Saemaeul-ho" in definition["name"]
     assert definition["properties"] == {"weight_kg": 38000}
     assert definition["pivot"] == {"front": 7.95, "rear": -7.95}
     assert definition["passenger"]["slots"] == 64

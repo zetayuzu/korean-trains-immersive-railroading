@@ -18,6 +18,7 @@ def check(archive: ZipFile, fleet: Fleet) -> None:
         if c.key not in fleet:
             continue
         _, d = fleet[c.key]
+        assert "ITX-청춘 06" in d["name"] and f"{c.number}호차" in d["name"]
         assert d["properties"]["weight_kg"] == c.mass_kg, (
             f"{c.key}: expected {c.mass_kg} kg"
         )

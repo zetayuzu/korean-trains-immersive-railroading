@@ -34,7 +34,7 @@ class Assembly(unittest.TestCase):
         with self.assertRaises(ValueError):
             select("unknown")
 
-    def test_final_archive_is_checked_against_the_requested_selection(self):
+    def test_install_zip(self):
         # Keep real tank geometry and replace only the font-dependent atlas.
         key = "kr_oil_40020"
         (car,) = select(key)
@@ -76,6 +76,10 @@ class Assembly(unittest.TestCase):
         path = next(p for p in data if p.endswith(key + ".json"))
         tank = data[path]
         assert isinstance(tank, dict)
+        tank["modeler"] = "unexpected credit"
+        with self.assertRaises(ValueError):
+            check([car])
+        tank["modeler"] = "-"
         tank["tank"]["capacity_l"] = 1
         with self.assertRaises(AssertionError):
             check([car])

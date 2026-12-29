@@ -8,6 +8,7 @@ from korean_trains_immersive_railroading.ir.check import read_model
 
 def check(archive: ZipFile, fleet: Fleet) -> None:
     _, definition = fleet["kr_mugunghwa_limit"]
+    assert "Mugunghwa" in definition["name"]
     assert definition["properties"] == {"weight_kg": 40000}
     assert definition["pivot"] == {"front": 7.95, "rear": -7.95}
     assert definition["passenger"]["slots"] == 72

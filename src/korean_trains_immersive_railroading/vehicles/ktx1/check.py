@@ -8,6 +8,8 @@ from korean_trains_immersive_railroading.ir.check import read_model
 
 def check(archive: ZipFile, fleet: Fleet) -> None:
     _, d = fleet["kr_ktx1_pc"]
+    assert "042" in d["name"] and "동력차" in d["name"]
+    assert d["properties"]["weight_kg"] == 66000
     assert d["era"] == "diesel" and d["properties"]["power_hp"] == 6061
     assert d["passenger"]["slots"] == 2
     png, v, g = read_model(archive, d)
