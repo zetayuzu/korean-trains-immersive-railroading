@@ -51,7 +51,7 @@ Use the [tested game and mod versions](../README.md#installation). Start with fr
 | Freight | Load and unload solids and fluids. Check the visible load at each inventory threshold. |
 | Restart | Save after coupling and after driving. Rejoin and compare UUIDs, positions, couplings, fuel and cargo. Move the train at low speed and check that every car follows. |
 
-The [depot](gallery/README.md) and [lineup](gallery/lineup.webp) show parked vehicles on standard gauge. For the README lineup, use six parallel tracks spaced six blocks apart, center to center. Face the trains from the center of the yard with a 47° field of view. Keep the shed and both rows of lights in the frame.
+The [depot](gallery/README.md) and [lineup](gallery/images/lineup.webp) show parked vehicles on standard gauge. For the README lineup, use six parallel tracks spaced six blocks apart, center to center. Face the trains from the center of the yard with a 47° field of view. Keep the shed and both rows of lights in the frame.
 
 Record supplied parts, fuel, commands and testing tools with the run results. Repeat the join without test tools. Board the train in game to check passenger views. Select a seat where available. In coaches with decorative seats, check the view while walking along the aisle.
 
@@ -123,6 +123,8 @@ uv run --locked korean-trains-immersive-railroading yard views --front 0.5 -57.6
 ```
 
 ## Gallery photos
+
+In `docs/gallery/`, keep each page’s photos in a matching folder. For example, `ktx-i.md` uses `images/ktx-i/front.webp` and `freight.md` uses the displayed car number in `images/freight/40026-side.webp`. Keep fleet overviews directly in `images/`. Link to the same file wherever a photo appears.
 
 Before changing a model, open its gallery from the README and note which views show the parts you plan to change. After the final build, compare each of those views with the vehicle in game. Replace outdated images in the same change as the remodel. Reuse image paths where the subjects match so thumbnails and links stay current.
 

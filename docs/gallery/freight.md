@@ -6,8 +6,8 @@
 [70101](#car-70101) · [50051](#car-50051) · [60051](#car-60051)
 
 <p align="center">
-  <a href="freight.webp"><img src="freight.webp" alt="Diesel 7315 hauling the cement wagon and tank car" width="49%"></a>
-  <a href="tanks.webp"><img src="tanks.webp" alt="Tank car 40026 and cement wagon 490556" width="49%"></a>
+  <a href="images/freight/overview.webp"><img src="images/freight/overview.webp" alt="Diesel 7315 hauling the cement wagon and tank car" width="49%"></a>
+  <a href="images/freight/tank-and-cement.webp"><img src="images/freight/tank-and-cement.webp" alt="Tank car 40026 and cement wagon 490556" width="49%"></a>
 </p>
 
 <a id="car-40020"></a>
@@ -16,18 +16,18 @@
 ## 40026 Tank car
 
 <p align="center">
-  <a href="views/40020-side.webp"><img src="views/40020-side.webp" alt="40026 · Dark tank with white lettering" width="49%"></a>
-  <a href="views/40020-bogie.webp"><img src="views/40020-bogie.webp" alt="40026 · Cast bogie with central springs" width="49%"></a>
+  <a href="images/freight/40026-side.webp"><img src="images/freight/40026-side.webp" alt="40026 · Dark tank with white lettering" width="49%"></a>
+  <a href="images/freight/40026-bogie.webp"><img src="images/freight/40026-bogie.webp" alt="40026 · Cast bogie with central springs" width="49%"></a>
 </p>
 
 <p align="center">
-  <a href="views/40020-front.webp"><img src="views/40020-front.webp" alt="40026 · Front platform and coupler" width="49%"></a>
-  <a href="views/40020-rear.webp"><img src="views/40020-rear.webp" alt="40026 · Rear platform and coupler" width="49%"></a>
+  <a href="images/freight/40026-front.webp"><img src="images/freight/40026-front.webp" alt="40026 · Front platform and coupler" width="49%"></a>
+  <a href="images/freight/40026-rear.webp"><img src="images/freight/40026-rear.webp" alt="40026 · Rear platform and coupler" width="49%"></a>
 </p>
 
 <p align="center">
-  <a href="views/40020-top.webp"><img src="views/40020-top.webp" alt="40026 · Dome, valve and short walkway" width="49%"></a>
-  <a href="views/40020-outlet.webp"><img src="views/40020-outlet.webp" alt="40026 · Side outlet beside the ladder" width="49%"></a>
+  <a href="images/freight/40026-top.webp"><img src="images/freight/40026-top.webp" alt="40026 · Dome, valve and short walkway" width="49%"></a>
+  <a href="images/freight/40026-outlet.webp"><img src="images/freight/40026-outlet.webp" alt="40026 · Side outlet beside the ladder" width="49%"></a>
 </p>
 
 <a id="car-490556"></a>
@@ -35,18 +35,18 @@
 ## 490556 Cement wagon
 
 <p align="center">
-  <a href="views/490556-side.webp"><img src="views/490556-side.webp" alt="490556 · Offset ladder and curved ribs" width="49%"></a>
-  <a href="views/490556-bogie.webp"><img src="views/490556-bogie.webp" alt="490556 · Welded bogie with springs beside each axle" width="49%"></a>
+  <a href="images/freight/490556-side.webp"><img src="images/freight/490556-side.webp" alt="490556 · Offset ladder and curved ribs" width="49%"></a>
+  <a href="images/freight/490556-bogie.webp"><img src="images/freight/490556-bogie.webp" alt="490556 · Welded bogie with springs beside each axle" width="49%"></a>
 </p>
 
 <p align="center">
-  <a href="views/490556-front.webp"><img src="views/490556-front.webp" alt="490556 · Front platform and walkway supports" width="49%"></a>
-  <a href="views/490556-rear.webp"><img src="views/490556-rear.webp" alt="490556 · Rear platform and walkway supports" width="49%"></a>
+  <a href="images/freight/490556-front.webp"><img src="images/freight/490556-front.webp" alt="490556 · Front platform and walkway supports" width="49%"></a>
+  <a href="images/freight/490556-rear.webp"><img src="images/freight/490556-rear.webp" alt="490556 · Rear platform and walkway supports" width="49%"></a>
 </p>
 
 <p align="center">
-  <a href="views/490556-top.webp"><img src="views/490556-top.webp" alt="490556 · Four hatches and the long walkway" width="49%"></a>
-  <a href="views/490556-outlet.webp"><img src="views/490556-outlet.webp" alt="490556 · Central discharge and handwheel" width="49%"></a>
+  <a href="images/freight/490556-top.webp"><img src="images/freight/490556-top.webp" alt="490556 · Four hatches and the long walkway" width="49%"></a>
+  <a href="images/freight/490556-outlet.webp"><img src="images/freight/490556-outlet.webp" alt="490556 · Central discharge and handwheel" width="49%"></a>
 </p>
 
 <a id="car-70021"></a>
@@ -54,13 +54,13 @@
 ## 70021 Container flatcar · 2 × 20 ft
 
 <p align="center">
-  <a href="views/70021-side.webp"><img src="views/70021-side.webp" alt="Side view" width="49%"></a>
-  <a href="views/container-bogie.webp"><img src="views/container-bogie.webp" alt="Bogie" width="49%"></a>
+  <a href="images/freight/70021-side.webp"><img src="images/freight/70021-side.webp" alt="Side view" width="49%"></a>
+  <a href="images/freight/container-bogie.webp"><img src="images/freight/container-bogie.webp" alt="Bogie" width="49%"></a>
 </p>
 
 <p align="center">
-  <a href="views/70021-front.webp"><img src="views/70021-front.webp" alt="Front" width="49%"></a>
-  <a href="views/70021-rear.webp"><img src="views/70021-rear.webp" alt="Rear" width="49%"></a>
+  <a href="images/freight/70021-front.webp"><img src="images/freight/70021-front.webp" alt="Front" width="49%"></a>
+  <a href="images/freight/70021-rear.webp"><img src="images/freight/70021-rear.webp" alt="Rear" width="49%"></a>
 </p>
 
 <a id="car-70101"></a>
@@ -68,13 +68,13 @@
 ## 70101 Container flatcar · 40 ft
 
 <p align="center">
-  <a href="views/70101-side.webp"><img src="views/70101-side.webp" alt="Side view" width="49%"></a>
-  <a href="views/container-bogie.webp"><img src="views/container-bogie.webp" alt="Bogie" width="49%"></a>
+  <a href="images/freight/70101-side.webp"><img src="images/freight/70101-side.webp" alt="Side view" width="49%"></a>
+  <a href="images/freight/container-bogie.webp"><img src="images/freight/container-bogie.webp" alt="Bogie" width="49%"></a>
 </p>
 
 <p align="center">
-  <a href="views/70101-front.webp"><img src="views/70101-front.webp" alt="Front" width="49%"></a>
-  <a href="views/70101-rear.webp"><img src="views/70101-rear.webp" alt="Rear" width="49%"></a>
+  <a href="images/freight/70101-front.webp"><img src="images/freight/70101-front.webp" alt="Front" width="49%"></a>
+  <a href="images/freight/70101-rear.webp"><img src="images/freight/70101-rear.webp" alt="Rear" width="49%"></a>
 </p>
 
 <a id="car-50051"></a>
@@ -82,13 +82,13 @@
 ## 50051 Gondola
 
 <p align="center">
-  <a href="views/50051-side.webp"><img src="views/50051-side.webp" alt="Side view" width="49%"></a>
-  <a href="views/50051-bogie.webp"><img src="views/50051-bogie.webp" alt="Bogie" width="49%"></a>
+  <a href="images/freight/50051-side.webp"><img src="images/freight/50051-side.webp" alt="Side view" width="49%"></a>
+  <a href="images/freight/50051-bogie.webp"><img src="images/freight/50051-bogie.webp" alt="Bogie" width="49%"></a>
 </p>
 
 <p align="center">
-  <a href="views/50051-front.webp"><img src="views/50051-front.webp" alt="Front" width="49%"></a>
-  <a href="views/50051-rear.webp"><img src="views/50051-rear.webp" alt="Rear" width="49%"></a>
+  <a href="images/freight/50051-front.webp"><img src="images/freight/50051-front.webp" alt="Front" width="49%"></a>
+  <a href="images/freight/50051-rear.webp"><img src="images/freight/50051-rear.webp" alt="Rear" width="49%"></a>
 </p>
 
 <a id="car-60051"></a>
@@ -96,13 +96,13 @@
 ## 60051 Hopper
 
 <p align="center">
-  <a href="views/60051-side.webp"><img src="views/60051-side.webp" alt="Side view" width="49%"></a>
-  <a href="views/60051-bogie.webp"><img src="views/60051-bogie.webp" alt="Bogie" width="49%"></a>
+  <a href="images/freight/60051-side.webp"><img src="images/freight/60051-side.webp" alt="Side view" width="49%"></a>
+  <a href="images/freight/60051-bogie.webp"><img src="images/freight/60051-bogie.webp" alt="Bogie" width="49%"></a>
 </p>
 
 <p align="center">
-  <a href="views/60051-front.webp"><img src="views/60051-front.webp" alt="Front" width="49%"></a>
-  <a href="views/60051-rear.webp"><img src="views/60051-rear.webp" alt="Rear" width="49%"></a>
+  <a href="images/freight/60051-front.webp"><img src="images/freight/60051-front.webp" alt="Front" width="49%"></a>
+  <a href="images/freight/60051-rear.webp"><img src="images/freight/60051-rear.webp" alt="Rear" width="49%"></a>
 </p>
 
 <a id="loads"></a>
@@ -116,9 +116,9 @@ Slots used
 One 20 ft container at 1–27 occupied slots, two at 28–54.
 
 <p align="center">
-  <a href="views/70021-load-0.webp"><img src="views/70021-load-0.webp" alt="Slots used · 0" width="32%"></a>
-  <a href="views/70021-load-1.webp"><img src="views/70021-load-1.webp" alt="Slots used · 1" width="32%"></a>
-  <a href="views/70021-load-54.webp"><img src="views/70021-load-54.webp" alt="Slots used · 54" width="32%"></a>
+  <a href="images/freight/70021-load-0.webp"><img src="images/freight/70021-load-0.webp" alt="Slots used · 0" width="32%"></a>
+  <a href="images/freight/70021-load-1.webp"><img src="images/freight/70021-load-1.webp" alt="Slots used · 1" width="32%"></a>
+  <a href="images/freight/70021-load-54.webp"><img src="images/freight/70021-load-54.webp" alt="Slots used · 54" width="32%"></a>
 </p>
 
 ### 70101 · 0 → 54
@@ -126,36 +126,36 @@ One 20 ft container at 1–27 occupied slots, two at 28–54.
 One 40 ft container at 1–54 occupied slots.
 
 <p align="center">
-  <a href="views/70101-load-0.webp"><img src="views/70101-load-0.webp" alt="Slots used · 0" width="49%"></a>
-  <a href="views/70101-load-54.webp"><img src="views/70101-load-54.webp" alt="Slots used · 54" width="49%"></a>
+  <a href="images/freight/70101-load-0.webp"><img src="images/freight/70101-load-0.webp" alt="Slots used · 0" width="49%"></a>
+  <a href="images/freight/70101-load-54.webp"><img src="images/freight/70101-load-54.webp" alt="Slots used · 54" width="49%"></a>
 </p>
 
 ### 50051 · 0 → 36 → 72
 
 <p align="center">
-  <a href="views/50051-load-0.webp"><img src="views/50051-load-0.webp" alt="Slots used · 0" width="32%"></a>
-  <a href="views/50051-load-36.webp"><img src="views/50051-load-36.webp" alt="Slots used · 36" width="32%"></a>
-  <a href="views/50051-load-72.webp"><img src="views/50051-load-72.webp" alt="Slots used · 72" width="32%"></a>
+  <a href="images/freight/50051-load-0.webp"><img src="images/freight/50051-load-0.webp" alt="Slots used · 0" width="32%"></a>
+  <a href="images/freight/50051-load-36.webp"><img src="images/freight/50051-load-36.webp" alt="Slots used · 36" width="32%"></a>
+  <a href="images/freight/50051-load-72.webp"><img src="images/freight/50051-load-72.webp" alt="Slots used · 72" width="32%"></a>
 </p>
 
 ### 60051 · 0 → 36 → 72
 
 <p align="center">
-  <a href="views/60051-load-0.webp"><img src="views/60051-load-0.webp" alt="Slots used · 0" width="32%"></a>
-  <a href="views/60051-load-36.webp"><img src="views/60051-load-36.webp" alt="Slots used · 36" width="32%"></a>
-  <a href="views/60051-load-72.webp"><img src="views/60051-load-72.webp" alt="Slots used · 72" width="32%"></a>
+  <a href="images/freight/60051-load-0.webp"><img src="images/freight/60051-load-0.webp" alt="Slots used · 0" width="32%"></a>
+  <a href="images/freight/60051-load-36.webp"><img src="images/freight/60051-load-36.webp" alt="Slots used · 36" width="32%"></a>
+  <a href="images/freight/60051-load-72.webp"><img src="images/freight/60051-load-72.webp" alt="Slots used · 72" width="32%"></a>
 </p>
 
 ### Mixed freight
 
 <p align="center">
-  <a href="flatcar-empty.webp"><img src="flatcar-empty.webp" alt="Empty container flatcars" width="49%"></a>
-  <a href="flatcar.webp"><img src="flatcar.webp" alt="Loaded container flatcars" width="49%"></a>
+  <a href="images/freight/flatcars-empty.webp"><img src="images/freight/flatcars-empty.webp" alt="Empty container flatcars" width="49%"></a>
+  <a href="images/freight/flatcars-loaded.webp"><img src="images/freight/flatcars-loaded.webp" alt="Loaded container flatcars" width="49%"></a>
 </p>
 
 <p align="center">
-  <a href="hopper-empty.webp"><img src="hopper-empty.webp" alt="Empty gondola and hopper" width="49%"></a>
-  <a href="minerals.webp"><img src="minerals.webp" alt="Loaded gondola and hopper" width="49%"></a>
+  <a href="images/freight/gondola-and-hopper-empty.webp"><img src="images/freight/gondola-and-hopper-empty.webp" alt="Empty gondola and hopper" width="49%"></a>
+  <a href="images/freight/gondola-and-hopper-loaded.webp"><img src="images/freight/gondola-and-hopper-loaded.webp" alt="Loaded gondola and hopper" width="49%"></a>
 </p>
 ---
 

@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="docs/gallery/README.md"><img src="docs/gallery/lineup.webp" alt="차량기지에 나란히 선 ITX-청춘, ITX-마음, KTX-Ⅰ, ITX-새마을, KTX-이음, 7315호" width="100%"></a>
+  <a href="docs/gallery/README.md"><img src="docs/gallery/images/lineup.webp" alt="차량기지에 나란히 선 ITX-청춘, ITX-마음, KTX-Ⅰ, ITX-새마을, KTX-이음, 7315호" width="100%"></a>
 </p>
 
 <p align="center">KTX와 ITX를 운전하고, 디젤기관차 7315호로 객차와 화차를 견인해 보세요.</p>
@@ -25,8 +25,8 @@
 </p>
 
 <p align="center">
-  <a href="docs/gallery/ktx-i.md"><img src="docs/gallery/ktx-curve.webp" alt="곡선 구간의 KTX-Ⅰ 042편성" width="49%"></a>
-  <a href="docs/gallery/7315.md"><img src="docs/gallery/diesel-sunset.webp" alt="해 질 녘 철교를 건너는 7315호 화물열차" width="49%"></a>
+  <a href="docs/gallery/ktx-i.md"><img src="docs/gallery/images/ktx-i/curve.webp" alt="곡선 구간의 KTX-Ⅰ 042편성" width="49%"></a>
+  <a href="docs/gallery/7315.md"><img src="docs/gallery/images/7315/freight-sunset.webp" alt="해 질 녘 철교를 건너는 7315호 화물열차" width="49%"></a>
 </p>
 
 <p align="center">

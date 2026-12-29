@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="docs/gallery/README.md"><img src="docs/gallery/lineup.webp" alt="ITX-Cheongchun, ITX-Maum, KTX-I, ITX-Saemaeul, KTX-Eum and diesel 7315 at the depot" width="100%"></a>
+  <a href="docs/gallery/README.md"><img src="docs/gallery/images/lineup.webp" alt="ITX-Cheongchun, ITX-Maum, KTX-I, ITX-Saemaeul, KTX-Eum and diesel 7315 at the depot" width="100%"></a>
 </p>
 
 <p align="center">Drive KTX and ITX trains, or haul passenger coaches and freight with diesel 7315.</p>
@@ -25,8 +25,8 @@
 </p>
 
 <p align="center">
-  <a href="docs/gallery/ktx-i.md"><img src="docs/gallery/ktx-curve.webp" alt="KTX-I set 042 on a curve" width="49%"></a>
-  <a href="docs/gallery/7315.md"><img src="docs/gallery/diesel-sunset.webp" alt="Diesel 7315 hauling freight across the bridge at sunset" width="49%"></a>
+  <a href="docs/gallery/ktx-i.md"><img src="docs/gallery/images/ktx-i/curve.webp" alt="KTX-I set 042 on a curve" width="49%"></a>
+  <a href="docs/gallery/7315.md"><img src="docs/gallery/images/7315/freight-sunset.webp" alt="Diesel 7315 hauling freight across the bridge at sunset" width="49%"></a>
 </p>
 
 <p align="center">
