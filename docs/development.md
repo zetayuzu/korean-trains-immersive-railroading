@@ -51,7 +51,7 @@ Use the [tested game and mod versions](../README.md#installation). Start with fr
 | Freight | Load and unload solids and fluids. Check the visible load at each inventory threshold. |
 | Restart | Save after coupling and after driving. Rejoin and compare UUIDs, positions, couplings, fuel and cargo. Move the train at low speed and check that every car follows. |
 
-The [depot](gallery/README.md) and [lineup](gallery/lineup.webp) show parked vehicles on standard gauge. To reproduce the view, space parallel tracks six blocks apart, face the front of the trains and set the field of view to 47°.
+The [depot](gallery/README.md) and [lineup](gallery/lineup.webp) show parked vehicles on standard gauge. For the README lineup, use six parallel tracks spaced six blocks apart, center to center. Face the trains from the center of the yard with a 47° field of view. Keep the shed and both rows of lights in the frame.
 
 Record supplied parts, fuel, commands and testing tools with the run results. Repeat the join without test tools. Board the train in game to check passenger views. Select a seat where available. In coaches with decorative seats, check the view while walking along the aisle.
 
@@ -128,7 +128,9 @@ Before changing a model, open its gallery from the README and note which views s
 
 Use the same track, light and field of view for [vehicle comparisons](gallery/README.md). Hide the HUD. Start with the full side, both ends and the front bogie. Photograph the cab and passenger compartment where present. Compare cargo levels without moving the camera. Keep the ZIP hash, camera positions and unselected captures outside Git.
 
-Select only our own in-game photos. Check the scene for obstructions and private information, strip metadata and link each WebP to the full image. Use the in-game name and familiar railway terms. Record the Minecraft, IR and pack versions for the shots.
+Inspect the empty scene first. Check the server log for failed commands and verify that each light and wire has a support. After landscaping, trace both rails through tunnel entrances and check the riverbanks. With the train in place, check the view through the cab and passenger windows.
+
+Select only our own in-game photos. Check the edges of each original and preview the crops at README, gallery and comparison-table widths. Retake views with obstructions, unfinished scenery or on-screen prompts. Check for private information, strip metadata and link each WebP to the full image. Use the in-game name and familiar railway terms. Record the Minecraft, IR and pack versions for the shots.
 
 Before committing, check the gallery files in the diff. Follow both READMEs, the gallery index and both player guides to the vehicle page on narrow and wide screens. Open each original and check the return links. If a visible change has no updated photo, explain which views still apply or flag the missing shot.
 
