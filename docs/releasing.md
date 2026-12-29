@@ -6,10 +6,19 @@ Pull requests, pushes to `main` and manual runs build a test artifact. A pushed 
 
 ## Check the candidate
 
-1. Update the version and run `uv lock`. Check the diff, then [build and verify](development.md#build-and-test) the full pack. Keep the ZIP and its SHA-256 together.
+1. Update the version and run `uv lock`. Review the diff and run the [tests](development.md#build-and-test). From a clean checkout of the candidate commit, build and verify the full pack.
+
+   ```sh
+   out="dist/$(git rev-parse HEAD)"
+   file="korean-trains-immersive-railroading-$(uv version --short).zip"
+   uv run --locked korean-trains-immersive-railroading build --out "$out"
+   uv run --locked korean-trains-immersive-railroading check "$out/$file"
+   (cd "$out" && sha256sum -c "$file.sha256")
+   ```
+
 2. [Test in game](development.md#in-game) on a fresh client and dedicated server, then on a copy of a previous world. Include assembly, driving, boarding, loading, unloading and a restart.
 3. On mobile and desktop, follow both READMEs to their guides and the shared [gallery](gallery/README.md). Check that each gallery page links to the right train. Check the install path, fuel requirements and first drive. Use an in-game image for the [social preview](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/customizing-your-repositorys-social-media-preview). Check that the trains are recognizable at thumbnail size.
-4. Compare the Actions build for that commit with the local ZIP. Extract the outer `pack.zip` once to get the install ZIP and checksum. Keep the inner ZIP compressed. After approval, push the matching version tag for that commit.
+4. Compare the Actions build for that commit with the local ZIP. Extract the outer `pack-<commit>.zip` once to get the install ZIP and checksum. Keep the inner ZIP compressed. After approval, push the matching version tag for that commit.
 
 ## Check the draft
 
