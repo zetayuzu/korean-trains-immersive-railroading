@@ -27,7 +27,9 @@ def check(archive: ZipFile, fleet: Fleet) -> None:
             }
             assert d["show_current_load_only"] == bool(c.mineral)
         else:
-            assert d["tank"]["capacity_l"] == 54000
+            assert d["tank"]["capacity_l"] == 54000, (
+                f"{c.key}: unexpected tank capacity_l {d['tank']['capacity_l']}"
+            )
         image, points, groups = read_model(archive, d)
         assert image.size == (512, 512)
         assert groups["FRAME_1"] and groups["SHELL_1"]

@@ -3,11 +3,14 @@
 from zipfile import ZipFile
 
 from korean_trains_immersive_railroading.ir.archive import Fleet
-from korean_trains_immersive_railroading.ir.check import read_model
+from korean_trains_immersive_railroading.ir.check import check_name, read_model
 
 
 def check(archive: ZipFile, fleet: Fleet) -> None:
     _, d = fleet["kr_dl7315"]
+    check_name(d["name"], "7315호")
+    assert d["passenger"]["slots"] == 2
+    assert d["properties"]["weight_kg"] == 124000
     assert d["era"] == "diesel" and d["properties"]["throttle_notches"] == 8
     assert d["properties"]["independent_brake"]
     png, vertices, groups = read_model(archive, d)

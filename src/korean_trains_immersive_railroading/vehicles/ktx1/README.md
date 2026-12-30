@@ -21,7 +21,7 @@ Use the 18 KTX coach diagrams in the [KORAIL seating plan](https://www.korail.co
 | 6, 8, 11, 13, 15, 17 | 56 | [Standard class](https://commons.wikimedia.org/wiki/File:KTX-I_2nd_class_renovation.jpg), 14 rows |
 | 7, 9, 10, 12, 14, 16 | 60 | 15 rows and a small end window |
 
-Keep the family tables between rows 8 and 9 in the fixed seating layout. Verify [chairs and facing directions](../../../../tests/test_ktx_layout.py) separately from the exported IR slots.
+Keep the family tables between rows 8 and 9 in the fixed seating layout. Verify [chairs and facing directions](../../../../tests/vehicles/test_ktx1.py) separately from the exported IR slots.
 
 [Korea Voxel v027-light](https://www.curseforge.com/minecraft/texture-packs/korea-voxel-train-pack/files/6618846) attaches an articulated bogie to one neighbor. The SLT in [Voxel Trains V5 1.14](https://modrinth.com/resourcepack/voxel-trains-ir/version/PwFk9VUq) uses standalone bogies with zero slack. Combine one-sided ownership and zero slack to keep 20 vehicles. IR 1.11.0 simulates each body independently without a shared load-bearing joint. Offset couplers inward from protruding geometry to the pivot. The [layout](trailers/layout.py) and [checks](trailers/check.py) detect gaps and duplicates.
 

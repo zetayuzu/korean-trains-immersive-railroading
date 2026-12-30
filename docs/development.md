@@ -25,9 +25,28 @@ uv run --locked ruff format --check
 uv run --locked lint-imports
 uv run --locked --extra studio ty check
 uv run --locked --extra studio pytest -q
+uv run --locked --group docs lychee --offline --include-fragments=anchor-only --extensions md ./*.md docs src .agents
 ```
 
-Run the full suite before submitting. For the exact Python and uv versions used for release builds, see the [workflow](../.github/workflows/pack.yml).
+Run the full suite before submitting. [Lychee](https://lychee.cli.rs/) checks local files and section links in Markdown. Check external links separately.
+
+The [workflow](../.github/workflows/pack.yml) pins the Python and uv versions for release builds. When editing it, run [actionlint](https://github.com/rhysd/actionlint) and [zizmor](https://docs.zizmor.sh/) locally.
+
+```sh
+actionlint .github/workflows/pack.yml
+zizmor --offline .github/workflows/pack.yml
+```
+
+### Regression tests
+
+Run a focused suite with `uv run --locked --extra studio pytest tests/vehicles`. Choose the smallest test that reproduces the failure.
+
+- `tests/geometry` checks reusable mesh, texture and import operations.
+- `tests/vehicles` checks seating, clearances, markings and loads against the vehicle references. Measure the resulting surfaces when the shape matters.
+- `tests/pack` checks saved IDs and the install format. Keep the published stock index as a compatibility baseline. Start with a valid ZIP and change one field when testing rejection.
+- `tests/test_player_docs.py` follows each train from both guides to its gallery and checks which photo opens at full size. Check layout and image quality in the rendered pages.
+
+The full build checks every exported vehicle with the production font. Verify driving and loading in game.
 
 ## Editing a vehicle
 
@@ -51,7 +70,7 @@ Use the [tested game and mod versions](../README.md#installation). Start with fr
 | Freight | Load and unload solids and fluids. Check the visible load at each inventory threshold. |
 | Restart | Save after coupling and after driving. Rejoin and compare UUIDs, positions, couplings, fuel and cargo. Move the train at low speed and check that every car follows. |
 
-The [depot](gallery/README.md) and [lineup](gallery/lineup.webp) show parked vehicles on standard gauge. To reproduce the view, space parallel tracks six blocks apart, face the front of the trains and set the field of view to 47°.
+The [depot](gallery/README.md) and [lineup](gallery/images/lineup.webp) show parked vehicles on standard gauge. For the README lineup, use six parallel tracks spaced six blocks apart, center to center. Face the trains from the center of the yard with a 47° field of view. Keep the shed and both rows of lights in the frame.
 
 Record supplied parts, fuel, commands and testing tools with the run results. Repeat the join without test tools. Board the train in game to check passenger views. Select a seat where available. In coaches with decorative seats, check the view while walking along the aisle.
 
@@ -73,7 +92,7 @@ Use an editable install during development. A stale wheel can hide source change
 
 ## Inspect the pack in Blender
 
-Review also uses Node.js and npm. uv provisions bpy 5.3.1 for Python 3.13 separately. Allow space for the download and renders. No Blender desktop or persistent server is needed. Open the repository root to use the [agent instructions](../AGENTS.md) and local skills.
+CI exports every vehicle from the checked ZIP and validates the GLBs before uploading the pack. To reproduce this step locally, use Node.js and npm.
 
 ```sh
 npm ci --ignore-scripts --no-audit
@@ -83,7 +102,7 @@ uv run --locked --extra studio korean-trains-immersive-railroading review dist/k
 npm run inspect -- "$out"
 ```
 
-To build all Blender scenes and run sightline checks, replace the review and inspect commands with the following. A single-vehicle ZIP limits the work to that vehicle.
+For optional Blender scenes and sightline checks, replace the review and inspect commands with the following. uv provisions bpy 5.3.1 for Python 3.13 separately. Allow space for the download and renders. No Blender desktop or persistent server is needed. Open the repository root to use the [agent instructions](../AGENTS.md) and local skills. A single-vehicle ZIP limits the work to that vehicle.
 
 ```sh
 npm run studio -- dist/korean-trains-immersive-railroading-${version}.zip "$out"
@@ -124,11 +143,15 @@ uv run --locked korean-trains-immersive-railroading yard views --front 0.5 -57.6
 
 ## Gallery photos
 
+In `docs/gallery/`, keep each page’s photos in a matching folder. For example, `ktx-i.md` uses `images/ktx-i/front.webp` and `freight.md` uses the displayed car number in `images/freight/40026-side.webp`. Keep fleet overviews directly in `images/`. Link to the same file wherever a photo appears.
+
 Before changing a model, open its gallery from the README and note which views show the parts you plan to change. After the final build, compare each of those views with the vehicle in game. Replace outdated images in the same change as the remodel. Reuse image paths where the subjects match so thumbnails and links stay current.
 
 Use the same track, light and field of view for [vehicle comparisons](gallery/README.md). Hide the HUD. Start with the full side, both ends and the front bogie. Photograph the cab and passenger compartment where present. Compare cargo levels without moving the camera. Keep the ZIP hash, camera positions and unselected captures outside Git.
 
-Select only our own in-game photos. Check the scene for obstructions and private information, strip metadata and link each WebP to the full image. Use the in-game name and familiar railway terms. Record the Minecraft, IR and pack versions for the shots.
+Inspect the empty scene first. Check the server log for failed commands and verify that each light and wire has a support. After landscaping, trace both rails through tunnel entrances and check the riverbanks. With the train in place, check the view through the cab and passenger windows.
+
+Select only our own in-game photos. Check the edges of each original and preview the crops at README, gallery and comparison-table widths. Retake views with obstructions, unfinished scenery or on-screen prompts. Check for private information, strip metadata and link each WebP to the full image. Use the in-game name and familiar railway terms. Record the Minecraft, IR and pack versions for the shots.
 
 Before committing, check the gallery files in the diff. Follow both READMEs, the gallery index and both player guides to the vehicle page on narrow and wide screens. Open each original and check the return links. If a visible change has no updated photo, explain which views still apply or flag the missing shot.
 

@@ -3,7 +3,7 @@
 from zipfile import ZipFile
 
 from korean_trains_immersive_railroading.ir.archive import Fleet
-from korean_trains_immersive_railroading.ir.check import read_model
+from korean_trains_immersive_railroading.ir.check import check_name, read_model
 
 from .finish import swatch
 from .layout import CARS, places
@@ -14,6 +14,7 @@ def check(archive: ZipFile, fleet: Fleet) -> None:
         if c.key not in fleet:
             continue
         _, d = fleet[c.key]
+        check_name(d["name"], "KTX-이음 517", f"{c.number}호차")
         assert d["properties"]["weight_kg"] == c.mass_kg, (
             f"{c.key}: expected {c.mass_kg} kg"
         )
@@ -26,7 +27,9 @@ def check(archive: ZipFile, fleet: Fleet) -> None:
         assert not any(d["couplers"].values())
         assert max(y) > 4.4 if c.pan else max(y) < 4.3
         assert g["SHELL_2_ALPHA"] and g["FRAME_1"]
-        assert sum(t != "rack" for _, _, t in places(c)) == d["passenger"]["slots"]
+        assert sum(t != "rack" for _, _, t in places(c)) == d["passenger"]["slots"], (
+            f"{c.key}: passenger slots do not match the seating plan"
+        )
         for side, x0 in zip(("front", "rear"), c.pivots, strict=True):
             tag = "BOGEY_" + side.upper()
             assert g[tag] and d["pivot"][side] == h - x0

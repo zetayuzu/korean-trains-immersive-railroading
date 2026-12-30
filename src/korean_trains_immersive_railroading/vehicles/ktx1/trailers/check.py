@@ -4,7 +4,7 @@ from itertools import pairwise
 from zipfile import ZipFile
 
 from korean_trains_immersive_railroading.ir.archive import Fleet
-from korean_trains_immersive_railroading.ir.check import read_model
+from korean_trains_immersive_railroading.ir.check import check_name, read_model
 
 from .layout import COACHES, FORMATION
 
@@ -13,6 +13,10 @@ def check(archive: ZipFile, fleet: Fleet) -> None:
     ends = {}
     for name, (_, d) in fleet.items():
         car = COACHES[name]
+        check_name(d["name"], "042", car.name)
+        assert d["properties"]["weight_kg"] == (
+            47000 if name == "kr_ktx1_end" else 29000
+        )
         assert d["passenger"]["slots"] == car.seats
         im, points, g = read_model(archive, d)
         assert im.size == (512, 512) and im.getextrema()[-1] == (100, 255)
