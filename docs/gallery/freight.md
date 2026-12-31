@@ -109,11 +109,11 @@
 
 ## Freight loads
 
-Slots used
+The numbers above each row show how many inventory slots are in use.
 
 ### 70021 · 0 → 1 → 54
 
-One 20 ft container at 1–27 occupied slots, two at 28–54.
+The first item adds a 20 ft container. A second appears when 28 slots are in use.
 
 <p align="center">
   <a href="images/freight/70021-load-0.webp"><img src="images/freight/70021-load-0.webp" alt="Slots used · 0" width="32%"></a>
@@ -123,7 +123,7 @@ One 20 ft container at 1–27 occupied slots, two at 28–54.
 
 ### 70101 · 0 → 54
 
-One 40 ft container at 1–54 occupied slots.
+A single 40 ft container appears as soon as the car carries any cargo.
 
 <p align="center">
   <a href="images/freight/70101-load-0.webp"><img src="images/freight/70101-load-0.webp" alt="Slots used · 0" width="49%"></a>

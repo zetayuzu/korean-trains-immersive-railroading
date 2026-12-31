@@ -10,20 +10,26 @@
 
 <a id="drive"></a>
 
-## Your first drive
+## Starting and stopping
 
-In Creative, search for `7315` and place it on level, straight standard-gauge track. In Survival, cast and machine the [parts](#parts), then assemble the frame first.
+In Creative, search for `7315` and place it on level, straight standard-gauge track. In Survival, cast and machine the [parts](#parts), then assemble the vehicle starting with the frame.
 
 1. Right-click the side of the cab with an empty hand to board. Right-click inside to refuel. On KTX and ITX trains, **fuel and start both ends separately**.
 2. On the numpad, press `7` to apply the brake and `+` to start the engine. Wait for the temperature to rise above 75°C.
 3. Press `4` to release the brake and `8` to move forward. To stop, return to idle with `5` and brake with `7`.
 4. To couple, stop completely, release the brake with `4` and reverse slowly with `2`.
 
+If your keyboard has no numpad, open **Options → Controls → Key Binds** and reassign the Immersive Railroading controls.
+
 With independent throttle and reverser controls enabled, use numpad `9` for forward, `6` for neutral and `3` for reverse.
 
 You can also drag the black throttle, yellow reverser and red train brake. Stop and center the throttle and reverser before changing cabs. When parking, apply the brakes at both ends.
 
-**After loading a world or rejoining a server**, pull away slowly and check that the last car follows. Cars can come uncoupled even on straight track. To reconnect them, engage both couplers on clear, level track and gently bring the cars together.
+### If cars come uncoupled
+
+After loading a world or rejoining a server, pull away slowly and check that the last car follows. Cars can come uncoupled even on straight track. To reconnect them, engage both couplers on clear, level track and gently bring the cars together.
+
+[IR Coupling Fix](https://github.com/zetayuzu/ir-coupling-fix#installation) is an optional patch for IR 1.11.0. It helps prevent cars from separating when adjacent chunks load at different times. For multiplayer, install it only on the server. For single-player, install it locally. The patch won’t reconnect cars that have already separated.
 
 On tight curves, the gangways can appear to separate or overlap even when the cars are coupled.
 
@@ -31,14 +37,16 @@ On tight curves, the gangways can appear to separate or overlap even when the ca
 
 ## KTX-I 042
 
-Search for `042`. Allow 388 m plus working space. Arrows point toward the power car (PC) nose, the equipment room on 1 and 18 or the door on other coaches. The second line shows a shorter seven-car formation.
+Search for `042`. The full 20-car train needs 388 m of straight track plus room for assembly. The second line shows a seven-car version for shorter tracks.
+
+The arrows point toward the nose of each power car (PC), the equipment room on cars 1 and 18, and the doors on the other coaches.
 
 ```text
 ←PC ←1 ←2–9 10→ 11–17→ 18→ PC→
 ←PC ←1 ←2   10→ 11→    18→ PC→
 ```
 
-Start with **a single car 10** and work outward. Point the other coaches’ bogies away from car 10. Check for one bogie in each gap. An unfinished coach can appear to float. For cars 7, 9, 12, 14 and 16, choose the coach marked `끝창` (small end window).
+Start in the center with **car 10** and add coaches on both sides. Use car 10 only once. Point the other coaches’ bogies away from car 10. Each pair of adjacent coaches shares one bogie. A coach may look as if it’s floating until you add the next car. For cars 7, 9, 12, 14 and 16, choose the coach marked `끝창` (small end window).
 
 Board beside the KTX logo near the nose. In the coaches you can walk the aisle, but the seats are decorative.
 
@@ -48,7 +56,9 @@ Board beside the KTX logo near the nose. In the coaches you can walk the aisle, 
 
 ## KTX-Eum 517
 
-Search for `517` to see all six cars. Allow at least 151 blocks. Align 1–4 with the nose of 1 and **reverse 5 and 6**. The passenger doors of cars 1 and 2 meet at their shared end. Car 5 has its doors at the end nearest car 4. Board by the cab window and face forward. Press `W` to reach the controls or `S` to enter the passenger compartment.
+Search for `517` to see all six cars. Use at least 151 blocks of straight track. Place cars 1–4 facing the same way and **reverse cars 5 and 6**. The passenger doors of cars 1 and 2 meet at their shared end. Car 5 has its doors at the end nearest car 4.
+
+Board by the cab window and face forward. Press `W` to reach the controls or `S` to enter the passenger compartment.
 
 [Photos](gallery/ktx-eum.md)
 
@@ -78,9 +88,9 @@ Search for `ITX` and choose the cars marked `ITX-청춘 06`. Place cars 1–8 in
 
 ### Choose a seat in car 4 or 5
 
-1. While the train is stopped, right-click the middle of the car from outside with an empty hand. You board in the upper aisle.
+1. While the train is stopped, right-click the middle of the car from outside with an empty hand. You’ll enter the aisle on the upper deck.
 2. For an upstairs window seat, left-click the backrest by the window. For an aisle seat, aim at the middle of the closer cushion.
-3. For a downstairs window seat, face the window and look steeply down (about 70–72°). Left-click at the near edge of the aisle cushion. If you land upstairs, stand up and aim slightly lower. Aim closer to your feet for a downstairs aisle seat.
+3. For a downstairs window seat, face the window and look steeply down (about 70–72°). Left-click at the near edge of the aisle cushion. If you sit on the upper deck, stand up and aim slightly lower. Aim closer to your feet for a downstairs aisle seat.
 4. Left-click your seat again to stand up.
 
 Only regular seats in cars 4 and 5 are selectable. The stairs are decorative.
@@ -115,7 +125,7 @@ Search for `Mugunghwa` and couple the coach to a locomotive such as 7315. Right-
 
 ## Freight
 
-Search by car number. Couple freight cars in either direction. The tanker holds one fluid at a time. All other cars accept general items.
+Search by car number. Couple freight cars in either direction. The tank car holds one fluid at a time. All other freight cars carry items.
 
 | Car | No. | Capacity |
 | --- | --- | ---: |
@@ -126,11 +136,11 @@ Search by car number. Couple freight cars in either direction. The tanker holds 
 | Gondola | 50051 | 72 slots |
 | Hopper | 60051 | 72 slots |
 
-Search for [40026](gallery/freight.md#car-40026) to find the tank car previously numbered 40020. Use item equipment for [490556](gallery/freight.md#car-490556). Both cars look the same empty and loaded.
+Search for [40026](gallery/freight.md#car-40026) to find the tank car previously numbered 40020. The [cement wagon](gallery/freight.md#car-490556) uses the item loader and unloader. Both cars look the same empty and loaded.
 
 **Shift + right-click** a stationary container flatcar to check its inventory.
 
-Car 70021 shows one 20 ft container at the first occupied slot and two at 28. On 70101, one 40 ft container appears with the first item and stays until you unload the last one.
+On car 70021, the first item adds a 20 ft container. A second appears when 28 slots are in use. Car 70101 shows a single 40 ft container as long as it carries any items.
 
 Loads on 50051 and 60051 rise at **1, 18, 36, 54 and 72 occupied slots**. Adding items to the same stack has no effect. The four bays of 60051 share one inventory. The gondola shows ore and the hopper shows coal regardless of the item you load.
 
@@ -140,14 +150,14 @@ Loads on 50051 and 60051 rise at **1, 18, 36, 54 and 72 occupied slots**. Adding
 
 Center the car over the transfer track and activate the equipment only while stopped.
 
-- Pulse an upward-facing dropper below `ITEM_LOADER`. Place a downward hopper over storage below `ITEM_UNLOADER`.
-- Set the top of an Immersive Engineering (IE) metal barrel directly below `FLUID_LOADER` to output. Below `FLUID_UNLOADER` use IE fluid pipes and a pump. Set the rail side to input and the path to the receiving barrel’s top to output. Power the pump with redstone.
+- Pulse an upward-facing dropper below `ITEM_LOADER`. Place a hopper under `ITEM_UNLOADER` pointing down into a storage container.
+- Put an Immersive Engineering (IE) metal barrel under `FLUID_LOADER` and set the top face to output. Use IE fluid pipes and a pump under `FLUID_UNLOADER`. Connect the pump’s inlet to the track and its outlet to the top of the receiving barrel. Power the pump with redstone.
 
 <a id="parts"></a>
 
 ## Survival parts list
 
-For the standard-gauge vehicles in the table, start with one frame, four wheelsets and two bogies per car. Adjust the running gear as listed below.
+Most standard-gauge cars need one frame, four wheelsets and two bogies, plus the plates listed below.
 
 - Use six wheelsets for 7315.
 - Each KTX-I coach except car 10 takes two wheelsets and one bogie.
@@ -185,4 +195,4 @@ For the Saemaeul coach, IR shows a casting cost of 35 for the frame and 51 inclu
 
 1. Stop the game and server and back up your world. If uninstalling entirely, **remove the vehicles from the world before removing the pack**.
 2. Move the previous ZIP and any packs containing the same vehicles outside the game directory. [Install the new version](../README.md#installation).
-3. If you cannot join, match the mod versions and pack ZIP on the server and every client. If that fails, stop the server and restore the previous mods, pack and world backup together.
+3. If you can’t join the server, check that the mod versions and pack ZIP match on the server and every client. If that fails, stop the server and restore the previous mods, pack and world backup together.

@@ -21,7 +21,7 @@ The [cab texture credits](../../CREDITS.txt) refer to the [OpenBVE DL7315](https
 
 IR 1.11.0 `LocomotiveDieselDefinition` reads `idle`, `running`, `horn` and `bell` under `sounds` and `engine_pitch_range`. The bundled SD40-2 uses Ogg. A sound replacement requires no Java change, but these fields cannot reproduce OpenBVE's multiple notch samples.
 
-The [OpenBVE terms](https://haesangang-0317.tistory.com/153) permit credited locomotive edits and redistribution and list four audio creators. The locomotive recorded, file provenance and independent reuse rights are unclear. Keep stock IR audio. For future samples establish engine number, recording conditions and permissions, then test mono Ogg loops and levels inside and outside under idle, load and horn.
+The [OpenBVE terms](https://haesangang-0317.tistory.com/153) prohibit commercial use, allow redistribution with credit and permit edits only if the sounds are left unchanged. They list four audio creators. The locomotive recorded, file provenance and independent reuse rights are unclear. Keep stock IR audio. For future samples establish engine number, recording conditions and permissions, then test mono Ogg loops and levels inside and outside under idle, load and horn.
 
 ## Editing the model
 

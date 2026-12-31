@@ -16,12 +16,8 @@
   <a href="docs/gallery/README.md"><img src="docs/gallery/images/lineup.webp" alt="ITX-Cheongchun, ITX-Maum, KTX-I, ITX-Saemaeul, KTX-Eum and diesel 7315 at the depot" width="100%"></a>
 </p>
 
-<p align="center">Drive KTX and ITX trains, or haul passenger coaches and freight with diesel 7315.</p>
-
 <p align="center">
-  <a href="docs/gallery/ktx-i.md">KTX-I</a> · <a href="docs/gallery/ktx-eum.md">KTX-Eum</a><br>
-  <a href="docs/gallery/itx-maum.md">ITX-Maum</a> · <a href="docs/gallery/itx-saemaeul.md">ITX-Saemaeul</a> · <a href="docs/gallery/itx-cheongchun.md">ITX-Cheongchun</a><br>
-  <a href="docs/gallery/7315.md">7315</a> · <a href="docs/gallery/saemaeul.md">Saemaeul</a> · <a href="docs/gallery/mugunghwa.md">Mugunghwa</a> · <a href="docs/gallery/freight.md">Freight</a>
+  From left to right, <a href="docs/gallery/itx-cheongchun.md">ITX-Cheongchun</a> · <a href="docs/gallery/itx-maum.md">ITX-Maum</a> · <a href="docs/gallery/ktx-i.md">KTX-I</a> · <a href="docs/gallery/itx-saemaeul.md">ITX-Saemaeul</a> · <a href="docs/gallery/ktx-eum.md">KTX-Eum</a> · <a href="docs/gallery/7315.md">Diesel 7315</a>
 </p>
 
 <p align="center">
@@ -30,12 +26,9 @@
 </p>
 
 <p align="center">
+  <a href="docs/gallery/saemaeul.md">Saemaeul-ho</a> · <a href="docs/gallery/mugunghwa.md">Mugunghwa</a> · <a href="docs/gallery/freight.md">Freight cars</a><br>
   <a href="docs/gallery/README.md">Gallery</a> · <a href="docs/trains.md">Formations and controls</a>
 </p>
-
-I chose the trains and checked the models against photos of the real vehicles. AI wrote the documentation and the Python code that generates the train models and textures.
-
-All screenshots were taken in Minecraft. The pack runs without AI.
 
 ## Installation
 
@@ -43,17 +36,21 @@ Install [NeoForge 21.1.268](https://neoforged.net/) for Minecraft Java 1.21.1, t
 
 - [Immersive Railroading 1.11.0](https://modrinth.com/mod/immersive-railroading/version/U9knVEVP)
 - [Track API 1.3](https://modrinth.com/mod/track-api/version/HUL3JKm5)
-- [Universal Mod Core 1.3.2](https://modrinth.com/mod/universal-mod-core/version/gDsS2vdR)
+- [Universal Mod Core 1.3.2-hotfix2](https://modrinth.com/mod/universal-mod-core/version/R7oR1SCO)
 
-1. Open the [latest release](https://github.com/zetayuzu/korean-trains-immersive-railroading/releases/latest). Under **Assets**, choose the ZIP named after the pack. Skip both `Source code` links.
-2. Close the game and stop the server. Place the ZIP in `config/immersiverailroading/` inside your game folder. **Leave it zipped.** Use the same file on the server and every client.
-3. Restart Minecraft and search for `7315` in the Creative inventory.
+1. Under **Assets** on the [latest release](https://github.com/zetayuzu/korean-trains-immersive-railroading/releases/latest), download the ZIP that starts with `korean-trains-`. Skip the `Source code` downloads.
+2. Close Minecraft and put the ZIP in `config/immersiverailroading/` inside your game folder. **Leave it zipped.** For multiplayer, stop the server and install the same ZIP on the server and every client.
+3. Restart Minecraft and search for `7315` in the Creative inventory. [Driving instructions](docs/trains.md#drive)
 
-**KTX and ITX sets also run on diesel.** You’ll need a fuel source such as biodiesel from [Immersive Engineering](https://www.curseforge.com/minecraft/mc-mods/immersive-engineering/files/6733669).
+**Already have the ZIP in `resourcepacks/`?** Enable it under **Options → Resource Packs** and restart Minecraft. Keep only one copy per game folder. Dedicated servers use `config/immersiverailroading/`.
+
+**KTX and ITX trains run on diesel in this pack.** You can use biodiesel from [Immersive Engineering](https://www.curseforge.com/minecraft/mc-mods/immersive-engineering/files/6733669). Refuel and start both ends separately.
 
 [Updates and recovery](docs/trains.md#update) · [Report a bug](https://github.com/zetayuzu/korean-trains-immersive-railroading/issues) · [Contributing](CONTRIBUTING.md)
 
-## License
+## License and credits
+
+AI wrote the documentation and the Python code that generates the models and textures. All screenshots were taken in Minecraft.
 
 The [MIT License](LICENSE) covers the code and models. Third-party names and logos belong to their respective owners. [References](src/korean_trains_immersive_railroading/CREDITS.txt)
 
